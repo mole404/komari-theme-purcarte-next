@@ -107,7 +107,14 @@ export const formatTrafficLimit = (
 };
 
 export const getProgressBarClass = (percentage: number) => {
-  if (percentage > 90) return "bg-(--status-danger)";
-  if (percentage > 60) return "bg-(--status-warn)";
+  if (percentage > 85) return "bg-(--status-danger)";
+  if (percentage >= 60) return "bg-(--status-warn)";
   return "bg-(--status-ok)";
+};
+
+export const getUsageTextClass = (percentage: number) => {
+  if (!Number.isFinite(percentage)) return "text-(--status-ok)";
+  if (percentage > 85) return "text-(--status-danger)";
+  if (percentage >= 60) return "text-(--status-warn)";
+  return "text-(--status-ok)";
 };

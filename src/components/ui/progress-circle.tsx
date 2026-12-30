@@ -1,4 +1,5 @@
 import React from "react";
+import { cn } from "@/utils";
 
 interface CircleProgressProps {
   value: number;
@@ -6,8 +7,11 @@ interface CircleProgressProps {
   size?: number;
   strokeWidth?: number;
   className?: string;
+  centerClassName?: string;
+  trackColor?: string;
   showPercentage?: boolean;
   color?: string;
+  children?: React.ReactNode;
 }
 
 export const CircleProgress: React.FC<CircleProgressProps> = ({
@@ -16,34 +20,42 @@ export const CircleProgress: React.FC<CircleProgressProps> = ({
   size = 40,
   strokeWidth = 4,
   className = "",
+  centerClassName,
+  trackColor = "stroke-(--accent-a5)",
   showPercentage = true,
   color = "",
+  children,
 }) => {
-  const percentage = Math.min(100, Math.max(0, (value / maxValue) * 100));
-  const radius = size / 2 - strokeWidth / 2;
+  const safeMax = Number.isFinite(maxValue) && maxValue > 0 ? maxValue : 100;
+  const safeValue = Number.isFinite(value) ? value : 0;
+  const percentage = Math.min(100, Math.max(0, (safeValue / safeMax) * 100));
+  const radius = Math.max(0, size / 2 - strokeWidth / 2);
   const circumference = radius * 2 * Math.PI;
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
   const getColor = () => {
     if (color) return color;
-    if (percentage > 90) return "stroke-(--status-danger)";
-    if (percentage > 60) return "stroke-(--status-warn)";
+    if (percentage > 85) return "stroke-(--status-danger)";
+    if (percentage >= 60) return "stroke-(--status-warn)";
     return "stroke-(--status-ok)";
   };
 
+  const centerClasses = cn(
+    "absolute inset-0 flex items-center justify-center tabular-nums",
+    centerClassName ?? "text-xs font-medium"
+  );
+
   return (
-    <div className={`relative inline-flex ${className}`}>
+    <div className={cn("relative inline-flex shrink-0", className)}>
       <svg width={size} height={size} className="transform -rotate-90">
-        {/* Background circle */}
         <circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
-          className="stroke-(--accent-4)/50"
+          className={trackColor}
           strokeWidth={strokeWidth}
           fill="none"
         />
-        {/* Progress circle */}
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -56,12 +68,11 @@ export const CircleProgress: React.FC<CircleProgressProps> = ({
           fill="none"
         />
       </svg>
-      {showPercentage && (
-        <div
-          className="absolute inset-0 flex items-center justify-center text-xs font-medium tabular-nums">
-          {percentage.toFixed(0)}%
-        </div>
-      )}
+      {children ? (
+        <div className={centerClasses}>{children}</div>
+      ) : showPercentage ? (
+        <div className={centerClasses}>{percentage.toFixed(0)}%</div>
+      ) : null}
     </div>
   );
 };

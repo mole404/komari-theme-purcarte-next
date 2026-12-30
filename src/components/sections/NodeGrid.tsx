@@ -1,9 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
+  cn,
   formatBytes,
   formatUptime,
   getOSImage,
   formatTrafficLimit,
+  getUsageTextClass,
 } from "@/utils";
 import type { NodeData } from "@/types/node";
 import { Link } from "react-router-dom";
@@ -125,7 +127,11 @@ export const NodeGrid = ({
             <span>{t("node.cpu")}</span>
             <div className="w-3/4 flex items-center gap-2">
               <ProgressBar value={cpuUsage} />
-              <span className="w-12 text-right">
+              <span
+                className={cn(
+                  "w-12 text-right",
+                  isOnline ? getUsageTextClass(cpuUsage) : "text-secondary-foreground"
+                )}>
                 {Number.isFinite(cpuUsage) ? cpuUsage.toFixed(0) : "0"}%
               </span>
             </div>
@@ -143,7 +149,11 @@ export const NodeGrid = ({
             <span>{t("node.mem")}</span>
             <div className="w-3/4 flex items-center gap-2">
               <ProgressBar value={memUsage} />
-              <span className="w-12 text-right">
+              <span
+                className={cn(
+                  "w-12 text-right",
+                  isOnline ? getUsageTextClass(memUsage) : "text-secondary-foreground"
+                )}>
                 {Number.isFinite(memUsage) ? memUsage.toFixed(0) : "0"}%
               </span>
             </div>
@@ -168,7 +178,13 @@ export const NodeGrid = ({
               <div className="w-3/4 flex items-center gap-2">
                 <ProgressBar value={swapUsage} />
                 {node.swap_total > 0 ? (
-                  <span className="w-12 text-right">
+                  <span
+                    className={cn(
+                      "w-12 text-right",
+                      isOnline
+                        ? getUsageTextClass(swapUsage)
+                        : "text-secondary-foreground"
+                    )}>
                     {Number.isFinite(swapUsage) ? swapUsage.toFixed(0) : "0"}%
                   </span>
                 ) : (
@@ -197,7 +213,11 @@ export const NodeGrid = ({
             <span>{t("node.disk")}</span>
             <div className="w-3/4 flex items-center gap-2">
               <ProgressBar value={diskUsage} />
-              <span className="w-12 text-right">
+              <span
+                className={cn(
+                  "w-12 text-right",
+                  isOnline ? getUsageTextClass(diskUsage) : "text-secondary-foreground"
+                )}>
                 {Number.isFinite(diskUsage) ? diskUsage.toFixed(0) : "0"}%
               </span>
             </div>
@@ -221,7 +241,13 @@ export const NodeGrid = ({
               <span>{t("node.traffic")}</span>
               <div className="w-3/4 flex items-center gap-2">
                 <ProgressBar value={trafficPercentage} />
-                <span className="w-12 text-right">
+                <span
+                  className={cn(
+                    "w-12 text-right",
+                    node.traffic_limit !== 0 && isOnline
+                      ? getUsageTextClass(trafficPercentage)
+                      : "text-secondary-foreground"
+                  )}>
                   {node.traffic_limit !== 0
                     ? `${
                         Number.isFinite(trafficPercentage)

@@ -13,7 +13,7 @@ const getFillColor = (percentage: number) => {
 
 export const ProgressBar = ({
   value,
-  h = "h-1.5",
+  h = "h-2",
   className,
 }: {
   value: number;

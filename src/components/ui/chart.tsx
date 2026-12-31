@@ -144,7 +144,7 @@ function ChartTooltipContent({
 
     if (labelFormatter) {
       return (
-        <div className={cn("font-semibold", labelClassName)}>
+        <div className={cn("font-medium", labelClassName)}>
           {labelFormatter(value, payload)}
         </div>
       );
@@ -154,7 +154,7 @@ function ChartTooltipContent({
       return null;
     }
 
-    return <div className={cn("font-semibold", labelClassName)}>{value}</div>;
+    return <div className={cn("font-medium", labelClassName)}>{value}</div>;
   }, [
     label,
     labelFormatter,
@@ -228,7 +228,7 @@ function ChartTooltipContent({
                     </span>
                   </div>
                   {item.value && (
-                    <span className="text-foreground font-mono font-semibold tabular-nums">
+                    <span className="text-foreground font-mono font-medium tabular-nums">
                       {formatter
                         ? formatter(
                             item.value,

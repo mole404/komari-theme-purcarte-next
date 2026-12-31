@@ -125,7 +125,7 @@ const Instance = memo(({ node }: InstanceProps) => {
                       )}`
                     : t("node.notAvailable")}
                 </p>
-                <p className="text-xs text-secondary-foreground">
+                <p className="text-xs font-semibold text-secondary-foreground">
                   {formatTrafficLimit(
                     node.traffic_limit,
                     node.traffic_limit_type

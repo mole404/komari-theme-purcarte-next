@@ -62,7 +62,7 @@ export const CustomTooltip = ({
                     className="w-3 h-3 rounded-sm"
                     style={{ backgroundColor: item.color }}
                   />
-                  <span className="text-sm font-semibold text-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     {series?.tooltipLabel || item.name || item.dataKey}:
                   </span>
                 </div>

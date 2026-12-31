@@ -295,7 +295,7 @@ const PingChart = memo(({ node, hours }: PingChartProps) => {
                         : undefined,
                     }}>
                     <div className="font-semibold">{task.name}</div>
-                    <div className="flex text-xs font-semibold">
+                    <div className="flex text-xs font-normal">
                       <span>
                         {task.value !== null
                           ? `${task.value.toFixed(1)} ms | ${task.loss.toFixed(

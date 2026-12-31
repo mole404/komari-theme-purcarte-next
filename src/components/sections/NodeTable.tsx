@@ -268,7 +268,7 @@ const NodeTableRow = ({
                         : ""}
                     </span>
                   </div>
-                  <div className="text-xs text-secondary-foreground">
+                  <div className="text-xs font-semibold text-secondary-foreground">
                     {formatTrafficLimit(
                       node.traffic_limit,
                       node.traffic_limit_type

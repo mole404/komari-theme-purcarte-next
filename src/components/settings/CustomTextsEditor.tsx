@@ -58,7 +58,7 @@ const CustomTextsEditor = ({
             .filter((key) => key.startsWith(page) && !key.endsWith("._"))
             .map((key) => (
               <div key={key} className="mb-2">
-                <label className="block text-sm font-semibold text-foreground">
+                <label className="block text-sm font-medium text-foreground">
                   {key}
                 </label>
                 <Input

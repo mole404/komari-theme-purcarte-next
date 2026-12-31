@@ -42,7 +42,7 @@ export const CircleProgress: React.FC<CircleProgressProps> = ({
 
   const centerClasses = cn(
     "absolute inset-0 flex items-center justify-center tabular-nums",
-    centerClassName ?? "text-xs font-semibold"
+    centerClassName ?? "text-xs font-medium"
   );
 
   return (

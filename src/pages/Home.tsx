@@ -7,6 +7,7 @@ import { NodeTable } from "@/components/sections/NodeTable";
 import Loading from "@/components/loading";
 import type { NodeData } from "@/types/node";
 import { useNodeData } from "@/contexts/NodeDataContext";
+import { useLiveData } from "@/contexts/LiveDataContext";
 import { useAppConfig } from "@/config";
 import { useTheme } from "@/hooks/useTheme";
 import {
@@ -45,6 +46,7 @@ const HomePage: React.FC<HomePageProps> = ({
   const { viewMode, statusCardsVisibility, setStatusCardsVisibility } =
     useTheme();
   const { loading, error, refreshNodes } = useNodeData();
+  const { liveData } = useLiveData();
   const {
     enableGroupedBar,
     enableStatsBar,
@@ -59,18 +61,29 @@ const HomePage: React.FC<HomePageProps> = ({
   const isMobile = useIsMobile();
 
   const hasSearchTerm = searchTerm.trim().length > 0;
+  // 节点列表到了但第一条实时状态还没到时，先不亮卡片（避免闪一屏 0%/N/A 的"离线"假象）；
+  // 若 WebSocket 迟迟连不上，4 秒后兜底放行。
+  const [liveWaitTimedOut, setLiveWaitTimedOut] = useState(false);
+  useEffect(() => {
+    if (loading || liveData !== null || liveWaitTimedOut) return;
+    const timer = setTimeout(() => setLiveWaitTimedOut(true), 4000);
+    return () => clearTimeout(timer);
+  }, [loading, liveData, liveWaitTimedOut]);
+  const waitingLiveData = liveData === null && !liveWaitTimedOut;
+  const isLoading = loading || waitingLiveData;
+
   // 数据到达前会有一小段 loading：延迟 250ms 再露脸，数据来得快就完全不闪
   const [showLoading, setShowLoading] = useState(false);
   useEffect(() => {
-    if (!loading) {
+    if (!isLoading) {
       setShowLoading(false);
       return;
     }
     const timer = setTimeout(() => setShowLoading(true), 250);
     return () => clearTimeout(timer);
-  }, [loading]);
+  }, [isLoading]);
 
-  if (loading) {
+  if (isLoading) {
     return showLoading ? (
       <div className="flex min-h-[70vh] w-full items-center justify-center">
         <Loading text={t("homePage.loadingData")} />

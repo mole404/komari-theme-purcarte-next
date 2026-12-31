@@ -58,7 +58,7 @@
   --muted: #f5f5f5;
   --muted-foreground: #737373;
   --accent: #f5f5f5;
-  --accent-foreground: #171717;
+  --accent-foreground: #24272e;
   --destructive: #df0000;
   --destructive-transparent: #df00001a;
   --border: #e5e5e5;
@@ -74,7 +74,7 @@
   --sidebar-primary: #24272e;
   --sidebar-primary-foreground: #fafafa;
   --sidebar-accent: #f5f5f5;
-  --sidebar-accent-foreground: #171717;
+  --sidebar-accent-foreground: #24272e;
   --sidebar-border: #e5e5e5;
   --sidebar-ring: #a1a1a1;
 

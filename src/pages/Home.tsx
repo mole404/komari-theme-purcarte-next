@@ -53,12 +53,28 @@ const HomePage: React.FC<HomePageProps> = ({
     enableListItemProgressBar,
     selectTrafficProgressStyle,
     isShowStatsInHeader,
+    siteStatus,
   } = useAppConfig();
   const { t } = useLocale();
 
   const isMobile = useIsMobile();
 
   const hasSearchTerm = searchTerm.trim().length > 0;
+  // 统计栏实际可见的位置：移动端 / 未放标题栏时在正文，桌面端 isShowStatsInHeader 在 Header。
+  // Header 在私有未登录页会隐藏（此时 Home 也不会渲染），这里同样排除，避免误判后把分组控件藏掉。
+  const statsBarInBody = enableStatsBar && (!isShowStatsInHeader || isMobile);
+  const statsBarInHeader =
+    isShowStatsInHeader && !isMobile && siteStatus !== "private-unauthenticated";
+  // 只要统计栏实际可见并带分组控件，就不再渲染正文独立分组栏，避免页面出现两个「所有」按钮。
+  const statsBarShowsGroups =
+    (statsBarInBody || statsBarInHeader) &&
+    enableGroupedBar &&
+    (groups?.length ?? 0) > 1 &&
+    !!setSelectedGroup;
+  const showStandaloneGroupBar =
+    enableGroupedBar &&
+    (groups?.length ?? 0) > 1 &&
+    !statsBarShowsGroups;
   // 节点列表到了但第一条实时状态还没到时，先不亮卡片（避免闪一屏 0%/N/A 的"离线"假象）；
   // 若 WebSocket 迟迟连不上，4 秒后兜底放行。
   const [liveWaitTimedOut, setLiveWaitTimedOut] = useState(false);
@@ -87,12 +103,21 @@ const HomePage: React.FC<HomePageProps> = ({
   useEffect(() => {
     if (prevIsLoading.current && !isLoading && showLoading) {
       setLoaderLeaving(true);
-      const timer = setTimeout(() => setLoaderLeaving(false), 400);
-      prevIsLoading.current = isLoading;
-      return () => clearTimeout(timer);
+    } else if (isLoading) {
+      // 淡出途中又开始新一轮加载：撤掉旧加载层，避免和新加载态重叠
+      setLoaderLeaving(false);
     }
     prevIsLoading.current = isLoading;
   }, [isLoading, showLoading]);
+
+  // 淡出计时器只依赖 loaderLeaving：加载结束后 showLoading 会被置回 false，
+  // 不能把计时器挂在 [isLoading, showLoading] 的 effect 里，否则依赖变化会清掉定时器，
+  // 导致 opacity:0 的 fixed 遮罩永远留在 DOM 中（读屏仍能读到加载文本）。
+  useEffect(() => {
+    if (!loaderLeaving) return;
+    const timer = setTimeout(() => setLoaderLeaving(false), 400);
+    return () => clearTimeout(timer);
+  }, [loaderLeaving]);
 
   if (isLoading) {
     return showLoading ? (
@@ -149,9 +174,7 @@ const HomePage: React.FC<HomePageProps> = ({
         />
       )}
 
-      {enableGroupedBar &&
-        !(enableStatsBar && (!isShowStatsInHeader || isMobile)) &&
-        groups?.length > 1 && (
+      {showStandaloneGroupBar && (
         <div className="page-fade-in flex purcarte-blur theme-card-style whitespace-nowrap overflow-x-auto items-center w-fit max-w-full text-primary space-x-2 px-4 py-1.5 my-4 mx-auto">
           {groups?.map((group: string) => (
             <Button

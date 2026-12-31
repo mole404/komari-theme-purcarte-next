@@ -20,7 +20,7 @@ import { NodeDisplayContainer } from "./NodeDisplay";
 import { MetricRow, safeNumber } from "@/components/ui/metric-row";
 
 const fmtBytes = (value: unknown, isSpeed = false) =>
-  formatBytes(safeNumber(value), isSpeed);
+  formatBytes(value as number, isSpeed);
 
 const stackedLabel = (text: string) => text.replace(/[:：]\s*$/, "");
 
@@ -82,7 +82,9 @@ export const NodeGrid = ({
   const { t } = useLocale();
 
   const navigate = useNavigate();
+  const online = Boolean(isOnline && stats);
   const hasTrafficLimit = safeNumber(node.traffic_limit) > 0;
+  const na = t("node.notAvailable");
   const riseStyle = { "--stagger": index } as CSSProperties;
 
   return (
@@ -179,8 +181,9 @@ export const NodeGrid = ({
           <div className="space-y-3">
             <MetricRow
               label={t("node.cpu")}
-              percent={cpuUsage}
-              muted={!isOnline}
+              percent={online ? cpuUsage : 0}
+              muted={!online}
+              value={online ? undefined : na}
               sub={
                 isShowValueUnderProgressBar ? (
                   <span>
@@ -191,19 +194,18 @@ export const NodeGrid = ({
             />
             <MetricRow
               label={t("node.mem")}
-              percent={memUsage}
-              muted={!isOnline}
+              percent={online ? memUsage : 0}
+              muted={!online}
+              value={online ? undefined : na}
               sub={
                 isShowValueUnderProgressBar ? (
                   <>
                     <span>
                       {safeNumber(node.mem_total) > 0
                         ? fmtBytes(node.mem_total)
-                        : t("node.notAvailable")}
+                        : na}
                     </span>
-                    <span>
-                      {stats ? fmtBytes(stats.ram) : t("node.notAvailable")}
-                    </span>
+                    <span>{online ? fmtBytes(stats.ram) : na}</span>
                   </>
                 ) : undefined
               }
@@ -211,22 +213,24 @@ export const NodeGrid = ({
             {enableSwap && (
               <MetricRow
                 label={t("node.swap")}
-                percent={swapUsage}
-                muted={!isOnline || safeNumber(node.swap_total) <= 0}
+                percent={online ? swapUsage : 0}
+                muted={!online || !node.swap_total}
                 value={
-                  safeNumber(node.swap_total) > 0 ? undefined : t("node.off")
+                  !online
+                    ? na
+                    : !node.swap_total
+                    ? t("node.off")
+                    : undefined
                 }
                 sub={
                   isShowValueUnderProgressBar ? (
                     <>
                       <span>
-                        {safeNumber(node.swap_total) > 0
-                          ? fmtBytes(node.swap_total)
-                          : t("node.notEnabled")}
+                        {!node.swap_total
+                          ? t("node.notEnabled")
+                          : fmtBytes(node.swap_total)}
                       </span>
-                      <span>
-                        {stats ? fmtBytes(stats.swap) : t("node.notAvailable")}
-                      </span>
+                      <span>{online ? fmtBytes(stats.swap) : na}</span>
                     </>
                   ) : undefined
                 }
@@ -234,19 +238,18 @@ export const NodeGrid = ({
             )}
             <MetricRow
               label={t("node.disk")}
-              percent={diskUsage}
-              muted={!isOnline}
+              percent={online ? diskUsage : 0}
+              muted={!online}
+              value={online ? undefined : na}
               sub={
                 isShowValueUnderProgressBar ? (
                   <>
                     <span>
                       {safeNumber(node.disk_total) > 0
                         ? fmtBytes(node.disk_total)
-                        : t("node.notAvailable")}
+                        : na}
                     </span>
-                    <span>
-                      {stats ? fmtBytes(stats.disk) : t("node.notAvailable")}
-                    </span>
+                    <span>{online ? fmtBytes(stats.disk) : na}</span>
                   </>
                 ) : undefined
               }
@@ -255,9 +258,15 @@ export const NodeGrid = ({
             {selectTrafficProgressStyle === "linear" && (
               <MetricRow
                 label={t("node.traffic")}
-                percent={trafficPercentage}
-                muted={!isOnline || !hasTrafficLimit}
-                value={hasTrafficLimit ? undefined : t("node.off")}
+                percent={online ? trafficPercentage : 0}
+                muted={!online || !hasTrafficLimit}
+                value={
+                  !online
+                    ? na
+                    : hasTrafficLimit
+                    ? undefined
+                    : t("node.off")
+                }
                 sub={
                   <>
                     <span>
@@ -267,13 +276,13 @@ export const NodeGrid = ({
                       )}
                     </span>
                     <span>
-                      {stats
+                      {online
                         ? `${t("node.uploadPrefix")} ${fmtBytes(
                             stats.net_total_up
                           )} ${t("node.downloadPrefix")} ${fmtBytes(
                             stats.net_total_down
                           )}`
-                        : t("node.notAvailable")}
+                        : na}
                     </span>
                   </>
                 }
@@ -284,7 +293,7 @@ export const NodeGrid = ({
           {selectTrafficProgressStyle === "circular" && (
             <div className="rounded-xl border border-(--accent-a4)/40 bg-(--accent-a2)/50 p-2.5">
               <div className="flex items-center gap-3">
-                {hasTrafficLimit ? (
+                {hasTrafficLimit && online ? (
                   <CircleProgress
                     value={trafficPercentage}
                     size={44}
@@ -292,14 +301,14 @@ export const NodeGrid = ({
                     centerClassName="text-xs font-semibold"
                   />
                 ) : (
-                  <div className="grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-(--accent-6)/60 text-xs font-semibold text-(--card-ink-soft)">
-                    {t("node.off")}
+                  <div className="grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-(--accent-6)/60 text-center text-xs font-semibold text-(--card-ink-soft)">
+                    {hasTrafficLimit ? na : t("node.off")}
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2 text-[13px] text-(--card-ink-soft)">
                     <span className="font-semibold">{t("node.traffic")}</span>
-                    {hasTrafficLimit && isOnline && stats && (
+                    {hasTrafficLimit && online && (
                       <span className="truncate font-semibold">
                         {formatTrafficLimit(
                           node.traffic_limit,
@@ -311,15 +320,11 @@ export const NodeGrid = ({
                   <div className="mt-1 flex flex-col gap-0.5 text-[13px] font-semibold leading-tight">
                     <span className="truncate">
                       {t("node.uploadPrefix")}{" "}
-                      {stats
-                        ? fmtBytes(stats.net_total_up)
-                        : t("node.notAvailable")}
+                      {online ? fmtBytes(stats.net_total_up) : na}
                     </span>
                     <span className="truncate">
                       {t("node.downloadPrefix")}{" "}
-                      {stats
-                        ? fmtBytes(stats.net_total_down)
-                        : t("node.notAvailable")}
+                      {online ? fmtBytes(stats.net_total_down) : na}
                     </span>
                   </div>
                 </div>
@@ -334,11 +339,11 @@ export const NodeGrid = ({
             <div className="flex items-center gap-2 font-semibold">
               <span>
                 {t("node.uploadPrefix")}{" "}
-                {stats ? fmtBytes(stats.net_out, true) : t("node.notAvailable")}
+                {online ? fmtBytes(stats.net_out, true) : na}
               </span>
               <span>
                 {t("node.downloadPrefix")}{" "}
-                {stats ? fmtBytes(stats.net_in, true) : t("node.notAvailable")}
+                {online ? fmtBytes(stats.net_in, true) : na}
               </span>
             </div>
           </div>
@@ -362,7 +367,7 @@ export const NodeGrid = ({
                 {stackedLabel(t("node.uptime"))}
               </div>
               <div className="mt-0.5 truncate font-semibold">
-                {isOnline && stats
+                {online
                   ? formatUptime(safeNumber(stats.uptime))
                   : t("node.offline")}
               </div>

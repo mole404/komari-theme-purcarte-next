@@ -18,6 +18,7 @@ import { useNodeCommons } from "@/hooks/useNodeCommons";
 import { useLocale } from "@/config/hooks";
 import { NodeDisplayContainer } from "./NodeDisplay";
 import { ProgressBar } from "../ui/progress-bar";
+import { safeNumber } from "../ui/metric-row";
 
 const stackedLabel = (text: string) => text.replace(/[:：]\s*$/, "");
 
@@ -93,7 +94,9 @@ export const NodeCompact = ({
   } = useNodeCommons(node);
   const { t } = useLocale();
   const navigate = useNavigate();
+  const online = Boolean(isOnline && stats);
   const riseStyle = { "--stagger": index } as CSSProperties;
+  const na = t("node.notAvailable");
 
   return (
     <div className="aurora-lift h-full min-w-0" style={riseStyle}>
@@ -171,23 +174,33 @@ export const NodeCompact = ({
             <CompactMetric
               icon={CpuIcon}
               label={t("node.cpu")}
-              value={`${cpuUsage.toFixed(0)}%`}
-              sub={`${node.cpu_cores} ${t("node.cores")}`}
-              percent={cpuUsage}
+              value={
+                online ? `${safeNumber(cpuUsage).toFixed(0)}%` : na
+              }
+              sub={
+                safeNumber(node.cpu_cores) > 0
+                  ? `${safeNumber(node.cpu_cores)} ${t("node.cores")}`
+                  : na
+              }
+              percent={online ? cpuUsage : 0}
             />
             <CompactMetric
               icon={MemoryStickIcon}
               label={t("node.mem")}
-              value={`${memUsage.toFixed(0)}%`}
+              value={
+                online ? `${safeNumber(memUsage).toFixed(0)}%` : na
+              }
               sub={formatBytes(node.mem_total)}
-              percent={memUsage}
+              percent={online ? memUsage : 0}
             />
             <CompactMetric
               icon={HardDriveIcon}
               label={t("node.disk")}
-              value={`${diskUsage.toFixed(0)}%`}
+              value={
+                online ? `${safeNumber(diskUsage).toFixed(0)}%` : na
+              }
               sub={formatBytes(node.disk_total)}
-              percent={diskUsage}
+              percent={online ? diskUsage : 0}
             />
           </div>
 
@@ -200,11 +213,11 @@ export const NodeCompact = ({
               <div className="mt-1 flex flex-col gap-0.5 text-[13px] font-semibold leading-tight tabular-nums">
                 <span className="truncate">
                   {t("node.uploadPrefix")}{" "}
-                  {stats ? formatBytes(stats.net_out, true) : t("node.notAvailable")}
+                  {online ? formatBytes(stats.net_out, true) : na}
                 </span>
                 <span className="truncate">
                   {t("node.downloadPrefix")}{" "}
-                  {stats ? formatBytes(stats.net_in, true) : t("node.notAvailable")}
+                  {online ? formatBytes(stats.net_in, true) : na}
                 </span>
               </div>
             </div>
@@ -216,13 +229,11 @@ export const NodeCompact = ({
               <div className="mt-1 flex flex-col gap-0.5 text-[13px] font-semibold leading-tight tabular-nums">
                 <span className="truncate">
                   {t("node.uploadPrefix")}{" "}
-                  {stats ? formatBytes(stats.net_total_up) : t("node.notAvailable")}
+                  {online ? formatBytes(stats.net_total_up) : na}
                 </span>
                 <span className="truncate">
                   {t("node.downloadPrefix")}{" "}
-                  {stats
-                    ? formatBytes(stats.net_total_down)
-                    : t("node.notAvailable")}
+                  {online ? formatBytes(stats.net_total_down) : na}
                 </span>
               </div>
             </div>
@@ -250,9 +261,7 @@ export const NodeCompact = ({
                 {stackedLabel(t("node.uptime"))}
               </div>
               <div className="mt-0.5 truncate font-semibold">
-                {isOnline && stats
-                  ? formatUptime(stats.uptime)
-                  : t("node.offline")}
+                {online ? formatUptime(stats.uptime) : t("node.offline")}
               </div>
             </div>
           </div>

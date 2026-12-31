@@ -137,22 +137,37 @@ export const StatsBar = (props: StatsBarProps) => {
 
   if (isShowStatsInHeader && !isMobile) {
     return (
-      <div className="flex items-center gap-2">
-        {enableGroupedBar && (
-          <GroupSelector
-            groups={groups}
-            selectedGroup={selectedGroup}
-            onSelectGroup={onSelectGroup}
-          />
+      // 800-900px 视口下标题栏中间可用宽度约 400-500px：把 StatsBar 设为容器查询，
+      // 按可用宽度依次收起时间/地区/在线数，保留分组、流量、网速与排序，避免横向溢出。
+      <div className="@container flex w-full min-w-0 items-center justify-center gap-2">
+        {showGroupTabs && (
+          <div className="flex min-w-0 shrink items-center @max-[700px]:max-w-[6rem]">
+            <GroupSelector
+              groups={groups}
+              selectedGroup={selectedGroup}
+              onSelectGroup={onSelectGroup}
+            />
+          </div>
         )}
-        <div className="flex items-center gap-1.5">
-          <CurrentTimeChip isInHeader={true} isMobile={isMobile} />
+        <div className="flex min-w-0 items-center gap-1.5">
+          <CurrentTimeChip
+            isInHeader={true}
+            isMobile={isMobile}
+            className="@max-[640px]:hidden"
+          />
           {resolvedStats.map(({ key, ...rest }) => (
             <StatChip
               key={key}
               {...rest}
               isInHeader={true}
               isMobile={isMobile}
+              className={
+                key === "regionOverview"
+                  ? "@max-[500px]:hidden"
+                  : key === "currentOnline"
+                    ? "@max-[420px]:hidden"
+                    : undefined
+              }
             />
           ))}
           {enableSortControl && (
@@ -175,25 +190,44 @@ export const StatsBar = (props: StatsBarProps) => {
     />
   ) : null;
 
+  // 响应式列数（按 Card 的内容宽度做容器查询，不跟随视口）：
+  // - < 700px：2 列；分组按钮占满整行，未开排序时最后一格（网络速率）拉满避免空格，
+  //   开启排序时 5 个信息格 + 排序格正好 3 行 2 列，排序紧挨网速，不再被单独挤到下一行。
+  // - 700-1100px：3 列（1024 视口约 900px、1440 打开 24rem 设置侧栏后约 880px 都落在这里）；
+  //   5/6/7 个格子按余数让最后一格跨 2/3 列补满，避免裁切和空位。
+  // - >= 1100px（6/5 列）或 >= 1272px（含排序的 7 列，保证 15px 字号下最长数值不裁切）：
+  //   保持原有等分桌面布局，1440 默认主宽度下与旧观感一致。
   const lgCols = (showGroupTabs ? 6 : 5) + (sortAction ? 1 : 0);
+  const desktopColsClass =
+    lgCols === 5
+      ? "@min-[1100px]:grid-cols-5"
+      : lgCols === 6
+        ? "@min-[1100px]:grid-cols-6"
+        : "@min-[1272px]:grid-cols-7";
+
+  const lastChildSpanClass =
+    lgCols === 7
+      ? "@min-[700px]:[&>*:last-child]:col-span-3 @min-[1272px]:[&>*:last-child]:col-span-1"
+      : lgCols === 6
+        ? showGroupTabs
+          ? "[&>*:last-child]:col-span-2 @min-[700px]:[&>*:last-child]:col-span-1"
+          : ""
+        : "[&>*:last-child]:col-span-2 @min-[1100px]:[&>*:last-child]:col-span-1";
 
   return (
     <Card
       className={cn(
-        "page-fade-in relative my-4 min-w-[300px] overflow-hidden text-primary",
+        "page-fade-in relative my-4 min-w-[300px] overflow-hidden text-primary @container",
         isMobile ? "p-2 text-xs" : "p-2"
       )}>
       <div
         className={cn(
-          "grid min-w-0 grid-cols-2 gap-2 max-lg:[&>*:last-child]:col-span-2",
-          lgCols === 5
-            ? "lg:grid-cols-5"
-            : lgCols === 6
-              ? "lg:grid-cols-6"
-              : "lg:grid-cols-7"
+          "grid min-w-0 grid-cols-2 gap-2 @min-[700px]:grid-cols-3",
+          desktopColsClass,
+          lastChildSpanClass
         )}>
         {showGroupTabs && (
-          <div className="col-span-2 flex w-full items-center justify-center lg:col-span-1 max-lg:[&>button]:w-full max-lg:[&>button]:justify-center">
+          <div className="col-span-2 flex w-full items-center justify-center @min-[700px]:col-span-1 @max-[699px]:[&>button]:w-full @max-[699px]:[&>button]:justify-center">
             <GroupSelector
               groups={groups}
               selectedGroup={selectedGroup}
@@ -206,7 +240,7 @@ export const StatsBar = (props: StatsBarProps) => {
           <StatChip key={key} {...rest} isMobile={isMobile} />
         ))}
         {sortAction && (
-          <div className="col-span-2 flex items-center justify-center lg:col-span-1">
+          <div className="flex items-center justify-center">
             {sortAction}
           </div>
         )}

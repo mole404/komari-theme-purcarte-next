@@ -46,11 +46,11 @@ export const NodeDetailModal = ({ node, onClose }: NodeDetailModalProps) => {
       }`}
       onClick={handleClose}>
       <div
-        className={`purcarte-blur purcarte-blur-fixed theme-modal-style p-6 w-full max-w-5xl max-h-[85vh] transition-transform duration-200 ${
+        className={`purcarte-blur purcarte-blur-fixed theme-modal-style flex max-h-[85vh] w-full max-w-5xl flex-col p-6 transition-transform duration-200 ${
           isOpen && !isClosing ? "scale-100" : "scale-95"
         }`}
         onClick={(e) => e.stopPropagation()}>
-        <div className="mb-4 flex items-start justify-between gap-3 border-b border-(--accent-4)/50 pb-3">
+        <div className="mb-4 flex shrink-0 items-start justify-between gap-3 border-b border-(--accent-4)/50 pb-3">
           <div className="flex min-w-0 items-center gap-3">
             <Flag flag={node.region} />
             <div className="min-w-0">
@@ -74,8 +74,8 @@ export const NodeDetailModal = ({ node, onClose }: NodeDetailModalProps) => {
           </button>
         </div>
         <ScrollArea
-          className="h-[calc(85vh-120px)]"
-          viewportProps={{ className: "p-2" }}>
+          className="flex min-h-0 flex-1 flex-col"
+          viewportProps={{ className: "h-auto min-h-0 flex-1 p-2" }}>
           <div className="space-y-4 @container">
             {enableInstanceDetail && node && <Instance node={node} />}
             {enablePingChart && (

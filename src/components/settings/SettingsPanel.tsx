@@ -94,24 +94,34 @@ const SettingsPanel = ({ isOpen, onClose }: SettingsPanelProps) => {
     }
   };
 
-  const handleSave = useCallback(async () => {
-    try {
-      await apiService.saveThemeSettings(
-        publicSettings?.theme || "",
-        editingConfig
-      );
-      toast.success(t("setting.saveSuccess"));
-      if (toastId.current) {
-        toast.dismiss(toastId.current);
-        toastId.current = null;
+  const persistConfig = useCallback(
+    async (configToSave: Partial<ConfigOptions>) => {
+      try {
+        const result = await apiService.saveThemeSettings(
+          publicSettings?.theme || "",
+          configToSave
+        );
+        if (!result || result.status !== "success") {
+          throw new Error(result?.message || "Failed to save theme settings");
+        }
+        toast.success(t("setting.saveSuccess"));
+        if (toastId.current) {
+          toast.dismiss(toastId.current);
+          toastId.current = null;
+        }
+        await reloadConfig();
+        onClose();
+      } catch (error) {
+        console.error(t("setting.saveThemeError"), error);
+        toast.error(t("setting.saveError"));
       }
-      await reloadConfig();
-      onClose();
-    } catch (error) {
-      console.error(t("setting.saveThemeError"), error);
-      toast.error(t("setting.saveError"));
-    }
-  }, [editingConfig, onClose, publicSettings, reloadConfig, t]);
+    },
+    [onClose, publicSettings, reloadConfig, t]
+  );
+
+  const handleSave = useCallback(async () => {
+    await persistConfig(editingConfig);
+  }, [editingConfig, persistConfig]);
 
   const handleReset = () => {
     toast(t("setting.resetConfirm"), {
@@ -259,7 +269,9 @@ const SettingsPanel = ({ isOpen, onClose }: SettingsPanelProps) => {
           toast.success(t("setting.importSuccess"), {
             action: {
               label: t("setting.save"),
-              onClick: () => setTimeout(() => handleSave(), 300),
+              onClick: () => {
+                void persistConfig(sanitizedConfig);
+              },
             },
           });
         } catch (error) {

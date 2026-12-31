@@ -12,6 +12,7 @@ export const StatChip = memo(
     isInHeader,
     isMobile,
     textLeft,
+    className,
   }: {
     label: string;
     lines: string[];
@@ -20,13 +21,15 @@ export const StatChip = memo(
     isInHeader?: boolean;
     isMobile: boolean;
     textLeft?: boolean;
+    className?: string;
   }) => {
     if (isInHeader) {
       return (
         <div
           className={cn(
             "flex shrink-0 bg-transition px-1.5 py-0.5 text-center items-center",
-            isLabelVertical ? "" : "flex-col"
+            isLabelVertical ? "" : "flex-col",
+            className
           )}>
           <div
             className={cn(
@@ -54,7 +57,8 @@ export const StatChip = memo(
       <div
         className={cn(
           "flex min-w-0 w-full items-center gap-2.5",
-          isMobile ? "px-1.5 py-1.5" : "px-2 py-1.5"
+          isMobile ? "px-1.5 py-1.5" : "px-2 py-1.5",
+          className
         )}>
         <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-(--accent-a3)/70 text-(--accent-11)">
           {Icon ? <Icon className="size-4" /> : null}
@@ -65,7 +69,9 @@ export const StatChip = memo(
           </div>
           <div
             className={`mt-1 flex flex-col gap-[3px] font-semibold leading-none tabular-nums text-(--card-ink) ${
-              isMobile ? "text-[13px]" : "text-[15px]"
+              isMobile
+                ? "text-[13px] @max-[330px]:text-xs"
+                : "text-[15px]"
             }`}>
             {lines.map((line, index) => (
               <span key={index} className="whitespace-nowrap">
@@ -80,7 +86,15 @@ export const StatChip = memo(
 );
 
 export const CurrentTimeChip = memo(
-  ({ isInHeader, isMobile }: { isInHeader?: boolean; isMobile: boolean }) => {
+  ({
+    isInHeader,
+    isMobile,
+    className,
+  }: {
+    isInHeader?: boolean;
+    isMobile: boolean;
+    className?: string;
+  }) => {
     const [time, setTime] = useState(() => new Date());
     const { t } = useLocale();
 
@@ -97,6 +111,7 @@ export const CurrentTimeChip = memo(
         lines={[time.toLocaleTimeString()]}
         isInHeader={isInHeader}
         isMobile={isMobile}
+        className={className}
       />
     );
   }

@@ -13,6 +13,7 @@ import { Tag } from "../ui/tag";
 import { useNodeCommons } from "@/hooks/useNodeCommons";
 import { CircleProgress } from "../ui/progress-circle";
 import { ProgressBar } from "../ui/progress-bar";
+import { safeNumber } from "../ui/metric-row";
 import Instance from "@/pages/instance/Instance";
 import PingChart from "@/pages/instance/PingChart";
 import { useAppConfig } from "@/config";
@@ -143,8 +144,15 @@ const NodeTableRow = ({
   useEffect(() => {
     if (isOpen) {
       setShouldRenderChart(true);
+      return;
     }
-  }, [isOpen]);
+    // 收起动画由 transitionend 清理；若 transitionend 未触发（如高度未变化/被打断），定时兜底
+    if (!shouldRenderChart) return;
+    const timeout = window.setTimeout(() => {
+      setShouldRenderChart(false);
+    }, 350);
+    return () => window.clearTimeout(timeout);
+  }, [isOpen, shouldRenderChart]);
 
   const {
     stats,
@@ -179,7 +187,7 @@ const NodeTableRow = ({
     return () => observer.disconnect();
   }, [isOpen, shouldRenderChart, enableInstanceDetail, enablePingChart]);
 
-  const hasTrafficLimit = node.traffic_limit !== 0 && isOnline && stats;
+  const hasTrafficLimit = safeNumber(node.traffic_limit) > 0 && isOnline && stats;
 
   return (
     <div className={cn("transition-colors", !isOnline && "bg-red-500/5")}>
@@ -229,7 +237,11 @@ const NodeTableRow = ({
 
         <ResourceCell
           icon={CpuIcon}
-          value={`${node.cpu_cores} ${t("node.cores")}`}
+          value={
+            safeNumber(node.cpu_cores) > 0
+              ? `${safeNumber(node.cpu_cores)} ${t("node.cores")}`
+              : t("node.notAvailable")
+          }
           percent={cpuUsage}
           showBar={enableListItemProgressBar}
           online={isOnline}
@@ -247,15 +259,15 @@ const NodeTableRow = ({
           <ResourceCell
             icon={MemoryStickIcon}
             value={
-              node.swap_total > 0
-                ? formatBytes(node.swap_total)
-                : t("node.off")
+              !node.swap_total
+                ? t("node.off")
+                : formatBytes(node.swap_total)
             }
             percent={swapUsage}
             showBar={enableListItemProgressBar}
             online={isOnline}
-            showPercent={node.swap_total > 0}
-            muted={node.swap_total <= 0}
+            showPercent={!!node.swap_total}
+            muted={!node.swap_total}
             na={t("node.notAvailable")}
           />
         )}
@@ -273,13 +285,17 @@ const NodeTableRow = ({
             <span className="text-(--card-ink-soft)">
               {t("node.uploadPrefix")}{" "}
             </span>
-            {stats ? formatBytes(stats.net_out, true) : t("node.notAvailable")}
+            {isOnline && stats
+              ? formatBytes(stats.net_out, true)
+              : t("node.notAvailable")}
           </div>
           <div className="truncate">
             <span className="text-(--card-ink-soft)">
               {t("node.downloadPrefix")}{" "}
             </span>
-            {stats ? formatBytes(stats.net_in, true) : t("node.notAvailable")}
+            {isOnline && stats
+              ? formatBytes(stats.net_in, true)
+              : t("node.notAvailable")}
           </div>
         </div>
 
@@ -288,7 +304,7 @@ const NodeTableRow = ({
             <span className="text-(--card-ink-soft)">
               {t("node.uploadPrefix")}{" "}
             </span>
-            {stats
+            {isOnline && stats
               ? formatBytes(stats.net_total_up)
               : t("node.notAvailable")}
           </div>
@@ -296,7 +312,7 @@ const NodeTableRow = ({
             <span className="text-(--card-ink-soft)">
               {t("node.downloadPrefix")}{" "}
             </span>
-            {stats
+            {isOnline && stats
               ? formatBytes(stats.net_total_down)
               : t("node.notAvailable")}
           </div>
@@ -365,31 +381,42 @@ const NodeTableRow = ({
           isOpen ? "opacity-100" : "opacity-0"
         )}
         style={{ maxHeight: isOpen ? contentHeight : 0 }}
-        onTransitionEnd={() => {
+        onTransitionEnd={(e) => {
+          if (e.target !== e.currentTarget) return;
+          if (e.propertyName !== "max-height") return;
           if (!isOpen) {
             setShouldRenderChart(false);
           }
         }}>
         {showContent && (
           <div ref={contentRef} className="border-t border-(--accent-a4)/35 p-3">
-            <div className={cn("grid gap-4", enablePingChart && "grid-cols-3")}>
+            <div
+              className={cn(
+                "grid items-start gap-4",
+                enablePingChart ? "grid-cols-5" : "grid-cols-1"
+              )}>
               {enableInstanceDetail && (
-                <div className="col-span-1 min-w-0">
+                <div
+                  className={cn(
+                    "min-w-0",
+                    enablePingChart && "col-span-3"
+                  )}>
                   <Instance node={node} compact />
                 </div>
               )}
               {enablePingChart && (
                 <div
-                  className={
-                    enableInstanceDetail ? "col-span-2 min-w-0" : "col-span-3 min-w-0"
-                  }>
+                  className={cn(
+                    "min-w-0",
+                    enableInstanceDetail ? "col-span-2" : "col-span-full"
+                  )}>
                   {shouldRenderChart && (
                     <PingChart node={node} hours={pingChartTimeInPreview} />
                   )}
                 </div>
               )}
               {!enableInstanceDetail && !enablePingChart && (
-                <div className="flex items-center justify-center py-6">
+                <div className="col-span-full flex items-center justify-center py-6">
                   <div className="text-[15px] font-semibold text-(--card-ink-soft)">
                     {t("homePage.noDetailsAvailable")}
                   </div>

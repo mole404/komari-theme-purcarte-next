@@ -9,9 +9,11 @@ import { mergeTexts, deepMerge } from "@/utils/localeUtils";
 
 const LEGACY_LOGO_URL = "/assets/logo.png";
 
-// logoUrl 留空或仍是旧版默认值时，回落到 Lite 的站点图标
-const resolveLogoUrl = (value?: string | null) => {
-  const trimmed = (value ?? "").trim();
+// logoUrl 留空或仍是旧版默认值时，回落到 Lite 的站点图标。
+// theme_settings 来自后端 JSON，历史脏数据可能是数字/对象/null，非字符串一律按空处理，
+// 不能让 .trim() 抛错导致 loadConfig 把整站误判成 private-unauthenticated。
+const resolveLogoUrl = (value: unknown) => {
+  const trimmed = typeof value === "string" ? value.trim() : "";
   return !trimmed || trimmed === LEGACY_LOGO_URL
     ? DEFAULT_CONFIG.logoUrl
     : trimmed;
@@ -46,7 +48,7 @@ export function ConfigProvider({ children }: ConfigProviderProps) {
             theme_settings: {
               ...((publicInfo.theme_settings as Record<string, unknown>) || {}),
               logoUrl: resolveLogoUrl(
-                (publicInfo.theme_settings as { logoUrl?: string } | null)
+                (publicInfo.theme_settings as Record<string, unknown> | null)
                   ?.logoUrl
               ),
             },

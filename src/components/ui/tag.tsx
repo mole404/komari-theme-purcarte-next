@@ -184,9 +184,12 @@ const Tag = React.forwardRef<HTMLDivElement, TagProps>(
         })}
         {hiddenCount > 0 && (
           <div className="absolute right-0 top-0 bottom-0 flex items-center">
+            {/* 弹层通过 Portal 渲染，点击仍会沿 React 树冒泡到外层卡片；把 stopPropagation
+                挂到 Tips 根节点上可同时拦住 +N 触发器与弹层内容，且不影响 Tips 内部点击处理 */}
             <Tips
               mode="popup"
               side="top"
+              onClick={(e) => e.stopPropagation()}
               trigger={
                 <span className="rt-reset rt-Badge rt-r-size-1 !text-xs bg-(--accent-a3) text-(--accent-11) rounded-md px-1.5 py-0.5 cursor-default">
                   +{hiddenCount}

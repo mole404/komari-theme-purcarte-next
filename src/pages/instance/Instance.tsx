@@ -13,6 +13,7 @@ import {
   formatUptime,
 } from "@/utils";
 import { CircleProgress } from "@/components/ui/progress-circle";
+import { safeNumber } from "@/components/ui/metric-row";
 import { useNodeCommons } from "@/hooks/useNodeCommons";
 import { useLiveData } from "@/contexts/LiveDataContext";
 import { useLocale } from "@/config/hooks";
@@ -214,11 +215,23 @@ const Instance = memo(({ node, compact = false }: InstanceProps) => {
   const { t } = useLocale();
 
   const na = "—";
-  const online = isOnline && stats;
-  const hasTrafficLimit = (node.traffic_limit ?? 0) > 0;
+  const online = Boolean(isOnline && stats);
+  const hasTrafficLimit = safeNumber(node.traffic_limit) > 0;
+
+  const formatStat = (value: unknown) => {
+    if (value === null || value === undefined || value === "") return na;
+    const num = Number(value);
+    return Number.isFinite(num) ? String(num) : na;
+  };
+
+  const lastUpdated = stats?.time ? new Date(stats.time) : null;
+  const lastUpdatedText =
+    lastUpdated && !Number.isNaN(lastUpdated.getTime())
+      ? lastUpdated.toLocaleString()
+      : na;
 
   const memSub =
-    node.swap_total === 0
+    !node.swap_total
       ? `${t("node.swap")} ${t("node.off")}`
       : online
       ? `${t("node.swap")} ${formatBytes(stats.swap)} / ${formatBytes(
@@ -239,8 +252,12 @@ const Instance = memo(({ node, compact = false }: InstanceProps) => {
           )}>
           <GaugeTile
             label={t("instancePage.cpu")}
-            value={`${node.cpu_cores} ${t("node.cores")}`}
-            sub={node.cpu_name}
+            value={
+              safeNumber(node.cpu_cores) > 0
+                ? `${safeNumber(node.cpu_cores)} ${t("node.cores")}`
+                : na
+            }
+            sub={node.cpu_name || na}
             percentage={online ? cpuUsage : 0}
             compact={compact}>
             {online ? undefined : na}
@@ -290,8 +307,8 @@ const Instance = memo(({ node, compact = false }: InstanceProps) => {
 
       <div
         className={cn(
-          "grid items-start gap-4 @3xl:grid-cols-2",
-          compact && "gap-3"
+          "grid items-start gap-4",
+          compact ? "gap-3 @xl:grid-cols-2" : "@3xl:grid-cols-2"
         )}>
         <SectionCard
           icon={CircuitBoard}
@@ -305,10 +322,11 @@ const Instance = memo(({ node, compact = false }: InstanceProps) => {
             <SpecItem
               icon={Cpu}
               label={t("instancePage.cpu")}
-              value={`${node.cpu_name}${
-                node.cpu_cores ? ` (x${node.cpu_cores})` : ""
+              value={`${node.cpu_name || na}${
+                safeNumber(node.cpu_cores) > 0
+                  ? ` (x${safeNumber(node.cpu_cores)})`
+                  : ""
               }`}
-            
               compact={compact}
             />
             <SpecItem
@@ -357,11 +375,10 @@ const Instance = memo(({ node, compact = false }: InstanceProps) => {
               icon={ArrowUpDown}
               label={t("instancePage.swap")}
               value={
-                node.swap_total === 0
+                !node.swap_total
                   ? t("node.off")
                   : formatBytes(node.swap_total)
               }
-            
               compact={compact}
             />
             <SpecItem
@@ -398,15 +415,15 @@ const Instance = memo(({ node, compact = false }: InstanceProps) => {
             <StatTile icon={Network} label={t("instancePage.connections")} compact={compact}>
               {online ? (
                 <div className="flex flex-col gap-0.5">
-                  <span>TCP {stats.connections}</span>
-                  <span>UDP {stats.connections_udp}</span>
+                  <span>TCP {formatStat(stats.connections)}</span>
+                  <span>UDP {formatStat(stats.connections_udp)}</span>
                 </div>
               ) : (
                 na
               )}
             </StatTile>
             <StatTile icon={ListTree} label={t("instancePage.processes")} compact={compact}>
-              {online ? stats.process : na}
+              {online ? formatStat(stats.process) : na}
             </StatTile>
             <StatTile icon={Clock} label={t("instancePage.runtime")} compact={compact}>
               {online ? formatUptime(stats.uptime) : na}
@@ -430,7 +447,7 @@ const Instance = memo(({ node, compact = false }: InstanceProps) => {
             <StatTile icon={RefreshCw} label={t("instancePage.lastUpdated")} compact={compact}>
               {online ? (
                 <span className="text-[13px] font-semibold">
-                  {new Date(stats.time).toLocaleString()}
+                  {lastUpdatedText}
                 </span>
               ) : (
                 na

@@ -29,20 +29,25 @@ export const GroupSelector = memo(
           <Button
             variant="secondary"
             size="sm"
-            className="group-filter-button h-8 shrink-0 gap-1.5 rounded-xl px-3 text-sm font-semibold outline-none focus-visible:border-transparent! focus-visible:ring-0! dark:text-(--primary)!">
-            <Layers className="size-4" />
-            <span className="max-w-[8rem] truncate">
+            className="group-filter-button h-8 min-w-0 max-w-full gap-1.5 rounded-xl px-3 text-sm font-semibold outline-none focus-visible:border-transparent! focus-visible:ring-0! dark:text-(--primary)!">
+            <Layers className="size-4 shrink-0" />
+            <span
+              className="min-w-0 max-w-[8rem] truncate"
+              title={
+                selectedGroup === ALL_GROUPS ? t("group.all") : selectedGroup
+              }>
               {selectedGroup === ALL_GROUPS ? t("group.all") : selectedGroup}
             </span>
-            <ChevronDown className="size-3.5 opacity-70" />
+            <ChevronDown className="size-3.5 shrink-0 opacity-70" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align={isMobile ? "center" : "start"}
           sideOffset={6}
-          className="min-w-[11rem] rounded-xl! bg-(--card)! p-1.5 text-(--card-ink)! max-lg:w-[var(--radix-dropdown-menu-trigger-width)]">
+          className="min-w-[11rem] max-h-[var(--radix-dropdown-menu-content-available-height,24rem)] rounded-xl! overflow-x-hidden! overflow-y-auto! overscroll-contain bg-(--card)! p-1.5 text-(--card-ink)! max-lg:w-[var(--radix-dropdown-menu-trigger-width)]">
           {groups.map((group) => {
             const active = selectedGroup === group;
+            const label = group === ALL_GROUPS ? t("group.all") : group;
             return (
               <DropdownMenuItem
                 key={group}
@@ -53,8 +58,8 @@ export const GroupSelector = memo(
                     : "hover:bg-(--accent-a2)! focus:bg-(--accent-a2)!"
                 )}
                 onSelect={() => onSelectGroup(group)}>
-                <span className="truncate">
-                  {group === ALL_GROUPS ? t("group.all") : group}
+                <span className="min-w-0 truncate" title={label}>
+                  {label}
                 </span>
                 {active && <Check className="size-4 shrink-0 text-(--accent-11)" />}
               </DropdownMenuItem>

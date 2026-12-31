@@ -52,62 +52,67 @@ const detectImageMime = (bytes: Uint8Array): string | null => {
   return null;
 };
 
-const cache = new Map<string, Promise<string>>();
-
-const loadLiteLogo = (src: string): Promise<string> => {
-  const existing = cache.get(src);
-  if (existing) return existing;
-
-  const fetchUrl = src.includes("?")
-    ? `${src}&v=theme-logo`
-    : `${src}?v=theme-logo`;
-  const promise = fetch(fetchUrl, { cache: "no-store" })
-    .then(async (res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const buffer = await res.arrayBuffer();
-      const mime = detectImageMime(new Uint8Array(buffer));
-      if (!mime) throw new Error("Unsupported image type");
-      return URL.createObjectURL(new Blob([buffer], { type: mime }));
-    })
-    .catch((error) => {
-      cache.delete(src);
-      throw error;
-    });
-
-  cache.set(src, promise);
-  return promise;
-};
-
+/**
+ * 解析 Logo 地址：
+ * - 普通图片 URL 直接使用；
+ * - Lite 的 /favicon.ico 重新拉取并按文件头包成正确的 Blob MIME，避免 image/x-icon + nosniff 时 PNG 无法显示。
+ *
+ * 每个 effect 拥有自己创建的 Blob URL，并在 src 变化 / 卸载时 revoke；
+ * 不再使用模块级永不释放的缓存。effect 只依赖 src，Header 常驻时同一地址只拉取一次。
+ */
 export const useLiteLogo = (src: string) => {
-  const [resolved, setResolved] = useState<string | null>(() =>
-    src && !isLiteFavicon(src) ? src : null
-  );
+  const [resolvedState, setResolvedState] = useState<{
+    src: string;
+    url: string | null;
+  }>({ src: "", url: null });
 
   useEffect(() => {
     let cancelled = false;
+    let objectUrl: string | null = null;
+    const controller = new AbortController();
 
     if (!src) {
-      setResolved(null);
+      setResolvedState({ src: "", url: null });
       return;
     }
     if (!isLiteFavicon(src)) {
-      setResolved(src);
+      setResolvedState({ src, url: src });
       return;
     }
 
-    setResolved(null);
-    loadLiteLogo(src)
-      .then((url) => {
-        if (!cancelled) setResolved(url);
+    setResolvedState({ src, url: null });
+
+    const fetchUrl = src.includes("?") ? `${src}&v=theme-logo` : `${src}?v=theme-logo`;
+    fetch(fetchUrl, { cache: "no-store", signal: controller.signal })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const buffer = await res.arrayBuffer();
+        if (cancelled) return;
+        const mime = detectImageMime(new Uint8Array(buffer));
+        if (!mime) throw new Error("Unsupported image type");
+        objectUrl = URL.createObjectURL(new Blob([buffer], { type: mime }));
+        setResolvedState({ src, url: objectUrl });
       })
-      .catch(() => {
-        if (!cancelled) setResolved(src);
+      .catch((error) => {
+        if (cancelled) return;
+        if ((error as { name?: string } | null)?.name === "AbortError") return;
+        // 取不到可识别的文件头时回落到原始地址，让 <img> 自己尝试；若也失败由 onError 隐藏
+        setResolvedState({ src, url: src });
       });
 
     return () => {
       cancelled = true;
+      controller.abort();
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+        objectUrl = null;
+      }
     };
   }, [src]);
 
-  return resolved;
+  // src 刚变化的这一帧先不暴露旧 Blob URL，避免短暂显示已被 revoke 的地址
+  if (resolvedState.src === src) {
+    return resolvedState.url;
+  }
+  return src && !isLiteFavicon(src) ? src : null;
 };

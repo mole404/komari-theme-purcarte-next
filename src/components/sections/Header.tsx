@@ -304,8 +304,18 @@ export const Header = forwardRef<HTMLElement, HeaderProps>((props, ref) => {
     isShowConfigEditButtonInLogined,
   } = useAppConfig();
   const isMobile = useIsMobile();
-  const resolvedLogoUrl = logoUrl?.trim() || "/favicon.ico";
+  const rawLogoUrl = typeof logoUrl === "string" ? logoUrl.trim() : "";
+  // 空值 / 旧版默认 /assets/logo.png 统一回落到 Lite 站点图标
+  const resolvedLogoUrl =
+    !rawLogoUrl || rawLogoUrl === "/assets/logo.png"
+      ? "/favicon.ico"
+      : rawLogoUrl;
   const logoSrc = useLiteLogo(enableLogo ? resolvedLogoUrl : "");
+  const [logoFailed, setLogoFailed] = useState(false);
+
+  useEffect(() => {
+    setLogoFailed(false);
+  }, [logoSrc, enableLogo]);
 
   useEffect(() => {
     if (titleText) {
@@ -327,8 +337,21 @@ export const Header = forwardRef<HTMLElement, HeaderProps>((props, ref) => {
         <div className="w-(--main-width) max-w-screen-2xl py-2 flex items-center justify-between">
           <div className="flex items-center theme-text-shadow text-accent-foreground">
             <a href="/" className="flex items-center gap-2 text-2xl font-bold">
-              {enableLogo && logoSrc && (
-                <img src={logoSrc} alt="logo" className="h-8" />
+              {enableLogo && !logoFailed && (
+                logoSrc ? (
+                  <img
+                    src={logoSrc}
+                    alt="logo"
+                    className="h-8 w-8 shrink-0 object-contain"
+                    onError={() => setLogoFailed(true)}
+                  />
+                ) : (
+                  // 加载 /favicon.ico 时先占住同样 32px 宽，避免标题横向跳动
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-8 w-8 shrink-0"
+                  />
+                )
               )}
               {enableTitle && (
                 <span
@@ -344,7 +367,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>((props, ref) => {
             isShowStatsInHeader &&
             !isMobile &&
             !isPrivate && (
-              <div className="flex-1 flex justify-center">
+              <div className="flex-1 min-w-0 flex justify-center">
                 <StatsBar {...(props as Required<StatsBarProps>)} />
               </div>
             )}

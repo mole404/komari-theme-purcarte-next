@@ -176,30 +176,42 @@ export const StatsBar = (props: StatsBarProps) => {
     />
   ) : null;
 
+  const lgCols = (showGroupTabs ? 6 : 5) + (sortAction ? 1 : 0);
+
   return (
     <Card
       className={cn(
-        "page-fade-in relative my-4 flex min-w-[300px] flex-col gap-2 overflow-hidden text-primary sm:flex-row sm:items-center",
+        "page-fade-in relative my-4 min-w-[300px] overflow-hidden text-primary",
         isMobile ? "p-2 text-xs" : "p-2"
       )}>
-      {showGroupTabs && (
-        <GroupSelector
-          groups={groups}
-          selectedGroup={selectedGroup}
-          onSelectGroup={onSelectGroup}
-        />
-      )}
-      <div className="grid min-w-0 flex-1 grid-cols-2 gap-2 lg:grid-cols-5 max-lg:[&>*:last-child]:col-span-2">
+      <div
+        className={cn(
+          "grid min-w-0 grid-cols-2 gap-2 max-lg:[&>*:last-child]:col-span-2",
+          lgCols === 5
+            ? "lg:grid-cols-5"
+            : lgCols === 6
+              ? "lg:grid-cols-6"
+              : "lg:grid-cols-7"
+        )}>
+        {showGroupTabs && (
+          <div className="col-span-2 flex items-center justify-start lg:col-span-1 lg:justify-center">
+            <GroupSelector
+              groups={groups}
+              selectedGroup={selectedGroup}
+              onSelectGroup={onSelectGroup}
+            />
+          </div>
+        )}
         <CurrentTimeChip isMobile={isMobile} />
         {resolvedStats.map(({ key, ...rest }) => (
           <StatChip key={key} {...rest} isMobile={isMobile} />
         ))}
+        {sortAction && (
+          <div className="col-span-2 flex items-center justify-center lg:col-span-1">
+            {sortAction}
+          </div>
+        )}
       </div>
-      {sortAction && (
-        <div className={isMobile ? "absolute right-2 top-2" : "shrink-0 pr-1"}>
-          {sortAction}
-        </div>
-      )}
     </Card>
   );
 };

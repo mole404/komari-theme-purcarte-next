@@ -8,6 +8,7 @@ export const StatChip = memo(
     label,
     lines,
     icon: Icon,
+    widthClass,
     isLabelVertical,
     isInHeader,
     isMobile,
@@ -16,6 +17,7 @@ export const StatChip = memo(
     label: string;
     lines: string[];
     icon?: ComponentType<{ className?: string }>;
+    widthClass?: string;
     isLabelVertical?: boolean;
     isInHeader?: boolean;
     isMobile: boolean;
@@ -51,19 +53,15 @@ export const StatChip = memo(
     }
 
     return (
-      <div className="flex min-w-0 items-center gap-2">
-        <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-(--accent-a3)/70 text-(--accent-11)">
-          {Icon ? <Icon className="size-3.5" /> : null}
+      <div className={cn("flex shrink-0 items-center gap-2.5", widthClass)}>
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-(--accent-a3)/70 text-(--accent-11)">
+          {Icon ? <Icon className="size-4" /> : null}
         </span>
         <div className="min-w-0">
-          <div className="truncate text-xs font-semibold leading-none text-(--theme-text-muted-color)">
+          <div className="truncate text-[13px] font-semibold leading-none text-(--theme-text-muted-color)">
             {label}
           </div>
-          <div
-            className={cn(
-              "mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold leading-none tabular-nums text-(--card-ink)",
-              isMobile ? "text-[13px]" : "text-sm"
-            )}>
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[15px] font-semibold leading-none tabular-nums text-(--card-ink)">
             {lines.map((line, index) => (
               <span key={index}>{line}</span>
             ))}
@@ -75,7 +73,15 @@ export const StatChip = memo(
 );
 
 export const CurrentTimeChip = memo(
-  ({ isInHeader, isMobile }: { isInHeader?: boolean; isMobile: boolean }) => {
+  ({
+    isInHeader,
+    isMobile,
+    widthClass,
+  }: {
+    isInHeader?: boolean;
+    isMobile: boolean;
+    widthClass?: string;
+  }) => {
     const [time, setTime] = useState(() => new Date());
     const { t } = useLocale();
 
@@ -90,6 +96,7 @@ export const CurrentTimeChip = memo(
         icon={Clock}
         label={t("statsBar.currentTime")}
         lines={[time.toLocaleTimeString()]}
+        widthClass={widthClass}
         isInHeader={isInHeader}
         isMobile={isMobile}
       />

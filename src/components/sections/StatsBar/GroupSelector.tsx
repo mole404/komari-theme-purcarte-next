@@ -8,8 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Layers } from "lucide-react";
-import { cn } from "@/utils";
+import { Check, ChevronDown, Layers } from "lucide-react";
 import type { StatsBarProps } from "./types";
 import { useLocale } from "@/config/hooks";
 import { ALL_GROUPS } from "@/hooks/useNodeCommons";
@@ -27,25 +26,28 @@ export const GroupSelector = memo(
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <Button
-            variant="default"
+            variant="secondary"
             size="sm"
-            className="h-7 shrink-0 rounded-full px-2 text-xs font-semibold">
-            <Layers className="mr-1.5 h-3.5 w-3.5" />
-            {selectedGroup === ALL_GROUPS ? t("group.all") : selectedGroup}
+            className="h-8 shrink-0 gap-1.5 rounded-xl px-3 text-sm font-semibold dark:text-(--primary)!">
+            <Layers className="size-4" />
+            <span className="max-w-[8rem] truncate">
+              {selectedGroup === ALL_GROUPS ? t("group.all") : selectedGroup}
+            </span>
+            <ChevronDown className="size-3.5 opacity-70" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="center">
+        <DropdownMenuContent align="start" className="min-w-[10rem]">
           <DropdownMenuLabel>{t("group.selectTitle")}</DropdownMenuLabel>
           <DropdownMenuSeparator />
           {groups.map((group) => (
             <DropdownMenuItem
               key={group}
-              className={cn(
-                "cursor-pointer text-sm",
-                selectedGroup === group && "bg-secondary/30 font-semibold"
-              )}
+              className="flex cursor-pointer items-center justify-between gap-2 text-sm font-semibold"
               onSelect={() => onSelectGroup(group)}>
-              {group === ALL_GROUPS ? t("group.all") : group}
+              <span className="truncate">
+                {group === ALL_GROUPS ? t("group.all") : group}
+              </span>
+              {selectedGroup === group && <Check className="size-4" />}
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>

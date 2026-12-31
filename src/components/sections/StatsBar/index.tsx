@@ -6,10 +6,8 @@ import { CurrentTimeChip, StatChip } from "./StatChips";
 import { GroupSelector } from "./GroupSelector";
 import { SortToggleMenu } from "./SortToggleMenu";
 import { useLocale } from "@/config/hooks";
-import { ALL_GROUPS } from "@/hooks/useNodeCommons";
 import type { StatsBarProps, SortKey } from "./types";
 import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import {
   ArrowUpDown,
   Gauge,
@@ -24,6 +22,7 @@ interface StatEntry {
   label: string;
   lines: string[];
   icon?: LucideIcon;
+  widthClass?: string;
   isLabelVertical?: boolean;
   textLeft?: boolean;
 }
@@ -89,18 +88,21 @@ export const StatsBar = (props: StatsBarProps) => {
           t("statsBar.currentOnline")
         ),
         icon: Server,
+        widthClass: "w-[120px]",
         lines: [loading ? "..." : `${stats.onlineCount} / ${stats.totalCount}`],
       },
       {
         key: "regionOverview",
         label: getLabel(t("statsBar.region"), t("statsBar.region")),
         icon: Globe,
+        widthClass: "w-[100px]",
         lines: [loading ? "..." : String(stats.uniqueRegions)],
       },
       {
         key: "trafficOverview",
         label: getLabel(t("statsBar.trafficShort"), t("statsBar.traffic")),
         icon: ArrowUpDown,
+        widthClass: "w-[240px]",
         lines: loading
           ? ["..."]
           : [
@@ -119,6 +121,7 @@ export const StatsBar = (props: StatsBarProps) => {
           t("statsBar.networkSpeed")
         ),
         icon: Gauge,
+        widthClass: "w-[250px]",
         lines: loading
           ? ["..."]
           : [
@@ -185,25 +188,14 @@ export const StatsBar = (props: StatsBarProps) => {
         isMobile ? "p-2 text-xs" : "p-2"
       )}>
       {showGroupTabs && (
-        <div className="flex max-w-full shrink-0 items-center gap-1 overflow-x-auto rounded-xl bg-(--accent-a2)/50 p-1">
-          {groups!.map((group: string) => (
-            <Button
-              key={group}
-              variant={selectedGroup === group ? "secondary" : "ghost"}
-              size="sm"
-              className={
-                selectedGroup === group
-                  ? "dark:text-(--primary)!"
-                  : "dark:text-(--secondary-foreground)!"
-              }
-              onClick={() => onSelectGroup?.(group)}>
-              {group === ALL_GROUPS ? t("group.all") : group}
-            </Button>
-          ))}
-        </div>
+        <GroupSelector
+          groups={groups}
+          selectedGroup={selectedGroup}
+          onSelectGroup={onSelectGroup}
+        />
       )}
       <div className="flex min-w-0 flex-1 flex-wrap items-center justify-evenly gap-x-4 gap-y-2 px-1 py-1">
-        <CurrentTimeChip isMobile={isMobile} />
+        <CurrentTimeChip isMobile={isMobile} widthClass="w-[150px]" />
         {resolvedStats.map(({ key, ...rest }) => (
           <StatChip key={key} {...rest} isMobile={isMobile} />
         ))}

@@ -375,7 +375,7 @@ const NodeTableRow = ({
             <div className={cn("grid gap-4", enablePingChart && "grid-cols-3")}>
               {enableInstanceDetail && (
                 <div className="col-span-1 min-w-0">
-                  <Instance node={node} />
+                  <Instance node={node} compact />
                 </div>
               )}
               {enablePingChart && (

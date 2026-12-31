@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/card";
 import type { NodeData } from "@/types/node";
 import {
+  cn,
   formatBytes,
   formatTrafficLimit,
   formatUptime,
@@ -37,19 +38,29 @@ const SectionCard = ({
   icon: Icon,
   title,
   children,
+  compact = false,
 }: {
   icon: ComponentType<{ className?: string }>;
   title: string;
   children: ReactNode;
+  compact?: boolean;
 }) => (
   <Card className="overflow-hidden">
-    <CardHeader className="flex flex-row items-center gap-2 space-y-0 p-4 pb-1">
+    <CardHeader
+      className={cn(
+        "flex flex-row items-center gap-2 space-y-0 p-4 pb-1",
+        compact && "p-3 pb-1"
+      )}>
       <span className="grid size-6 place-items-center rounded-lg bg-(--accent-a3) text-(--accent-11)">
         <Icon className="size-3.5" />
       </span>
-      <CardTitle className="text-[15px] font-bold">{title}</CardTitle>
+      <CardTitle className={cn("text-[15px] font-bold", compact && "text-sm")}>
+        {title}
+      </CardTitle>
     </CardHeader>
-    <CardContent className="p-4 pt-2">{children}</CardContent>
+    <CardContent className={cn("p-4 pt-2", compact && "p-3 pt-1.5")}>
+      {children}
+    </CardContent>
   </Card>
 );
 
@@ -58,28 +69,42 @@ const GaugeTile = ({
   value,
   sub,
   percentage,
+  compact = false,
   children,
 }: {
   label: string;
   value: ReactNode;
   sub?: string;
   percentage: number;
+  compact?: boolean;
   children?: ReactNode;
 }) => (
-  <div className="flex min-w-0 items-center gap-3 rounded-xl border border-(--accent-a4)/40 bg-(--accent-a2)/40 p-3">
+  <div
+    className={cn(
+      "flex min-w-0 items-center gap-3 rounded-xl border border-(--accent-a4)/40 bg-(--accent-a2)/40 p-3",
+      compact && "gap-2.5 p-2.5"
+    )}>
     <CircleProgress
       value={percentage}
       maxValue={100}
-      size={48}
-      strokeWidth={4.5}
+      size={compact ? 40 : 48}
+      strokeWidth={compact ? 4 : 4.5}
       centerClassName="text-xs font-semibold tabular-nums">
       {children}
     </CircleProgress>
     <div className="min-w-0 flex-1">
-      <div className="text-[13px] font-semibold leading-none text-(--theme-text-muted-color)">
+      <div
+        className={cn(
+          "text-[13px] font-semibold leading-none text-(--theme-text-muted-color)",
+          compact && "text-xs"
+        )}>
         {label}
       </div>
-      <div className="mt-1.5 break-words text-sm font-semibold leading-snug tabular-nums text-(--card-ink)">
+      <div
+        className={cn(
+          "mt-1.5 break-words text-sm font-semibold leading-snug tabular-nums text-(--card-ink)",
+          compact && "mt-1 text-[13px]"
+        )}>
         {value}
       </div>
       {sub ? (
@@ -97,20 +122,38 @@ const SpecItem = ({
   icon: Icon,
   label,
   value,
+  compact = false,
 }: {
   icon: ComponentType<{ className?: string }>;
   label: string;
   value: string;
+  compact?: boolean;
 }) => (
-  <div className="flex min-w-0 items-start gap-2.5 rounded-xl px-2 py-2">
-    <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-(--accent-a3)/70 text-(--accent-11)">
-      <Icon className="size-3.5" />
+  <div
+    className={cn(
+      "flex min-w-0 items-start gap-2.5 rounded-xl px-2 py-2",
+      compact && "gap-2 px-1.5 py-1.5"
+    )}>
+    <span
+      className={cn(
+        "mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-(--accent-a3)/70 text-(--accent-11)",
+        compact && "size-6"
+      )}>
+      <Icon className={cn("size-3.5", compact && "size-3")} />
     </span>
     <div className="min-w-0">
-      <div className="text-[13px] font-semibold leading-none text-(--theme-text-muted-color)">
+      <div
+        className={cn(
+          "text-[13px] font-semibold leading-none text-(--theme-text-muted-color)",
+          compact && "text-xs"
+        )}>
         {label}
       </div>
-      <div className="mt-1 break-words text-sm font-semibold leading-snug text-(--card-ink)">
+      <div
+        className={cn(
+          "mt-1 break-words text-sm font-semibold leading-snug text-(--card-ink)",
+          compact && "mt-0.5 text-[13px]"
+        )}>
         {value}
       </div>
     </div>
@@ -120,18 +163,32 @@ const SpecItem = ({
 const StatTile = ({
   icon: Icon,
   label,
+  compact = false,
   children,
 }: {
   icon: ComponentType<{ className?: string }>;
   label: string;
+  compact?: boolean;
   children: ReactNode;
 }) => (
-  <div className="min-w-0 rounded-xl border border-(--accent-a4)/40 bg-(--accent-a2)/40 p-3">
-    <div className="flex items-center gap-1.5 text-[13px] font-semibold leading-none text-(--theme-text-muted-color)">
+  <div
+    className={cn(
+      "min-w-0 rounded-xl border border-(--accent-a4)/40 bg-(--accent-a2)/40 p-3",
+      compact && "p-2.5"
+    )}>
+    <div
+      className={cn(
+        "flex items-center gap-1.5 text-[13px] font-semibold leading-none text-(--theme-text-muted-color)",
+        compact && "text-xs"
+      )}>
       <Icon className="size-3.5 shrink-0 text-(--accent-11)" />
       <span className="truncate">{label}</span>
     </div>
-    <div className="mt-2 break-words text-sm font-semibold leading-snug tabular-nums text-(--card-ink)">
+    <div
+      className={cn(
+        "mt-2 break-words text-sm font-semibold leading-snug tabular-nums text-(--card-ink)",
+        compact && "mt-1.5 text-[13px]"
+      )}>
       {children}
     </div>
   </div>
@@ -139,9 +196,10 @@ const StatTile = ({
 
 interface InstanceProps {
   node: NodeData;
+  compact?: boolean;
 }
 
-const Instance = memo(({ node }: InstanceProps) => {
+const Instance = memo(({ node, compact = false }: InstanceProps) => {
   const { liveData } = useLiveData();
   const nodeWithStats = useMemo(
     () => ({
@@ -169,14 +227,22 @@ const Instance = memo(({ node }: InstanceProps) => {
       : `${t("node.swap")} ${formatBytes(node.swap_total)}`;
 
   return (
-    <div className="@container space-y-4">
-      <SectionCard icon={Activity} title={t("instancePage.resourceOverview")}>
-        <div className="grid grid-cols-1 gap-3 @sm:grid-cols-2 @2xl:grid-cols-4">
+    <div className={cn("@container", compact ? "space-y-3" : "space-y-4")}>
+      <SectionCard
+        icon={Activity}
+        title={t("instancePage.resourceOverview")}
+        compact={compact}>
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-3 @sm:grid-cols-2 @2xl:grid-cols-4",
+            compact && "gap-2"
+          )}>
           <GaugeTile
             label={t("instancePage.cpu")}
             value={`${node.cpu_cores} ${t("node.cores")}`}
             sub={node.cpu_name}
-            percentage={online ? cpuUsage : 0}>
+            percentage={online ? cpuUsage : 0}
+            compact={compact}>
             {online ? undefined : na}
           </GaugeTile>
           <GaugeTile
@@ -185,7 +251,8 @@ const Instance = memo(({ node }: InstanceProps) => {
               online ? formatBytes(stats.ram) : na
             } / ${formatBytes(node.mem_total)}`}
             sub={memSub}
-            percentage={online ? memUsage : 0}>
+            percentage={online ? memUsage : 0}
+            compact={compact}>
             {online ? undefined : na}
           </GaugeTile>
           <GaugeTile
@@ -193,7 +260,8 @@ const Instance = memo(({ node }: InstanceProps) => {
             value={`${
               online ? formatBytes(stats.disk) : na
             } / ${formatBytes(node.disk_total)}`}
-            percentage={online ? diskUsage : 0}>
+            percentage={online ? diskUsage : 0}
+            compact={compact}>
             {online ? undefined : na}
           </GaugeTile>
           <GaugeTile
@@ -213,51 +281,77 @@ const Instance = memo(({ node }: InstanceProps) => {
               )
             }
             sub={formatTrafficLimit(node.traffic_limit, node.traffic_limit_type)}
-            percentage={online && hasTrafficLimit ? trafficPercentage : 0}>
+            percentage={online && hasTrafficLimit ? trafficPercentage : 0}
+            compact={compact}>
             {!online ? na : hasTrafficLimit ? undefined : "∞"}
           </GaugeTile>
         </div>
       </SectionCard>
 
-      <div className="grid items-start gap-4 @3xl:grid-cols-2">
-        <SectionCard icon={CircuitBoard} title={t("instancePage.hardwareSpecs")}>
-          <div className="grid gap-x-3 gap-y-0.5 @md:grid-cols-2">
+      <div
+        className={cn(
+          "grid items-start gap-4 @3xl:grid-cols-2",
+          compact && "gap-3"
+        )}>
+        <SectionCard
+          icon={CircuitBoard}
+          title={t("instancePage.hardwareSpecs")}
+          compact={compact}>
+          <div
+            className={cn(
+              "grid gap-x-3 gap-y-0.5 @md:grid-cols-2",
+              compact && "grid-cols-2 gap-x-2"
+            )}>
             <SpecItem
               icon={Cpu}
               label={t("instancePage.cpu")}
               value={`${node.cpu_name}${
                 node.cpu_cores ? ` (x${node.cpu_cores})` : ""
               }`}
+            
+              compact={compact}
             />
             <SpecItem
               icon={Boxes}
               label={t("instancePage.architecture")}
               value={node.arch || na}
+            
+              compact={compact}
             />
             <SpecItem
               icon={Layers}
               label={t("instancePage.virtualization")}
               value={node.virtualization || na}
+            
+              compact={compact}
             />
             <SpecItem
               icon={Monitor}
               label={t("instancePage.os")}
               value={node.os || na}
+            
+              compact={compact}
             />
             <SpecItem
               icon={Terminal}
               label={t("instancePage.kernelVersion")}
               value={node.kernel_version || t("node.notAvailable")}
+            
+              compact={compact}
             />
             <SpecItem
               icon={CircuitBoard}
               label={t("instancePage.gpu")}
               value={node.gpu_name || t("node.notAvailable")}
+            
+              compact={compact}
             />
             <SpecItem
               icon={MemoryStick}
               label={t("instancePage.mem")}
               value={formatBytes(node.mem_total)}
+            
+              compact={compact}
             />
             <SpecItem
               icon={ArrowUpDown}
@@ -267,18 +361,25 @@ const Instance = memo(({ node }: InstanceProps) => {
                   ? t("node.off")
                   : formatBytes(node.swap_total)
               }
+            
+              compact={compact}
             />
             <SpecItem
               icon={HardDrive}
               label={t("instancePage.disk")}
               value={formatBytes(node.disk_total)}
+            
+              compact={compact}
             />
           </div>
         </SectionCard>
 
-        <SectionCard icon={Gauge} title={t("instancePage.runtimeStatus")}>
-          <div className="grid grid-cols-2 gap-2">
-            <StatTile icon={Gauge} label={t("instancePage.load")}>
+        <SectionCard
+          icon={Gauge}
+          title={t("instancePage.runtimeStatus")}
+          compact={compact}>
+          <div className={cn("grid grid-cols-2 gap-2", compact && "gap-1.5")}>
+            <StatTile icon={Gauge} label={t("instancePage.load")} compact={compact}>
               {online ? (
                 <div className="flex flex-wrap gap-x-1.5">
                   {[stats.load, stats.load5, stats.load15].map((value, i) => {
@@ -294,7 +395,7 @@ const Instance = memo(({ node }: InstanceProps) => {
                 na
               )}
             </StatTile>
-            <StatTile icon={Network} label={t("instancePage.connections")}>
+            <StatTile icon={Network} label={t("instancePage.connections")} compact={compact}>
               {online ? (
                 <div className="flex flex-col gap-0.5">
                   <span>TCP {stats.connections}</span>
@@ -304,15 +405,15 @@ const Instance = memo(({ node }: InstanceProps) => {
                 na
               )}
             </StatTile>
-            <StatTile icon={ListTree} label={t("instancePage.processes")}>
+            <StatTile icon={ListTree} label={t("instancePage.processes")} compact={compact}>
               {online ? stats.process : na}
             </StatTile>
-            <StatTile icon={Clock} label={t("instancePage.runtime")}>
+            <StatTile icon={Clock} label={t("instancePage.runtime")} compact={compact}>
               {online ? formatUptime(stats.uptime) : na}
             </StatTile>
             <StatTile
               icon={ArrowUpDown}
-              label={t("instancePage.realtimeNetwork")}>
+              label={t("instancePage.realtimeNetwork")} compact={compact}>
               {online ? (
                 <div className="flex flex-col gap-0.5">
                   <span>
@@ -326,7 +427,7 @@ const Instance = memo(({ node }: InstanceProps) => {
                 na
               )}
             </StatTile>
-            <StatTile icon={RefreshCw} label={t("instancePage.lastUpdated")}>
+            <StatTile icon={RefreshCw} label={t("instancePage.lastUpdated")} compact={compact}>
               {online ? (
                 <span className="text-[13px] font-semibold">
                   {new Date(stats.time).toLocaleString()}

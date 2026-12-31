@@ -47,7 +47,7 @@ const SectionCard = ({
       <span className="grid size-6 place-items-center rounded-lg bg-(--accent-a3) text-(--accent-11)">
         <Icon className="size-3.5" />
       </span>
-      <CardTitle className="text-sm font-bold">{title}</CardTitle>
+      <CardTitle className="text-[15px] font-bold">{title}</CardTitle>
     </CardHeader>
     <CardContent className="p-4 pt-2">{children}</CardContent>
   </Card>
@@ -72,19 +72,19 @@ const GaugeTile = ({
       maxValue={100}
       size={48}
       strokeWidth={4.5}
-      centerClassName="text-[11px] font-semibold tabular-nums">
+      centerClassName="text-xs font-semibold tabular-nums">
       {children}
     </CircleProgress>
     <div className="min-w-0 flex-1">
-      <div className="text-xs font-semibold leading-none text-(--theme-text-muted-color)">
+      <div className="text-[13px] font-semibold leading-none text-(--theme-text-muted-color)">
         {label}
       </div>
-      <div className="mt-1.5 break-words text-[13px] font-semibold leading-snug tabular-nums text-(--card-ink)">
+      <div className="mt-1.5 break-words text-sm font-semibold leading-snug tabular-nums text-(--card-ink)">
         {value}
       </div>
       {sub ? (
         <div
-          className="mt-0.5 truncate text-[11px] font-semibold leading-snug text-(--theme-text-muted-color)"
+          className="mt-0.5 truncate text-xs font-semibold leading-snug text-(--theme-text-muted-color)"
           title={sub}>
           {sub}
         </div>
@@ -107,10 +107,10 @@ const SpecItem = ({
       <Icon className="size-3.5" />
     </span>
     <div className="min-w-0">
-      <div className="text-xs font-semibold leading-none text-(--theme-text-muted-color)">
+      <div className="text-[13px] font-semibold leading-none text-(--theme-text-muted-color)">
         {label}
       </div>
-      <div className="mt-1 break-words text-[13px] font-semibold leading-snug text-(--card-ink)">
+      <div className="mt-1 break-words text-sm font-semibold leading-snug text-(--card-ink)">
         {value}
       </div>
     </div>
@@ -127,11 +127,11 @@ const StatTile = ({
   children: ReactNode;
 }) => (
   <div className="min-w-0 rounded-xl border border-(--accent-a4)/40 bg-(--accent-a2)/40 p-3">
-    <div className="flex items-center gap-1.5 text-xs font-semibold leading-none text-(--theme-text-muted-color)">
+    <div className="flex items-center gap-1.5 text-[13px] font-semibold leading-none text-(--theme-text-muted-color)">
       <Icon className="size-3.5 shrink-0 text-(--accent-11)" />
       <span className="truncate">{label}</span>
     </div>
-    <div className="mt-2 break-words text-[13px] font-semibold leading-snug tabular-nums text-(--card-ink)">
+    <div className="mt-2 break-words text-sm font-semibold leading-snug tabular-nums text-(--card-ink)">
       {children}
     </div>
   </div>
@@ -328,7 +328,7 @@ const Instance = memo(({ node }: InstanceProps) => {
             </StatTile>
             <StatTile icon={RefreshCw} label={t("instancePage.lastUpdated")}>
               {online ? (
-                <span className="text-xs font-semibold">
+                <span className="text-[13px] font-semibold">
                   {new Date(stats.time).toLocaleString()}
                 </span>
               ) : (

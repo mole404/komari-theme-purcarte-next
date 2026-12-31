@@ -254,7 +254,7 @@
   }
 
   .theme-modal-style {
-    @apply rounded-xl box-border border! border-(--accent-a4)! shadow-2xl shadow-black/25;
+    @apply rounded-2xl box-border border! border-(--accent-a4)! shadow-2xl shadow-black/25;
   }
 
   /* 弹窗里的卡片不再重复磨砂、边框也收敛，避免在弹窗里再套一层发光边 */

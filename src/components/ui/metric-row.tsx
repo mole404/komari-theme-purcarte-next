@@ -40,7 +40,7 @@ export const MetricRow = ({
   return (
     <div className="space-y-1.5">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[13px] font-medium text-(--theme-text-muted-color)">
+        <span className="text-[13px] font-semibold text-(--theme-text-muted-color)">
           {label}
         </span>
         <span
@@ -53,7 +53,7 @@ export const MetricRow = ({
       </div>
       <ProgressBar value={pct} h={barHeight} />
       {sub && (
-        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs font-medium tabular-nums text-(--theme-text-muted-color)">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs font-semibold tabular-nums text-(--theme-text-muted-color)">
           {sub}
         </div>
       )}

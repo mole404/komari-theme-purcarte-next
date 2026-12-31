@@ -335,7 +335,7 @@ const SettingsPanel = ({ isOpen, onClose }: SettingsPanelProps) => {
           }`}>
           <ArrowLeft className="h-4 w-4" />
         </span>
-        <div className="text-sm text-gray-500 dark:text-gray-400 flex items-center flex-wrap">
+        <div className="text-sm text-(--theme-text-muted-color) flex items-center flex-wrap">
           <span
             className={
               currentPage !== "main"
@@ -385,7 +385,7 @@ const SettingsPanel = ({ isOpen, onClose }: SettingsPanelProps) => {
         </div>
       </div>
       {settingsConfigError && (
-        <div className="mb-4 theme-card-style rounded-lg border border-red-500/50 p-3 text-sm">
+        <div className="mb-4 theme-card-style rounded-xl border border-red-500/50 p-3 text-sm">
           <p className="font-semibold">{t("setting.fetchErrorTitle")}</p>
           <p className="mt-1 text-xs break-all opacity-80">
             {settingsConfigError}

@@ -47,7 +47,7 @@ export const NodeDetailModal = ({ node, onClose }: NodeDetailModalProps) => {
           </h2>
           <button
             onClick={handleClose}
-            className="-mr-2 -mt-1 rounded-lg p-1.5 text-secondary-foreground hover:text-primary hover:bg-(--accent-a3) transition-colors">
+            className="-mr-2 -mt-1 rounded-xl p-1.5 text-secondary-foreground hover:text-primary hover:bg-(--accent-a3) transition-colors">
             <X className="h-5 w-5" />
           </button>
         </div>

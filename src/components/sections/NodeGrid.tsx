@@ -126,7 +126,7 @@ export const NodeGrid = ({
             type="button"
             aria-label={t("node.details", { name: node.name })}
             onClick={onShowDetails}
-            className="grid size-7 shrink-0 place-items-center rounded-lg text-(--theme-text-muted-color) transition-colors hover:bg-(--accent-a3) hover:text-primary">
+            className="grid size-7 shrink-0 place-items-center rounded-xl text-(--theme-text-muted-color) transition-colors hover:bg-(--accent-a3) hover:text-primary">
             <Info className="size-4" />
           </button>
         </CardHeader>
@@ -143,7 +143,7 @@ export const NodeGrid = ({
             !isOnline && "text-(--theme-text-muted-color)"
           )}>
           {isShowHWBarInCard && (
-            <div className="flex items-center justify-between gap-2 rounded-lg bg-(--accent-a2)/60 px-2.5 py-1.5 text-xs font-medium text-(--theme-text-muted-color)">
+            <div className="flex items-center justify-between gap-2 rounded-xl bg-(--accent-a2)/60 px-2.5 py-1.5 text-xs font-medium text-(--theme-text-muted-color)">
               <span className="flex min-w-0 items-center gap-1">
                 <CpuIcon className="size-3.5 shrink-0 text-(--accent-11)" />
                 <span className="truncate">
@@ -277,15 +277,15 @@ export const NodeGrid = ({
                     centerClassName="text-[11px] font-semibold"
                   />
                 ) : (
-                  <div className="grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-(--accent-6)/60 text-[11px] font-medium text-(--theme-text-muted-color)">
+                  <div className="grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-(--accent-6)/60 text-[11px] font-semibold text-(--theme-text-muted-color)">
                     {t("node.off")}
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2 text-xs text-(--theme-text-muted-color)">
-                    <span className="font-medium">{t("node.traffic")}</span>
+                    <span className="font-semibold">{t("node.traffic")}</span>
                     {hasTrafficLimit && isOnline && stats && (
-                      <span className="truncate">
+                      <span className="truncate font-medium">
                         {formatTrafficLimit(
                           node.traffic_limit,
                           node.traffic_limit_type
@@ -293,7 +293,7 @@ export const NodeGrid = ({
                       </span>
                     )}
                   </div>
-                  <div className="mt-1 flex flex-col gap-0.5 text-xs font-medium leading-tight">
+                  <div className="mt-1 flex flex-col gap-0.5 text-xs font-semibold leading-tight">
                     <span className="truncate">
                       {t("node.uploadPrefix")}{" "}
                       {stats
@@ -313,10 +313,10 @@ export const NodeGrid = ({
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
-            <span className="font-medium text-(--theme-text-muted-color)">
+            <span className="font-semibold text-(--theme-text-muted-color)">
               {t("node.network")}
             </span>
-            <div className="flex items-center gap-2 font-medium">
+            <div className="flex items-center gap-2 font-semibold">
               <span>
                 {t("node.uploadPrefix")}{" "}
                 {stats ? fmtBytes(stats.net_out, true) : t("node.notAvailable")}
@@ -329,24 +329,24 @@ export const NodeGrid = ({
           </div>
 
           <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="font-medium text-(--theme-text-muted-color)">
+            <span className="font-semibold text-(--theme-text-muted-color)">
               {t("node.load")}
             </span>
-            <span className="truncate font-medium">{load}</span>
+            <span className="truncate font-semibold">{load}</span>
           </div>
 
-          <div className="mt-auto grid grid-cols-2 gap-2 rounded-lg bg-(--accent-a2)/55 px-2.5 py-2 text-xs">
+          <div className="mt-auto grid grid-cols-2 gap-2 rounded-xl bg-(--accent-a2)/55 px-2.5 py-2 text-xs">
             <div className="min-w-0">
-              <div className="font-medium text-(--theme-text-muted-color)">
+              <div className="font-semibold text-(--theme-text-muted-color)">
                 {stackedLabel(t("node.expiredAt"))}
               </div>
-              <div className="mt-0.5 truncate font-medium">{expired_at}</div>
+              <div className="mt-0.5 truncate font-semibold">{expired_at}</div>
             </div>
             <div className="min-w-0 border-l border-(--accent-4)/40 pl-2">
-              <div className="font-medium text-(--theme-text-muted-color)">
+              <div className="font-semibold text-(--theme-text-muted-color)">
                 {stackedLabel(t("node.uptime"))}
               </div>
-              <div className="mt-0.5 truncate font-medium">
+              <div className="mt-0.5 truncate font-semibold">
                 {isOnline && stats
                   ? formatUptime(safeNumber(stats.uptime))
                   : t("node.offline")}

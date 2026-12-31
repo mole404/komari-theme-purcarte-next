@@ -68,7 +68,7 @@ const SettingItem = ({
         return (
           <Input
             type="number"
-            className="theme-card-style"
+            
             value={localValue as number}
             onChange={(e) => setLocalValue(e.target.value)}
             onBlur={handleBlur}
@@ -78,7 +78,7 @@ const SettingItem = ({
         return (
           <Input
             type="text"
-            className="theme-card-style"
+            
             value={localValue as string}
             onChange={(e) => setLocalValue(e.target.value)}
             onBlur={handleBlur}
@@ -145,7 +145,7 @@ const SettingItem = ({
             {isModified && <span className="text-yellow-500 ml-2">*</span>}
           </span>
           {item.help && (
-            <p className="text-sm text-gray-500 mt-1">{item.help}</p>
+            <p className="text-sm text-(--theme-text-muted-color) mt-1">{item.help}</p>
           )}
         </div>
         <div className="mt-2 ml-3 shrink-0">{renderInput()}</div>
@@ -161,7 +161,7 @@ const SettingItem = ({
           {isModified && <span className="text-yellow-500 ml-2">*</span>}
         </span>
       </div>
-      {item.help && <p className="text-sm text-gray-500 mt-1">{item.help}</p>}
+      {item.help && <p className="text-sm text-(--theme-text-muted-color) mt-1">{item.help}</p>}
       <div className="mt-2">{renderInput()}</div>
     </div>
   );

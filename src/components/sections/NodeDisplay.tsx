@@ -75,7 +75,11 @@ export const NodeDetailModal = ({ node, onClose }: NodeDetailModalProps) => {
 
 interface NodeDisplayContainerProps {
   nodes: NodeData[];
-  children: (node: NodeData, onShowDetails: () => void) => React.ReactNode;
+  children: (
+    node: NodeData,
+    onShowDetails: () => void,
+    index: number
+  ) => React.ReactNode;
 }
 
 export const NodeDisplayContainer = ({
@@ -87,7 +91,9 @@ export const NodeDisplayContainer = ({
   return (
     <>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(18rem,1fr))] gap-4">
-        {nodes.map((node) => children(node, () => setSelectedNode(node)))}
+        {nodes.map((node, index) =>
+          children(node, () => setSelectedNode(node), index)
+        )}
       </div>
       {selectedNode && (
         <NodeDetailModal

@@ -84,6 +84,16 @@
   --purcarte-blur-fixed: 10px;
   --body-background-url: url("");
   --body-mask: rgba(0, 0, 0, 0);
+
+  /* Aurora 玻璃质感令牌 */
+  --aurora-edge-top: rgba(255, 255, 255, 0.9);
+  --aurora-edge-bottom: rgba(255, 255, 255, 0.28);
+  --aurora-sheen: rgba(255, 255, 255, 0.32);
+  --aurora-shadow: 0 1px 2px rgba(18, 16, 30, 0.06),
+    0 14px 34px -18px rgba(18, 16, 30, 0.28);
+  --aurora-shadow-lift: 0 2px 4px rgba(18, 16, 30, 0.08),
+    0 26px 54px -22px rgba(18, 16, 30, 0.36);
+  --aurora-ring: color-mix(in oklab, var(--accent-9, #8b5cf6) 45%, transparent);
 }
 
 .dark {
@@ -119,6 +129,15 @@
   --sidebar-accent-foreground: #fafafa;
   --sidebar-border: #ffffff1a;
   --sidebar-ring: #737373;
+
+  /* Aurora 玻璃质感令牌（暗色） */
+  --aurora-edge-top: rgba(255, 255, 255, 0.24);
+  --aurora-edge-bottom: rgba(255, 255, 255, 0.03);
+  --aurora-sheen: rgba(255, 255, 255, 0.07);
+  --aurora-shadow: 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 18px 42px -20px rgba(0, 0, 0, 0.65);
+  --aurora-shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.4),
+    0 30px 60px -24px rgba(0, 0, 0, 0.8);
 }
 
 @layer base {
@@ -184,8 +203,54 @@
     @apply text-shadow-sm text-shadow-(color:--accent-a4);
   }
 
+  /* Aurora 玻璃卡片：大圆角 + 渐变发丝边 + 顶部柔光 + 双层阴影 */
   .theme-card-style {
-    @apply rounded-lg shadow-sm shadow-(color:--accent-12)/50 box-border border border-(--accent-12)/50;
+    @apply relative rounded-2xl box-border;
+    isolation: isolate;
+    box-shadow: var(--aurora-shadow);
+    transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .theme-card-style::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      180deg,
+      var(--aurora-edge-top),
+      var(--aurora-edge-bottom)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .theme-card-style::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(180deg, var(--aurora-sheen), transparent 45%);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  /* 悬停抬升 */
+  .aurora-hover {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .aurora-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--aurora-shadow-lift);
   }
 
   .theme-modal-style {
@@ -196,10 +261,6 @@
   .theme-modal-style .purcarte-blur {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-  }
-
-  .theme-modal-style .theme-card-style {
-    border-color: var(--accent-a4);
   }
 
   .theme-text-muted {
@@ -271,6 +332,60 @@
 @media (prefers-reduced-motion: reduce) {
   .fade-in,
   .fade-out {
+    animation: none;
+  }
+}
+
+/* Aurora 卡片入场与状态点 */
+@keyframes aurora-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.aurora-rise {
+  animation: aurora-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 40ms);
+}
+
+@keyframes aurora-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--dot-color, #22c55e) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.aurora-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--dot-color, var(--status-ok, #22c55e));
+  animation: aurora-pulse 2.8s ease-out infinite;
+  flex-shrink: 0;
+}
+
+.aurora-dot[data-state="offline"] {
+  --dot-color: var(--status-danger, #dc2626);
+  animation: none;
+  opacity: 0.6;
+}
+
+.aurora-dot[data-state="warn"] {
+  --dot-color: var(--status-warn, #d97706);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-dot,
+  .aurora-rise {
     animation: none;
   }
 }

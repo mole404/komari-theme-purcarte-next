@@ -180,7 +180,7 @@ export const StatsBar = (props: StatsBarProps) => {
     <Card
       className={cn(
         "page-fade-in relative my-4 flex min-w-[300px] flex-col gap-2 overflow-hidden text-primary sm:flex-row sm:items-center",
-        isMobile ? "p-2 text-xs" : "p-2.5"
+        isMobile ? "p-2 text-xs" : "p-2"
       )}>
       {showGroupTabs && (
         <GroupSelector

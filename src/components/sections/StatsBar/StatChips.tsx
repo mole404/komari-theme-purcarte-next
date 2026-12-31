@@ -54,19 +54,19 @@ export const StatChip = memo(
       <div
         className={cn(
           "flex min-w-0 w-full items-center justify-center gap-2.5",
-          isMobile ? "px-1.5 py-2" : "px-2 py-2.5"
+          isMobile ? "px-1.5 py-1.5" : "px-2 py-1.5"
         )}>
         <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-(--accent-a3)/70 text-(--accent-11)">
           {Icon ? <Icon className="size-4" /> : null}
         </span>
         <div className="min-w-0">
-          <div className="truncate text-[13px] font-semibold leading-none text-(--theme-text-muted-color)">
+          <div className="truncate text-sm font-semibold leading-none text-(--theme-text-muted-color)">
             {label}
           </div>
           <div
             className={cn(
-              "mt-1.5 flex flex-col gap-0.5 font-semibold leading-none tabular-nums text-(--card-ink)",
-              isMobile ? "text-[13px]" : "text-[15px]"
+              "mt-1 flex flex-col gap-0.5 font-semibold leading-none tabular-nums text-(--card-ink)",
+              isMobile ? "text-[14px]" : "text-base"
             )}>
             {lines.map((line, index) => (
               <span key={index} className="whitespace-nowrap">

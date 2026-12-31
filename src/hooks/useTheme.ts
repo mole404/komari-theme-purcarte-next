@@ -8,7 +8,6 @@ import {
   allViewModes,
 } from "@/config/default";
 import type { AppearanceType, ColorType, ViewModeType } from "@/config/default";
-import { parseBoolean } from "@/utils/parseBoolean";
 
 type themeAppearanceType = "light" | "dark";
 const defaultThemeAppearance: themeAppearanceType = "light";
@@ -21,16 +20,6 @@ export interface ThemeContextType {
   setColor: (color: ColorType) => void;
   viewMode: ViewModeType;
   setViewMode: (mode: ViewModeType) => void;
-  statusCardsVisibility: {
-    currentTime: boolean;
-    currentOnline: boolean;
-    regionOverview: boolean;
-    trafficOverview: boolean;
-    networkSpeed: boolean;
-  };
-  setStatusCardsVisibility: (
-    visibility: Partial<ThemeContextType["statusCardsVisibility"]>
-  ) => void;
 }
 
 export const ThemeContext = createContext<ThemeContextType>({
@@ -41,14 +30,6 @@ export const ThemeContext = createContext<ThemeContextType>({
   setColor: () => {},
   viewMode: DEFAULT_CONFIG.selectedDefaultView as ViewModeType,
   setViewMode: () => {},
-  statusCardsVisibility: {
-    currentTime: true,
-    currentOnline: true,
-    regionOverview: true,
-    trafficOverview: true,
-    networkSpeed: true,
-  },
-  setStatusCardsVisibility: () => {},
 });
 
 /**
@@ -141,7 +122,6 @@ export const useThemeManager = () => {
     selectMobileDefaultView,
     enableLocalStorage,
   } = useAppConfig();
-  const defaultstatusCardsVisibility = useAppConfig().statusCardsVisibility;
   const isMobile = useIsMobile();
 
   const [appearance, setAppearance] = useStoredState<AppearanceType>(
@@ -209,24 +189,6 @@ export const useThemeManager = () => {
     setViewMode,
   ]);
 
-  const [statusCardsVisibility, setStatusCardsVisibility] = useStoredState(
-    "statusCardsVisibility",
-    (() => {
-      const visibility: { [key: string]: boolean } = {};
-      defaultstatusCardsVisibility.split(",").forEach((item) => {
-        const [key, value] = item.split(":");
-        visibility[key] = parseBoolean(value, false);
-      });
-      return visibility as ThemeContextType["statusCardsVisibility"];
-    })()
-  );
-
-  const handleSetStatusCardsVisibility = (
-    newVisibility: Partial<ThemeContextType["statusCardsVisibility"]>
-  ) => {
-    setStatusCardsVisibility((prev) => ({ ...prev, ...newVisibility }));
-  };
-
   useEffect(() => {
     // 与视图模式同一套规则：首次挂载不覆盖用户本地保存的颜色，
     // 之后只在后台默认颜色发生变化时同步；配置强制生效（未启用本地存储）时允许首次同步。
@@ -257,8 +219,6 @@ export const useThemeManager = () => {
     setColor,
     viewMode,
     setViewMode,
-    statusCardsVisibility,
-    setStatusCardsVisibility: handleSetStatusCardsVisibility,
   };
 };
 export const useTheme = () => {

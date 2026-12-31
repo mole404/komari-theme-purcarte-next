@@ -68,7 +68,6 @@ export const StatsBar = (props: StatsBarProps) => {
 
   const {
     isShowStatsInHeader,
-    mergeGroupsWithStats,
     enableGroupedBar,
     enableSortControl,
   } = useAppConfig();
@@ -139,7 +138,7 @@ export const StatsBar = (props: StatsBarProps) => {
   if (isShowStatsInHeader && !isMobile) {
     return (
       <div className="flex items-center gap-2">
-        {enableGroupedBar && mergeGroupsWithStats && (
+        {enableGroupedBar && (
           <GroupSelector
             groups={groups}
             selectedGroup={selectedGroup}

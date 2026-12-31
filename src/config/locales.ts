@@ -80,14 +80,12 @@ export const defaultTexts = {
   statsBar: {
     _: "状态栏",
     currentTime: "当前时间",
-    displayOptionsTitle: "状态显示设置",
     currentOnline: "当前在线",
     region: "点亮地区",
     trafficShort: "流量",
     traffic: "流量概览",
     networkSpeedShort: "网速",
     networkSpeed: "网络速率",
-    statsHidden: "统计信息已隐藏",
   },
   instancePage: {
     _: "详情页",

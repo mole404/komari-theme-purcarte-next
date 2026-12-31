@@ -183,13 +183,6 @@
                 "help": "设置默认外观为浅色、深色或系统主题"
             },
             {
-                "key": "statusCardsVisibility",
-                "name": "状态卡片显示控制",
-                "type": "string",
-                "default": "currentTime:true,currentOnline:true,regionOverview:true,trafficOverview:true,networkSpeed:true",
-                "help": "控制状态卡片的显示与隐藏，格式为 卡片名称:显示状态（true/false），多个卡片使用逗号分隔，支持的卡片名称包括 currentTime（当前时间）, currentOnline（当前在线）, regionOverview（点亮地区）, trafficOverview（流量概览）, networkSpeed（网络速率）"
-            },
-            {
                 "name": "标题栏设置",
                 "type": "title"
             },
@@ -273,13 +266,6 @@
                 "type": "switch",
                 "default": false,
                 "help": "启用后将在标题栏中显示统计信息，仅在大屏桌面端有效，当标题栏空间不足时将恢复原统计栏位置"
-            },
-            {
-                "key": "mergeGroupsWithStats",
-                "name": "合并分组栏与统计栏",
-                "type": "switch",
-                "default": false,
-                "help": "启用后分组栏将合并到统计栏中，并以下拉菜单形式展示"
             },
             {
                 "key": "enableStatsBar",

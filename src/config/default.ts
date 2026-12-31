@@ -22,7 +22,6 @@ export interface ConfigOptions {
   enableLocalStorage: boolean; // 是否启用本地存储
   selectedDefaultView: ViewModeType; // 默认视图模式
   selectedDefaultAppearance: AppearanceType; // 默认外观模式
-  statusCardsVisibility: string; // 状态卡片显示控制
   selectedHeaderStyle: HeaderStyle; // 标题栏样式
   enableLogo: boolean; // 是否启用Logo
   logoUrl: string; // Logo图片URL
@@ -33,7 +32,6 @@ export interface ConfigOptions {
   selectedFooterStyle: FooterStyle; // 页脚样式
   enableJsonRPC2Api: boolean; // 是否启用 JSON-RPC2 API 适配
   isShowStatsInHeader: boolean; // 是否在标题栏中显示统计信息
-  mergeGroupsWithStats: boolean; // 是否在统计栏中合并分组
   enableStatsBar: boolean; // 是否启用统计栏
   enableSortControl: boolean; // 是否启用排序控制
   isOfflineNodesBehind: boolean; // 是否启用离线节点置后显示
@@ -78,8 +76,6 @@ export const DEFAULT_CONFIG: ConfigOptions = {
   enableLocalStorage: true,
   selectedDefaultView: "grid",
   selectedDefaultAppearance: "system",
-  statusCardsVisibility:
-    "currentTime:true,currentOnline:true,regionOverview:true,trafficOverview:true,networkSpeed:true",
   selectedHeaderStyle: "fixed",
   enableLogo: false,
   logoUrl: "/assets/logo.png",
@@ -90,7 +86,6 @@ export const DEFAULT_CONFIG: ConfigOptions = {
   selectedFooterStyle: "fixed",
   enableJsonRPC2Api: false,
   isShowStatsInHeader: false,
-  mergeGroupsWithStats: false,
   enableStatsBar: true,
   enableSortControl: false,
   isOfflineNodesBehind: false,

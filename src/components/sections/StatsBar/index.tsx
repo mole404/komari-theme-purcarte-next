@@ -170,15 +170,6 @@ export const StatsBar = (props: StatsBarProps) => {
     );
   }
 
-  const visibleCount = resolvedStats.length + 1;
-
-  const getGridTemplateColumns = () => {
-    if (!isMobile) {
-      return "repeat(auto-fit, minmax(150px, 1fr))";
-    }
-    return visibleCount >= 5 ? "repeat(3, 1fr)" : "repeat(2, 1fr)";
-  };
-
   const sortAction = enableSortControl ? (
     <SortToggleMenu
       onSort={handleSort}
@@ -190,47 +181,38 @@ export const StatsBar = (props: StatsBarProps) => {
   return (
     <Card
       className={cn(
-        "page-fade-in relative my-4 flex items-stretch overflow-hidden text-primary",
-        isMobile ? "p-2 text-xs" : "min-w-[300px] p-2"
+        "page-fade-in relative my-4 flex min-w-[300px] flex-wrap items-center gap-2 overflow-hidden text-primary",
+        isMobile ? "p-2 text-xs" : "p-2"
       )}>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        {showGroupTabs && (
-          <div className="flex flex-wrap items-center justify-center gap-1 px-0.5">
-            {groups!.map((group: string) => (
-              <Button
-                key={group}
-                variant={selectedGroup === group ? "secondary" : "ghost"}
-                size="sm"
-                className={
-                  selectedGroup === group
-                    ? "dark:text-(--primary)!"
-                    : "dark:text-(--secondary-foreground)!"
-                }
-                onClick={() => onSelectGroup?.(group)}>
-                {group === ALL_GROUPS ? t("group.all") : group}
-              </Button>
-            ))}
-          </div>
-        )}
-        <div
-          className="grid flex-1 items-stretch gap-2"
-          style={{
-            gridTemplateColumns: getGridTemplateColumns(),
-            gridAutoRows: "min-content",
-          }}>
-          <CurrentTimeChip isMobile={isMobile} />
-          {resolvedStats.map(({ key, ...rest }) => (
-            <StatChip key={key} {...rest} isMobile={isMobile} />
+      {showGroupTabs && (
+        <div className="flex max-w-full shrink-0 items-center gap-1 overflow-x-auto rounded-xl bg-(--accent-a2)/50 p-1">
+          {groups!.map((group: string) => (
+            <Button
+              key={group}
+              variant={selectedGroup === group ? "secondary" : "ghost"}
+              size="sm"
+              className={
+                selectedGroup === group
+                  ? "dark:text-(--primary)!"
+                  : "dark:text-(--secondary-foreground)!"
+              }
+              onClick={() => onSelectGroup?.(group)}>
+              {group === ALL_GROUPS ? t("group.all") : group}
+            </Button>
           ))}
         </div>
+      )}
+      <div className="flex min-w-0 flex-1 flex-wrap items-center justify-evenly gap-x-4 gap-y-2 px-1 py-1">
+        <CurrentTimeChip isMobile={isMobile} />
+        {resolvedStats.map(({ key, ...rest }) => (
+          <StatChip key={key} {...rest} isMobile={isMobile} />
+        ))}
       </div>
-      {!isMobile && sortAction ? (
-        <div className="my-1 ml-1 flex flex-col items-center justify-center gap-0.5 self-center pl-1.5">
+      {sortAction && (
+        <div className={isMobile ? "absolute right-2 top-2" : "shrink-0 pr-1"}>
           {sortAction}
         </div>
-      ) : isMobile && sortAction ? (
-        <div className="absolute right-2 top-2">{sortAction}</div>
-      ) : null}
+      )}
     </Card>
   );
 };

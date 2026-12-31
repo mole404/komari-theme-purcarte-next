@@ -51,21 +51,23 @@ export const StatChip = memo(
     }
 
     return (
-      <div className="min-w-0 rounded-xl border border-(--accent-a4)/40 bg-(--accent-a2)/40 px-3 py-2.5 text-left">
-        <div className="flex items-center gap-1.5 text-xs font-semibold leading-none text-(--theme-text-muted-color)">
-          {Icon ? (
-            <Icon className="size-3.5 shrink-0 text-(--accent-11)" />
-          ) : null}
-          <span className="truncate">{label}</span>
-        </div>
-        <div
-          className={cn(
-            "mt-1.5 flex flex-col gap-0.5 font-semibold leading-tight tabular-nums text-(--card-ink)",
-            lines.length > 1 ? "text-sm" : "text-[15px]"
-          )}>
-          {lines.map((line, index) => (
-            <div key={index}>{line}</div>
-          ))}
+      <div className="flex min-w-0 items-center gap-2">
+        <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-(--accent-a3)/70 text-(--accent-11)">
+          {Icon ? <Icon className="size-3.5" /> : null}
+        </span>
+        <div className="min-w-0">
+          <div className="truncate text-xs font-semibold leading-none text-(--theme-text-muted-color)">
+            {label}
+          </div>
+          <div
+            className={cn(
+              "mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold leading-none tabular-nums text-(--card-ink)",
+              isMobile ? "text-[13px]" : "text-sm"
+            )}>
+            {lines.map((line, index) => (
+              <span key={index}>{line}</span>
+            ))}
+          </div>
         </div>
       </div>
     );

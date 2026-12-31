@@ -60,13 +60,13 @@ export const StatChip = memo(
           {Icon ? <Icon className="size-4" /> : null}
         </span>
         <div className="min-w-0">
-          <div className="truncate text-sm font-semibold leading-none text-(--theme-text-muted-color)">
+          <div className="truncate text-[14px] font-semibold leading-none text-(--theme-text-muted-color)">
             {label}
           </div>
           <div
             className={cn(
               "mt-1 flex flex-col gap-0.5 font-semibold leading-none tabular-nums text-(--card-ink)",
-              isMobile ? "text-[14px]" : "text-base"
+              isMobile ? "text-[14px]" : "text-[16px]"
             )}>
             {lines.map((line, index) => (
               <span key={index} className="whitespace-nowrap">

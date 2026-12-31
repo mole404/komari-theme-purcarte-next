@@ -53,7 +53,6 @@ const HomePage: React.FC<HomePageProps> = ({
     enableListItemProgressBar,
     selectTrafficProgressStyle,
     isShowStatsInHeader,
-    mergeGroupsWithStats,
   } = useAppConfig();
   const { t } = useLocale();
 
@@ -151,7 +150,6 @@ const HomePage: React.FC<HomePageProps> = ({
       )}
 
       {enableGroupedBar &&
-        !mergeGroupsWithStats &&
         !(enableStatsBar && (!isShowStatsInHeader || isMobile)) &&
         groups?.length > 1 && (
         <div className="page-fade-in flex purcarte-blur theme-card-style whitespace-nowrap overflow-x-auto items-center w-fit max-w-full text-primary space-x-2 px-4 py-1.5 my-4 mx-auto">

@@ -1,4 +1,5 @@
-import { cn, formatBytes, formatTrafficLimit, formatUptime } from "@/utils";
+import { useEffect, useRef, useState, type ComponentType } from "react";
+import { cn, formatBytes, formatTrafficLimit, formatUptime, getOSImage } from "@/utils";
 import type { NodeData } from "@/types/node";
 import { Link } from "react-router-dom";
 import {
@@ -12,7 +13,6 @@ import { Tag } from "../ui/tag";
 import { useNodeCommons } from "@/hooks/useNodeCommons";
 import { CircleProgress } from "../ui/progress-circle";
 import { ProgressBar } from "../ui/progress-bar";
-import { useState, useEffect } from "react";
 import Instance from "@/pages/instance/Instance";
 import PingChart from "@/pages/instance/PingChart";
 import { useAppConfig } from "@/config";
@@ -27,6 +27,12 @@ interface NodeTableProps {
   selectTrafficProgressStyle: "circular" | "linear";
 }
 
+// 给流量列更多宽度，避免「总流量」说明被截断；名称列占 2fr，其余按内容需求分配
+const getGridTemplate = (enableSwap: boolean) =>
+  enableSwap
+    ? "minmax(200px,2fr) repeat(4,minmax(92px,1fr)) minmax(100px,1.05fr) minmax(126px,1.35fr) minmax(72px,0.75fr)"
+    : "minmax(200px,2fr) repeat(3,minmax(92px,1fr)) minmax(100px,1.05fr) minmax(126px,1.35fr) minmax(72px,0.75fr)";
+
 export const NodeTable = ({
   nodes,
   enableSwap,
@@ -34,33 +40,36 @@ export const NodeTable = ({
   selectTrafficProgressStyle,
 }: NodeTableProps) => {
   const { t } = useLocale();
-  const gridCols = enableSwap ? "grid-cols-9" : "grid-cols-8";
+  const gridTemplate = getGridTemplate(enableSwap);
 
   return (
     <ScrollArea className="w-full" showHorizontalScrollbar>
       <div className="min-w-[1080px] px-2 pb-2">
-        <div className="space-y-1">
-          <Card
-            className={`theme-card-style text-primary font-bold grid ${gridCols} text-center gap-4 p-2 items-center transition-colors duration-200`}>
-            <div className="col-span-2">{t("node.name")}</div>
-            <div className="col-span-1">{t("node.cpu")}</div>
-            <div className="col-span-1">{t("node.mem")}</div>
-            {enableSwap && <div className="col-span-1">{t("node.swap")}</div>}
-            <div className="col-span-1">{t("node.disk")}</div>
-            <div className="col-span-1">{t("node.network")}</div>
-            <div className="col-span-1">{t("node.traffic")}</div>
-            <div className="col-span-1">{t("node.load")}</div>
-          </Card>
-          {nodes.map((node) => (
-            <NodeTableRow
-              key={node.uuid}
-              node={node}
-              enableSwap={enableSwap}
-              enableListItemProgressBar={enableListItemProgressBar}
-              selectTrafficProgressStyle={selectTrafficProgressStyle}
-            />
-          ))}
-        </div>
+        <Card className="page-fade-in overflow-hidden">
+          <div
+            className="grid items-center gap-3 border-b border-(--accent-a4)/40 bg-(--accent-a2)/40 px-3 py-2.5 text-[13px] font-semibold text-(--card-ink-soft)"
+            style={{ gridTemplateColumns: gridTemplate }}>
+            <div className="pl-[4.75rem]">{t("node.name")}</div>
+            <div>{t("node.cpu")}</div>
+            <div>{t("node.mem")}</div>
+            {enableSwap && <div>{t("node.swap")}</div>}
+            <div>{t("node.disk")}</div>
+            <div>{t("node.network")}</div>
+            <div>{t("node.traffic")}</div>
+            <div>{t("node.load")}</div>
+          </div>
+          <div className="divide-y divide-(--accent-a4)/35">
+            {nodes.map((node) => (
+              <NodeTableRow
+                key={node.uuid}
+                node={node}
+                enableSwap={enableSwap}
+                enableListItemProgressBar={enableListItemProgressBar}
+                selectTrafficProgressStyle={selectTrafficProgressStyle}
+              />
+            ))}
+          </div>
+        </Card>
       </div>
     </ScrollArea>
   );
@@ -73,6 +82,53 @@ interface NodeTableRowProps {
   selectTrafficProgressStyle: "circular" | "linear";
 }
 
+const ResourceCell = ({
+  icon: Icon,
+  value,
+  percent,
+  showBar,
+  online,
+  showPercent = true,
+  muted = false,
+  na,
+}: {
+  icon: ComponentType<{ className?: string }>;
+  value: string;
+  percent: number;
+  showBar: boolean;
+  online: boolean;
+  showPercent?: boolean;
+  muted?: boolean;
+  na: string;
+}) => {
+  const percentText = online ? `${percent.toFixed(0)}%` : na;
+  return (
+    <div className="min-w-0">
+      <div
+        className={cn(
+          "flex items-center gap-1.5 text-[13px] font-semibold",
+          muted && "text-(--card-ink-soft)"
+        )}>
+        <Icon className="size-4 shrink-0 text-(--accent-11)" />
+        <span className="truncate">{value}</span>
+      </div>
+      {showPercent &&
+        (showBar ? (
+          <div className="mt-1.5 flex items-center gap-1.5">
+            <ProgressBar value={percent} h="h-1.5" />
+            <span className="w-9 shrink-0 text-right text-xs font-semibold tabular-nums text-(--card-ink-soft)">
+              {percentText}
+            </span>
+          </div>
+        ) : (
+          <div className="mt-1 text-xs font-semibold tabular-nums text-(--card-ink-soft)">
+            {percentText}
+          </div>
+        ))}
+    </div>
+  );
+};
+
 const NodeTableRow = ({
   node,
   enableSwap,
@@ -81,6 +137,8 @@ const NodeTableRow = ({
 }: NodeTableRowProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [shouldRenderChart, setShouldRenderChart] = useState(false);
+  const [contentHeight, setContentHeight] = useState(0);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -100,264 +158,247 @@ const NodeTableRow = ({
     expired_at,
     trafficPercentage,
   } = useNodeCommons(node);
-  const gridCols = enableSwap ? "grid-cols-9" : "grid-cols-8";
+  const gridTemplate = getGridTemplate(enableSwap);
   const { pingChartTimeInPreview, enableInstanceDetail, enablePingChart } =
     useAppConfig();
   const { t } = useLocale();
+  const showContent = isOpen || shouldRenderChart;
+
+  // 展开内容高度随图表加载/实时数据变化，按实际高度撑开，避免被 max-h 截断后与下一行重叠
+  useEffect(() => {
+    if (!isOpen) {
+      setContentHeight(0);
+      return;
+    }
+    const el = contentRef.current;
+    if (!el) return;
+    const update = () => setContentHeight(el.offsetHeight);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isOpen, shouldRenderChart, enableInstanceDetail, enablePingChart]);
+
+  const hasTrafficLimit = node.traffic_limit !== 0 && isOnline && stats;
 
   return (
-    <Card
-      className={`page-fade-in ${
-        !isOnline
-          ? "striped-bg-red-translucent-diagonal ring-2 ring-red-500/50"
-          : ""
-      }`}>
+    <div className={cn("transition-colors", !isOnline && "bg-red-500/5")}>
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className={`grid ${gridCols} text-center gap-4 p-2 text-nowrap items-center text-primary transition-colors duration-200 cursor-pointer`}>
-        <div className="col-span-2 flex items-center text-left">
+        className={cn(
+          "grid cursor-pointer items-center gap-3 px-3 py-3 text-[13px] text-(--card-ink) transition-colors hover:bg-(--accent-a2)/40",
+          isOpen && "bg-(--accent-a2)/35",
+          !isOnline && "text-(--card-ink-soft)"
+        )}
+        style={{ gridTemplateColumns: gridTemplate }}>
+        <div className="flex min-w-0 items-center gap-2">
           <ChevronRight
-            className={`transition-transform size-5 duration-300 flex-shrink-0 ${
-              isOpen ? "rotate-90" : ""
-            }`}
+            className={cn(
+              "size-4 shrink-0 text-(--card-ink-soft) transition-transform duration-300",
+              isOpen && "rotate-90"
+            )}
           />
-          <Flag flag={node.region} />
-          <div className="ml-2 w-[85%] space-y-1">
+          <span
+            className={cn(
+              "inline-flex shrink-0 items-center gap-1.5",
+              !isOnline && "grayscale"
+            )}>
+            <Flag flag={node.region} />
+            <img
+              src={getOSImage(node.os)}
+              alt={node.os}
+              className="size-4 object-contain"
+              loading="lazy"
+            />
+          </span>
+          <div className="min-w-0 flex-1 space-y-1">
             <Link
               to={`/instance/${node.uuid}`}
               onClick={(e) => e.stopPropagation()}
-              className="hover:underline hover:text-(--accent-11)">
-              <div className="text-base font-bold">{node.name}</div>
+              className="block truncate text-[15px] font-bold leading-tight hover:text-(--accent-11) hover:underline">
+              {node.name}
             </Link>
-            <Tag className="text-xs" tags={tagList} />
-            <div className="flex text-xs">
-              <span>
-                {isOnline && stats
-                  ? `${expired_at} | ${formatUptime(stats.uptime)}`
-                  : t("node.offline")}
-              </span>
+            {tagList.length > 0 && <Tag tags={tagList} />}
+            <div className="truncate text-xs font-semibold text-(--card-ink-soft)">
+              {isOnline && stats
+                ? `${expired_at} | ${formatUptime(stats.uptime)}`
+                : t("node.offline")}
             </div>
           </div>
         </div>
-        <div className="col-span-1 flex items-center text-left">
-          <CpuIcon className="inline-block size-5 flex-shrink-0 text-blue-600" />
-          <div className="ml-1 w-full items-center justify-center">
-            <div>
-              {node.cpu_cores} {t("node.cores")}
-            </div>
-            {enableListItemProgressBar ? (
-              <div className="flex items-center gap-1">
-                <ProgressBar value={cpuUsage} h="h-2" />
-                <span className="w-10 text-right text-xs">
-                  {isOnline
-                    ? `${cpuUsage.toFixed(0)}%`
-                    : t("node.notAvailable")}
-                </span>
-              </div>
-            ) : (
-              <div>
-                {isOnline ? `${cpuUsage.toFixed(0)}%` : t("node.notAvailable")}
-              </div>
-            )}
-          </div>
-        </div>
-        <div className="col-span-1 flex items-center text-left">
-          <MemoryStickIcon className="inline-block size-5 flex-shrink-0 text-green-600" />
-          <div className="ml-1 w-full items-center justify-center">
-            <div>{formatBytes(node.mem_total)}</div>
-            {enableListItemProgressBar ? (
-              <div className="flex items-center gap-1">
-                <ProgressBar value={memUsage} h="h-2" />
-                <span className="w-10 text-right text-xs">
-                  {isOnline
-                    ? `${memUsage.toFixed(0)}%`
-                    : t("node.notAvailable")}
-                </span>
-              </div>
-            ) : (
-              <div>
-                {isOnline ? `${memUsage.toFixed(0)}%` : t("node.notAvailable")}
-              </div>
-            )}
-          </div>
-        </div>
+
+        <ResourceCell
+          icon={CpuIcon}
+          value={`${node.cpu_cores} ${t("node.cores")}`}
+          percent={cpuUsage}
+          showBar={enableListItemProgressBar}
+          online={isOnline}
+          na={t("node.notAvailable")}
+        />
+        <ResourceCell
+          icon={MemoryStickIcon}
+          value={formatBytes(node.mem_total)}
+          percent={memUsage}
+          showBar={enableListItemProgressBar}
+          online={isOnline}
+          na={t("node.notAvailable")}
+        />
         {enableSwap && (
-          <div className="col-span-1 flex items-center text-left">
-            <MemoryStickIcon className="inline-block size-5 flex-shrink-0 text-purple-600" />
-            {node.swap_total > 0 ? (
-              <div className="ml-1 w-full items-center justify-center">
-                <div>{formatBytes(node.swap_total)}</div>
-                {enableListItemProgressBar ? (
-                  <div className="flex items-center gap-1">
-                    <ProgressBar value={swapUsage} h="h-2" />
-                    <span className="w-10 text-right text-xs">
-                      {isOnline
-                        ? `${swapUsage.toFixed(0)}%`
-                        : t("node.notAvailable")}
-                    </span>
-                  </div>
-                ) : (
-                  <div>
-                    {isOnline
-                      ? `${swapUsage.toFixed(0)}%`
-                      : t("node.notAvailable")}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="ml-1 w-full item-center justify-center">
-                {t("node.off")}
-              </div>
-            )}
-          </div>
+          <ResourceCell
+            icon={MemoryStickIcon}
+            value={
+              node.swap_total > 0
+                ? formatBytes(node.swap_total)
+                : t("node.off")
+            }
+            percent={swapUsage}
+            showBar={enableListItemProgressBar}
+            online={isOnline}
+            showPercent={node.swap_total > 0}
+            muted={node.swap_total <= 0}
+            na={t("node.notAvailable")}
+          />
         )}
-        <div className="col-span-1 flex items-center text-left">
-          <HardDriveIcon className="inline-block size-5 flex-shrink-0 text-red-600" />
-          <div className="ml-1 w-full items-center justify-center">
-            <div>{formatBytes(node.disk_total)}</div>
-            {enableListItemProgressBar ? (
-              <div className="flex items-center gap-1">
-                <ProgressBar value={diskUsage} h="h-2" />
-                <span className="w-10 text-right text-xs">
-                  {isOnline
-                    ? `${diskUsage.toFixed(0)}%`
-                    : t("node.notAvailable")}
-                </span>
-              </div>
-            ) : (
-              <div>
-                {isOnline ? `${diskUsage.toFixed(0)}%` : t("node.notAvailable")}
-              </div>
-            )}
-          </div>
-        </div>
-        <div className="col-span-1 text-left">
-          <div>
-            {t("node.uploadPrefix")}{" "}
+        <ResourceCell
+          icon={HardDriveIcon}
+          value={formatBytes(node.disk_total)}
+          percent={diskUsage}
+          showBar={enableListItemProgressBar}
+          online={isOnline}
+          na={t("node.notAvailable")}
+        />
+
+        <div className="min-w-0 space-y-0.5 text-[13px] font-semibold tabular-nums">
+          <div className="truncate">
+            <span className="text-(--card-ink-soft)">
+              {t("node.uploadPrefix")}{" "}
+            </span>
             {stats ? formatBytes(stats.net_out, true) : t("node.notAvailable")}
           </div>
-          <div>
-            {t("node.downloadPrefix")}{" "}
+          <div className="truncate">
+            <span className="text-(--card-ink-soft)">
+              {t("node.downloadPrefix")}{" "}
+            </span>
             {stats ? formatBytes(stats.net_in, true) : t("node.notAvailable")}
           </div>
         </div>
-        <div className="col-span-1 text-left">
-          {selectTrafficProgressStyle === "linear" && isOnline && stats ? (
-            <div className="flex flex-col">
-              <div>
-                <div>
-                  {t("node.uploadPrefix")}{" "}
-                  {stats
-                    ? formatBytes(stats.net_total_up)
-                    : t("node.notAvailable")}
+
+        <div className="min-w-0 space-y-1 text-[13px] font-semibold tabular-nums">
+          <div className="truncate">
+            <span className="text-(--card-ink-soft)">
+              {t("node.uploadPrefix")}{" "}
+            </span>
+            {stats
+              ? formatBytes(stats.net_total_up)
+              : t("node.notAvailable")}
+          </div>
+          <div className="truncate">
+            <span className="text-(--card-ink-soft)">
+              {t("node.downloadPrefix")}{" "}
+            </span>
+            {stats
+              ? formatBytes(stats.net_total_down)
+              : t("node.notAvailable")}
+          </div>
+          {hasTrafficLimit &&
+            (selectTrafficProgressStyle === "linear" ? (
+              <div className="space-y-1">
+                <div className="flex items-center gap-1.5">
+                  <ProgressBar value={trafficPercentage} h="h-1.5" />
+                  <span className="shrink-0 text-xs font-semibold text-(--card-ink-soft)">
+                    {trafficPercentage.toFixed(0)}%
+                  </span>
                 </div>
-                <div>
-                  {t("node.downloadPrefix")}{" "}
-                  {stats
-                    ? formatBytes(stats.net_total_down)
-                    : t("node.notAvailable")}
+                <div
+                  className="truncate text-xs font-semibold text-(--card-ink-soft)"
+                  title={formatTrafficLimit(
+                    node.traffic_limit,
+                    node.traffic_limit_type
+                  )}>
+                  {formatTrafficLimit(
+                    node.traffic_limit,
+                    node.traffic_limit_type
+                  )}
                 </div>
               </div>
-              {node.traffic_limit !== 0 && isOnline && stats && (
-                <>
-                  <div className="w-[80%] flex items-center gap-1">
-                    <ProgressBar value={trafficPercentage} h="h-2" />
-                    <span className="text-right text-xs">
-                      {node.traffic_limit !== 0
-                        ? `${trafficPercentage.toFixed(0)}%`
-                        : ""}
-                    </span>
-                  </div>
-                  <div className="text-xs font-semibold text-secondary-foreground">
-                    {formatTrafficLimit(
-                      node.traffic_limit,
-                      node.traffic_limit_type
-                    )}
-                  </div>
-                </>
-              )}
-            </div>
-          ) : (
-            <div className="flex items-center justify-between">
-              <div>
-                <div>
-                  <div>
-                    {t("node.uploadPrefix")}{" "}
-                    {stats
-                      ? formatBytes(stats.net_total_up)
-                      : t("node.notAvailable")}
-                  </div>
-                  <div>
-                    {t("node.downloadPrefix")}{" "}
-                    {stats
-                      ? formatBytes(stats.net_total_down)
-                      : t("node.notAvailable")}
-                  </div>
-                </div>
-                {node.traffic_limit !== 0 && isOnline && stats && (
-                  <div>
-                    {formatTrafficLimit(
-                      node.traffic_limit,
-                      node.traffic_limit_type
-                    )}
-                  </div>
-                )}
+            ) : (
+              <div className="flex items-center gap-2">
+                <CircleProgress
+                  value={trafficPercentage}
+                  maxValue={100}
+                  size={34}
+                  strokeWidth={4}
+                  showPercentage={true}
+                  centerClassName="text-xs font-semibold"
+                />
+                <span
+                  className="min-w-0 truncate text-xs font-semibold text-(--card-ink-soft)"
+                  title={formatTrafficLimit(
+                    node.traffic_limit,
+                    node.traffic_limit_type
+                  )}>
+                  {formatTrafficLimit(
+                    node.traffic_limit,
+                    node.traffic_limit_type
+                  )}
+                </span>
               </div>
-              {node.traffic_limit !== 0 && isOnline && stats && (
-                <div>
-                  <CircleProgress
-                    value={trafficPercentage}
-                    maxValue={100}
-                    size={40}
-                    strokeWidth={5}
-                    showPercentage={true}
-                  />
-                </div>
-              )}
-            </div>
-          )}
+            ))}
         </div>
-        <div className="col-span-1">
+
+        <div
+          className={cn(
+            "min-w-0 text-[13px] font-semibold tabular-nums",
+            !isOnline && "text-(--card-ink-soft)"
+          )}>
           {load.split("|").map((item, index) => (
-            <div key={index}>{item.trim()}</div>
+            <div key={index} className="leading-snug">
+              {item.trim()}
+            </div>
           ))}
         </div>
       </div>
+
       <div
-        className={`transition-all duration-300 ease-in-out ${
-          isOpen
-            ? "max-h-[1000px] opacity-100"
-            : "max-h-0 opacity-0 overflow-hidden"
-        }`}
+        className={cn(
+          "overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out",
+          isOpen ? "opacity-100" : "opacity-0"
+        )}
+        style={{ maxHeight: isOpen ? contentHeight : 0 }}
         onTransitionEnd={() => {
           if (!isOpen) {
             setShouldRenderChart(false);
           }
         }}>
-        <div
-          className={cn(
-            "grid gap-4 p-2",
-            enablePingChart ? "grid-cols-3" : ""
-          )}>
-          {enableInstanceDetail && (
-            <div className="col-span-1 @container">
-              <Instance node={node} />
-            </div>
-          )}
-          {enablePingChart && (
-            <div className={enableInstanceDetail ? "col-span-2" : "col-span-3"}>
-              {shouldRenderChart && (
-                <PingChart node={node} hours={pingChartTimeInPreview} />
+        {showContent && (
+          <div ref={contentRef} className="border-t border-(--accent-a4)/35 p-3">
+            <div className={cn("grid gap-4", enablePingChart && "grid-cols-3")}>
+              {enableInstanceDetail && (
+                <div className="col-span-1 min-w-0">
+                  <Instance node={node} />
+                </div>
+              )}
+              {enablePingChart && (
+                <div
+                  className={
+                    enableInstanceDetail ? "col-span-2 min-w-0" : "col-span-3 min-w-0"
+                  }>
+                  {shouldRenderChart && (
+                    <PingChart node={node} hours={pingChartTimeInPreview} />
+                  )}
+                </div>
+              )}
+              {!enableInstanceDetail && !enablePingChart && (
+                <div className="flex items-center justify-center py-6">
+                  <div className="text-[15px] font-semibold text-(--card-ink-soft)">
+                    {t("homePage.noDetailsAvailable")}
+                  </div>
+                </div>
               )}
             </div>
-          )}
-          {!enableInstanceDetail && !enablePingChart && (
-            <div className="flex items-center justify-center">
-              <div className="text-lg">{t("homePage.noDetailsAvailable")}</div>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
-    </Card>
+    </div>
   );
 };

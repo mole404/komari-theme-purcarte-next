@@ -64,10 +64,9 @@ export const StatChip = memo(
             {label}
           </div>
           <div
-            className={cn(
-              "mt-1 flex flex-col gap-0.5 font-semibold leading-none tabular-nums text-(--card-ink)",
+            className={`mt-1 flex flex-col gap-0.5 font-semibold leading-none tabular-nums text-(--card-ink) ${
               isMobile ? "text-[14px]" : "text-[16px]"
-            )}>
+            }`}>
             {lines.map((line, index) => (
               <span key={index} className="whitespace-nowrap">
                 {line}

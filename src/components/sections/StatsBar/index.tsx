@@ -184,20 +184,40 @@ export const StatsBar = (props: StatsBarProps) => {
     return visibleCount >= 5 ? "repeat(3, 1fr)" : "repeat(2, 1fr)";
   };
 
+  const actions = (
+    <>
+      <StatsToggleMenu
+        displayOptions={displayOptions}
+        setDisplayOptions={setDisplayOptions}
+      />
+      {enableSortControl && (
+        <SortToggleMenu
+          onSort={handleSort}
+          sortKey={sortKey}
+          sortDirection={sortDirection}
+        />
+      )}
+    </>
+  );
+
   return (
     <Card
       className={cn(
-        "relative flex items-center text-primary my-4",
-        isMobile ? "text-xs p-2" : "text-sm px-4 min-w-[300px] min-h-[5rem]"
+        "relative my-4 flex items-stretch overflow-hidden text-primary",
+        isMobile ? "p-2 text-xs" : "min-w-[300px] p-1.5 "
       )}>
       <div
-        className="grid w-full gap-2 text-center items-center py-3"
+        className={cn(
+          "grid flex-1 text-center items-stretch",
+          !isMobile &&
+            "divide-x divide-(--accent-a5)/70 [&>*]:min-h-[3.75rem]"
+        )}
         style={{
           gridTemplateColumns: getGridTemplateColumns(),
           gridAutoRows: "min-content",
         }}>
         {enableGroupedBar && mergeGroupsWithStats && (
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center justify-center px-3 py-2.5">
             <GroupSelector
               groups={groups}
               selectedGroup={selectedGroup}
@@ -216,25 +236,17 @@ export const StatsBar = (props: StatsBarProps) => {
             ))}
           </>
         ) : (
-          <span className="text-xs text-secondary-foreground">
+          <span className="flex items-center justify-center px-3 py-3 text-xs text-secondary-foreground">
             {t("statsBar.statsHidden")}
           </span>
         )}
       </div>
-      <div className="absolute right-2 top-2">
-        <StatsToggleMenu
-          displayOptions={displayOptions}
-          setDisplayOptions={setDisplayOptions}
-        />
-      </div>
-      {enableSortControl && (
-        <div className="absolute right-2">
-          <SortToggleMenu
-            onSort={handleSort}
-            sortKey={sortKey}
-            sortDirection={sortDirection}
-          />
+      {!isMobile ? (
+        <div className="my-1 ml-1 flex flex-col items-center justify-center gap-0.5 self-center border-l border-(--accent-a5)/70 pl-1.5">
+          {actions}
         </div>
+      ) : (
+        <div className="absolute right-2 top-2">{actions}</div>
       )}
     </Card>
   );

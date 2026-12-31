@@ -48,19 +48,18 @@ export const StatChip = memo(
     }
 
     return (
-      <div className="w-full py-1">
-        <div className="flex flex-col gap-1.5 items-center">
-          <label className="text-xs font-semibold leading-none text-(--theme-text-muted-color)">
-            {label}
-          </label>
-          <div
-            className={`text-base font-semibold leading-tight tabular-nums ${
-              textLeft ? "text-left" : ""
-            }`}>
-            {lines.map((line, index) => (
-              <div key={index}>{line}</div>
-            ))}
-          </div>
+      <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 py-3">
+        <label className="text-xs font-semibold leading-none text-(--theme-text-muted-color)">
+          {label}
+        </label>
+        <div
+          className={cn(
+            "flex flex-col items-center gap-0.5 font-semibold leading-tight tabular-nums",
+            lines.length > 1 ? "text-[13px]" : "text-[15px]"
+          )}>
+          {lines.map((line, index) => (
+            <div key={index}>{line}</div>
+          ))}
         </div>
       </div>
     );

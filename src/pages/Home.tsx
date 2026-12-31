@@ -128,6 +128,7 @@ const HomePage: React.FC<HomePageProps> = ({
               key={group}
               variant={selectedGroup === group ? "secondary" : "ghost"}
               size="sm"
+              className="font-semibold"
               onClick={() => setSelectedGroup?.(group)}>
               {group === ALL_GROUPS ? t("group.all") : group}
             </Button>

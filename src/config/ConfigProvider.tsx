@@ -7,6 +7,16 @@ import BootScreen from "@/components/BootScreen";
 import { defaultTexts, otherTexts } from "./locales";
 import { mergeTexts, deepMerge } from "@/utils/localeUtils";
 
+const LEGACY_LOGO_URL = "/assets/logo.png";
+
+// logoUrl 留空或仍是旧版默认值时，回落到 Lite 的站点图标
+const resolveLogoUrl = (value?: string | null) => {
+  const trimmed = (value ?? "").trim();
+  return !trimmed || trimmed === LEGACY_LOGO_URL
+    ? DEFAULT_CONFIG.logoUrl
+    : trimmed;
+};
+
 // 配置提供者属性类型
 interface ConfigProviderProps {
   children: ReactNode;
@@ -28,19 +38,34 @@ export function ConfigProvider({ children }: ConfigProviderProps) {
     try {
       const { status, publicInfo } = await apiService.checkSiteStatus();
       setSiteStatus(status);
-      setPublicSettings(publicInfo);
+
+      // 把旧版默认 logoUrl 归一化成 Lite 站点图标，设置面板与导出也看到同一个值
+      const normalizedPublicInfo = publicInfo
+        ? {
+            ...publicInfo,
+            theme_settings: {
+              ...((publicInfo.theme_settings as Record<string, unknown>) || {}),
+              logoUrl: resolveLogoUrl(
+                (publicInfo.theme_settings as { logoUrl?: string } | null)
+                  ?.logoUrl
+              ),
+            },
+          }
+        : publicInfo;
+      setPublicSettings(normalizedPublicInfo);
 
       let mergedConfig: ConfigOptions;
-      if (publicInfo) {
+      if (normalizedPublicInfo) {
         const themeSettings =
-          (publicInfo.theme_settings as ConfigOptions) || {};
+          (normalizedPublicInfo.theme_settings as ConfigOptions) || {};
         mergedConfig = {
           ...DEFAULT_CONFIG,
           ...themeSettings,
           titleText:
             themeSettings.titleText ||
-            publicInfo.sitename ||
+            normalizedPublicInfo.sitename ||
             DEFAULT_CONFIG.titleText,
+          logoUrl: resolveLogoUrl(themeSettings.logoUrl),
         };
       } else {
         mergedConfig = DEFAULT_CONFIG;
@@ -127,6 +152,7 @@ export function ConfigProvider({ children }: ConfigProviderProps) {
           activeConfig.titleText ||
           config?.titleText ||
           DEFAULT_CONFIG.titleText,
+        logoUrl: resolveLogoUrl(activeConfig.logoUrl ?? config?.logoUrl),
         publicSettings,
         siteStatus,
         texts,

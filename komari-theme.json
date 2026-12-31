@@ -206,8 +206,8 @@
                 "name": "Logo 图片链接",
                 "type": "string",
                 "required": false,
-                "default": "/assets/logo.png",
-                "help": "Logo 图片链接（eg: https://test.com/logo.png）"
+                "default": "/favicon.ico",
+                "help": "默认使用 Lite 站点图标（/favicon.ico），也可填写自定义图片链接"
             },
             {
                 "key": "enableTitle",

@@ -16,6 +16,7 @@ import { useLocation } from "react-router-dom";
 import { useAppConfig } from "@/config";
 import { useTheme } from "@/hooks/useTheme";
 import { useIsMobile } from "@/hooks/useMobile";
+import { useLiteLogo } from "@/hooks/useLiteLogo";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -303,6 +304,8 @@ export const Header = forwardRef<HTMLElement, HeaderProps>((props, ref) => {
     isShowConfigEditButtonInLogined,
   } = useAppConfig();
   const isMobile = useIsMobile();
+  const resolvedLogoUrl = logoUrl?.trim() || "/favicon.ico";
+  const logoSrc = useLiteLogo(enableLogo ? resolvedLogoUrl : "");
 
   useEffect(() => {
     if (titleText) {
@@ -324,8 +327,8 @@ export const Header = forwardRef<HTMLElement, HeaderProps>((props, ref) => {
         <div className="w-(--main-width) max-w-screen-2xl py-2 flex items-center justify-between">
           <div className="flex items-center theme-text-shadow text-accent-foreground">
             <a href="/" className="flex items-center gap-2 text-2xl font-bold">
-              {enableLogo && logoUrl && (
-                <img src={logoUrl} alt="logo" className="h-8" />
+              {enableLogo && logoSrc && (
+                <img src={logoSrc} alt="logo" className="h-8" />
               )}
               {enableTitle && <span>{titleText}</span>}
             </a>

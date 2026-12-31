@@ -78,7 +78,7 @@ export const DEFAULT_CONFIG: ConfigOptions = {
   selectedDefaultAppearance: "system",
   selectedHeaderStyle: "fixed",
   enableLogo: false,
-  logoUrl: "/assets/logo.png",
+  logoUrl: "/favicon.ico",
   enableTitle: true,
   titleText: "Komari",
   enableSearchButton: true,

@@ -8,7 +8,7 @@ import {
   formatTrafficLimit,
 } from "@/utils";
 import type { NodeData } from "@/types/node";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { CpuIcon, MemoryStickIcon, HardDriveIcon, Info } from "lucide-react";
 import Flag from "./Flag";
 import { Tag } from "../ui/tag";
@@ -81,20 +81,32 @@ export const NodeGrid = ({
   const { isShowHWBarInCard, isShowValueUnderProgressBar } = useAppConfig();
   const { t } = useLocale();
 
+  const navigate = useNavigate();
   const hasTrafficLimit = safeNumber(node.traffic_limit) > 0;
   const riseStyle = { "--stagger": index } as CSSProperties;
 
   return (
     <div className="aurora-rise h-full min-w-0" style={riseStyle}>
       <Card
+        role="link"
+        tabIndex={0}
+        onClick={() => navigate(`/instance/${node.uuid}`)}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            navigate(`/instance/${node.uuid}`);
+          }
+        }}
         className={cn(
-          "aurora-hover flex h-full w-full flex-col",
+          "aurora-hover flex h-full w-full cursor-pointer flex-col",
           !isOnline &&
             "border border-dashed border-(--accent-7)/70 text-(--theme-text-muted-color)"
         )}>
         <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 p-4 pb-2">
           <Link
             to={`/instance/${node.uuid}`}
+            onClick={(e) => e.stopPropagation()}
             className={cn(
               "flex min-w-0 flex-1 items-center gap-2",
               isOnline
@@ -118,14 +130,17 @@ export const NodeGrid = ({
               className="aurora-dot"
               data-state={isOnline ? undefined : "offline"}
             />
-            <CardTitle className="truncate text-[15px] font-bold">
+            <CardTitle className="truncate text-lg font-bold">
               {node.name}
             </CardTitle>
           </Link>
           <button
             type="button"
             aria-label={t("node.details", { name: node.name })}
-            onClick={onShowDetails}
+            onClick={(e) => {
+              e.stopPropagation();
+              onShowDetails();
+            }}
             className="grid size-7 shrink-0 place-items-center rounded-xl text-(--theme-text-muted-color) transition-colors hover:bg-(--accent-a3) hover:text-primary">
             <Info className="size-4" />
           </button>
@@ -143,7 +158,7 @@ export const NodeGrid = ({
             !isOnline && "text-(--theme-text-muted-color)"
           )}>
           {isShowHWBarInCard && (
-            <div className="flex items-center justify-between gap-2 rounded-xl bg-(--accent-a2)/60 px-2.5 py-1.5 text-xs font-medium text-(--theme-text-muted-color)">
+            <div className="flex items-center justify-between gap-2 rounded-xl bg-(--accent-a2)/60 px-2.5 py-1.5 text-[13px] font-medium text-(--theme-text-muted-color)">
               <span className="flex min-w-0 items-center gap-1">
                 <CpuIcon className="size-3.5 shrink-0 text-(--accent-11)" />
                 <span className="truncate">
@@ -274,15 +289,15 @@ export const NodeGrid = ({
                     value={trafficPercentage}
                     size={44}
                     strokeWidth={5}
-                    centerClassName="text-[11px] font-semibold"
+                    centerClassName="text-xs font-semibold"
                   />
                 ) : (
-                  <div className="grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-(--accent-6)/60 text-[11px] font-semibold text-(--theme-text-muted-color)">
+                  <div className="grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-(--accent-6)/60 text-xs font-semibold text-(--theme-text-muted-color)">
                     {t("node.off")}
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2 text-xs text-(--theme-text-muted-color)">
+                  <div className="flex items-center justify-between gap-2 text-[13px] text-(--theme-text-muted-color)">
                     <span className="font-semibold">{t("node.traffic")}</span>
                     {hasTrafficLimit && isOnline && stats && (
                       <span className="truncate font-medium">
@@ -293,7 +308,7 @@ export const NodeGrid = ({
                       </span>
                     )}
                   </div>
-                  <div className="mt-1 flex flex-col gap-0.5 text-xs font-semibold leading-tight">
+                  <div className="mt-1 flex flex-col gap-0.5 text-[13px] font-semibold leading-tight">
                     <span className="truncate">
                       {t("node.uploadPrefix")}{" "}
                       {stats
@@ -312,7 +327,7 @@ export const NodeGrid = ({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[13px]">
             <span className="font-semibold text-(--theme-text-muted-color)">
               {t("node.network")}
             </span>
@@ -328,14 +343,14 @@ export const NodeGrid = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-2 text-xs">
+          <div className="flex items-center justify-between gap-2 text-[13px]">
             <span className="font-semibold text-(--theme-text-muted-color)">
               {t("node.load")}
             </span>
             <span className="truncate font-semibold">{load}</span>
           </div>
 
-          <div className="mt-auto grid grid-cols-2 gap-2 rounded-xl bg-(--accent-a2)/55 px-2.5 py-2 text-xs">
+          <div className="mt-auto grid grid-cols-2 gap-2 rounded-xl bg-(--accent-a2)/55 px-2.5 py-2 text-[13px]">
             <div className="min-w-0">
               <div className="font-semibold text-(--theme-text-muted-color)">
                 {stackedLabel(t("node.expiredAt"))}

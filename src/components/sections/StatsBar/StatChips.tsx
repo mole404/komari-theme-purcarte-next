@@ -55,7 +55,7 @@ export const StatChip = memo(
         <div
           className={cn(
             "flex flex-col items-center gap-0.5 font-semibold leading-tight tabular-nums",
-            lines.length > 1 ? "text-[13px]" : "text-[15px]"
+            lines.length > 1 ? "text-sm" : "text-base"
           )}>
           {lines.map((line, index) => (
             <div key={index}>{line}</div>

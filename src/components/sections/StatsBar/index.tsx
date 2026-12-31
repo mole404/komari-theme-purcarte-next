@@ -209,8 +209,7 @@ export const StatsBar = (props: StatsBarProps) => {
       <div
         className={cn(
           "grid flex-1 text-center items-stretch",
-          !isMobile &&
-            "divide-x divide-(--accent-a5)/70 [&>*]:min-h-[3.75rem]"
+          !isMobile && "[&>*]:min-h-[3.75rem]"
         )}
         style={{
           gridTemplateColumns: getGridTemplateColumns(),
@@ -242,7 +241,7 @@ export const StatsBar = (props: StatsBarProps) => {
         )}
       </div>
       {!isMobile ? (
-        <div className="my-1 ml-1 flex flex-col items-center justify-center gap-0.5 self-center border-l border-(--accent-a5)/70 pl-1.5">
+        <div className="my-1 ml-1 flex flex-col items-center justify-center gap-0.5 self-center pl-1.5">
           {actions}
         </div>
       ) : (

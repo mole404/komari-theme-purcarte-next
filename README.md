@@ -80,8 +80,8 @@
 
 - **主要内容宽度** (`mainWidth`)
   - **类型:** `number`
-  - **默认值:** `85`
-  - **说明:** 调整主要内容的最大宽度，单位为视口宽度的百分比（vw），建议值为 80-90
+  - **默认值:** `92`
+  - **说明:** 调整主要内容的最大宽度，单位为视口宽度的百分比（vw），建议值为 80-95
 
 - **桌面端背景图片链接** (`backgroundImage`)
   - **类型:** `string`
@@ -90,7 +90,7 @@
 
 - **桌面端背景遮罩** (`backgroundMaskDesktop`)
   - **类型:** `number`
-  - **默认值:** `0`
+  - **默认值:** `20`
   - **说明:** 0-100 的整数，数值越大背景越暗（0 为不遮罩），同时作用于背景图片和视频背景
 
 - **桌面端背景填充方式** (`backgroundSizeDesktop`)
@@ -110,7 +110,7 @@
 
 - **移动端背景遮罩** (`backgroundMaskMobile`)
   - **类型:** `number`
-  - **默认值:** `0`
+  - **默认值:** `20`
   - **说明:** 0-100 的整数，数值越大背景越暗（0 为不遮罩），同时作用于背景图片和视频背景，与桌面端各自独立生效
 
 - **移动端背景填充方式** (`backgroundSizeMobile`)
@@ -166,7 +166,7 @@
 - **默认主题颜色** (`selectThemeColor`)
   - **类型:** `select`
   - **可选项:** `gray`, `gold`, `bronze`, `brown`, `yellow`, `amber`, `orange`, `tomato`, `red`, `ruby`, `crimson`, `pink`, `plum`, `purple`, `violet`, `iris`, `indigo`, `blue`, `cyan`, `teal`, `jade`, `green`, `grass`, `lime`, `mint`, `sky`
-  - **默认值:** `violet`
+  - **默认值:** `gray`
   - **说明:** 设置默认主题颜色，颜色对照请参考：[Radix Color](https://www.radix-ui.com/themes/docs/theme/color)
 
 #### 浏览器本地存储配置
@@ -203,12 +203,12 @@
 
 - **启用标题栏左侧 Logo** (`enableLogo`)
   - **类型:** `switch`
-  - **默认值:** `false`
+  - **默认值:** `true`
   - **说明:** 启用后默认在标题栏左侧显示 Logo
 
 - **Logo 图片链接** (`logoUrl`)
   - **类型:** `string`
-  - **默认值:** `/assets/logo.png`
+  - **默认值:** `/favicon.ico`
   - **说明:** Logo 图片链接（eg: `https://test.com/logo.png`）
 
 - **启用标题栏标题** (`enableTitle`)
@@ -235,9 +235,9 @@
 
 - **底栏样式** (`selectedFooterStyle`)
   - **类型:** `select`
-  - **可选项:** `fixed`, `levitation`, `followContent`, `hidden`
-  - **默认值:** `fixed`
-  - **说明:** 设置底栏样式为 fixed（固定）, levitation（悬浮）, followContent（跟随内容）或 hidden（隐藏）
+  - **可选项:** `followContent`, `hidden`
+  - **默认值:** `followContent`
+  - **说明:** 设置底栏样式为 followContent（跟随内容）或 hidden（隐藏）
 
 #### 内容设置
 

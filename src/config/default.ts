@@ -54,11 +54,11 @@ export interface ConfigOptions {
 // 默认配置值
 export const DEFAULT_CONFIG: ConfigOptions = {
   isShowConfigEditButtonInLogined: true,
-  mainWidth: 85,
+  mainWidth: 92,
   backgroundImage: "/assets/Moonlit-Scenery.webp",
-  backgroundMaskDesktop: 0,
+  backgroundMaskDesktop: 20,
   backgroundImageMobile: "",
-  backgroundMaskMobile: 0,
+  backgroundMaskMobile: 20,
   enableVideoBackground: false,
   videoBackgroundUrl: "/assets/LanternRivers_1080p15fps2Mbps3s.mp4",
   videoBackgroundUrlMobile: "",
@@ -72,18 +72,18 @@ export const DEFAULT_CONFIG: ConfigOptions = {
   enableTransparentTags: true,
   tagDefaultColorList:
     "ruby,gray,gold,bronze,brown,yellow,amber,orange,tomato,red",
-  selectThemeColor: "violet",
+  selectThemeColor: "gray",
   enableLocalStorage: true,
   selectedDefaultView: "grid",
   selectedDefaultAppearance: "system",
   selectedHeaderStyle: "fixed",
-  enableLogo: false,
+  enableLogo: true,
   logoUrl: "/favicon.ico",
   enableTitle: true,
   titleText: "Komari",
   enableSearchButton: true,
   enableAdminButton: true,
-  selectedFooterStyle: "fixed",
+  selectedFooterStyle: "followContent",
   enableJsonRPC2Api: false,
   isShowStatsInHeader: false,
   enableStatsBar: true,
@@ -174,4 +174,4 @@ export type SiteStatus =
   | "authenticated";
 
 export type HeaderStyle = "fixed" | "levitation";
-export type FooterStyle = "fixed" | "levitation" | "followContent" | "hidden";
+export type FooterStyle = "followContent" | "hidden";

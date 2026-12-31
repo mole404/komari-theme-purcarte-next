@@ -28,8 +28,8 @@
                 "key": "mainWidth",
                 "name": "主要内容宽度",
                 "type": "number",
-                "default": 85,
-                "help": "调整主要内容的最大宽度，单位为视口宽度的百分比（vw），建议值为 80-90"
+                "default": 92,
+                "help": "调整主要内容的最大宽度，单位为视口宽度的百分比（vw），建议值为 80-95"
             },
             {
                 "key": "backgroundImage",
@@ -42,7 +42,7 @@
                 "key": "backgroundMaskDesktop",
                 "name": "桌面端背景遮罩",
                 "type": "number",
-                "default": 0,
+                "default": 20,
                 "help": "0-100 的整数，数值越大背景越暗（0 为不遮罩），同时作用于背景图片和视频背景"
             },
             {
@@ -72,7 +72,7 @@
                 "key": "backgroundMaskMobile",
                 "name": "移动端背景遮罩",
                 "type": "number",
-                "default": 0,
+                "default": 20,
                 "help": "0-100 的整数，数值越大背景越暗（0 为不遮罩），同时作用于背景图片和视频背景"
             },
             {
@@ -131,7 +131,7 @@
                 "name": "默认主题颜色",
                 "type": "select",
                 "options": "gray,gold,bronze,brown,yellow,amber,orange,tomato,red,ruby,crimson,pink,plum,purple,violet,iris,indigo,blue,cyan,teal,jade,green,grass,lime,mint,sky",
-                "default": "violet",
+                "default": "gray",
                 "help": "设置默认主题颜色，颜色对照请参考：https://www.radix-ui.com/themes/docs/theme/color"
             },
             {
@@ -198,7 +198,7 @@
                 "key": "enableLogo",
                 "name": "启用标题栏左侧 Logo",
                 "type": "switch",
-                "default": false,
+                "default": true,
                 "help": "启用后默认在标题栏左侧显示 Logo"
             },
             {
@@ -245,9 +245,9 @@
                 "key": "selectedFooterStyle",
                 "name": "底栏样式",
                 "type": "select",
-                "options": "fixed,levitation,followContent,hidden",
-                "default": "fixed",
-                "help": "设置底栏样式为 fixed（固定）, levitation（悬浮）, followContent（跟随内容）或 hidden（隐藏）"
+                "options": "followContent,hidden",
+                "default": "followContent",
+                "help": "设置底栏样式为 followContent（跟随内容）或 hidden（隐藏）"
             },
             {
                 "name": "内容设置",

@@ -77,7 +77,7 @@ export function DynamicContent({ children }: { children: ReactNode }) {
       Number.isFinite(Number(blurValue)) && Number(blurValue) >= 0
         ? Number(blurValue)
         : 10;
-    const width = Math.min(100, Math.max(1, Number(mainWidth) || 85));
+    const width = Math.min(100, Math.max(1, Number(mainWidth) || 92));
     const isBlurOff = !parseBoolean(enableBlur, true);
     const styles: string[] = [];
 

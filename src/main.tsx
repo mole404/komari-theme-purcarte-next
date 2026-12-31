@@ -42,7 +42,6 @@ const AppRoutes = ({
   setIsSettingsOpen,
   headerRef,
   headerHeight,
-  footerHeight,
 }: {
   searchTerm: string;
   setSearchTerm: (term: string) => void;
@@ -50,7 +49,6 @@ const AppRoutes = ({
   setIsSettingsOpen: (isOpen: boolean) => void;
   headerRef: React.RefObject<HTMLElement | null>;
   headerHeight: number;
-  footerHeight: number;
 }) => {
   const location = useLocation();
   const {
@@ -131,10 +129,6 @@ const AppRoutes = ({
                           selectedHeaderStyle === "levitation"
                             ? headerHeight
                             : 0,
-                        paddingBottom:
-                          selectedFooterStyle === "levitation"
-                            ? footerHeight
-                            : 0,
                       }}>
                       <HomePage
                         searchTerm={searchTerm}
@@ -167,10 +161,6 @@ const AppRoutes = ({
                         paddingTop:
                           selectedHeaderStyle === "levitation"
                             ? headerHeight
-                            : 0,
-                        paddingBottom:
-                          selectedFooterStyle === "levitation"
-                            ? footerHeight
                             : 0,
                       }}>
                       <InstancePage />
@@ -208,8 +198,6 @@ export const AppContent = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const isMobile = useIsMobile();
-  const footerRef = useRef<HTMLElement | null>(null);
-  const [footerHeight, setFooterHeight] = useState(0);
   const headerRef = useRef<HTMLElement | null>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
 
@@ -229,22 +217,7 @@ export const AppContent = () => {
   }, []);
 
   useEffect(() => {
-    const footer = footerRef.current;
-    if (!footer) return;
-
-    const resizeObserver = new ResizeObserver(() => {
-      setFooterHeight(footer.offsetHeight);
-    });
-
-    resizeObserver.observe(footer);
-
-    return () => {
-      resizeObserver.disconnect();
-    };
-  }, []);
-
-  useEffect(() => {
-    const clampedMainWidth = Math.min(100, Math.max(1, Number(mainWidth) || 85));
+    const clampedMainWidth = Math.min(100, Math.max(1, Number(mainWidth) || 92));
     if (isSettingsOpen && !isMobile) {
       document.documentElement.style.setProperty(
         "--main-width",
@@ -298,13 +271,8 @@ export const AppContent = () => {
                 setIsSettingsOpen={setIsSettingsOpen}
                 headerRef={headerRef}
                 headerHeight={headerHeight}
-                footerHeight={footerHeight}
               />
             )}
-            {selectedFooterStyle !== "followContent" &&
-              selectedFooterStyle !== "hidden" && (
-                <Footer ref={footerRef} isSettingsOpen={isSettingsOpen} />
-              )}
           </div>
           <SettingsPanel
             isOpen={isSettingsOpen}

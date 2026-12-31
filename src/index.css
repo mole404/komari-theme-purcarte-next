@@ -306,7 +306,18 @@
 
 /* 首屏内容淡入 / 加载层淡出：透明度加在玻璃元素自身，避免祖先 opacity 让磨砂失效 */
 .page-fade-in {
-  animation: pageFadeIn 0.5s ease-out both;
+  animation: pageFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .loading-fade-in {
@@ -372,7 +383,8 @@
   .fade-out,
   .page-fade-in,
   .loading-fade-in,
-  .loading-fade-out {
+  .loading-fade-out,
+  .aurora-lift {
     animation: none;
   }
 }
@@ -389,6 +401,21 @@
 
 .aurora-rise {
   animation: aurora-rise 0.5s ease-out both;
+  animation-delay: calc(var(--stagger, 0) * 15ms);
+}
+
+/* 卡片轻微上浮（放在外层，避免占用卡片自身的 hover transform） */
+@keyframes aurora-lift {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.aurora-lift {
+  animation: aurora-lift 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--stagger, 0) * 15ms);
 }
 

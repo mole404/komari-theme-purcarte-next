@@ -86,11 +86,10 @@ export const NodeGrid = ({
   const riseStyle = { "--stagger": index } as CSSProperties;
 
   return (
-    <div className="h-full min-w-0">
+    <div className="aurora-lift h-full min-w-0" style={riseStyle}>
       <Card
         role="link"
         tabIndex={0}
-        style={riseStyle}
         onClick={() => navigate(`/instance/${node.uuid}`)}
         onKeyDown={(e) => {
           if (e.target !== e.currentTarget) return;

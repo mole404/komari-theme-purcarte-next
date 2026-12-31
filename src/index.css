@@ -166,7 +166,7 @@
     --theme-line-muted-color: rgb(from var(--secondary-foreground) r g b / 0.8);
     --status-ok: #22c55e;
     --status-warn: #d97706;
-    --status-danger: #dc2626;
+    --status-danger: #ef4444;
     --chart-line-1: #2563eb;
     --chart-line-2: #ea580c;
     --chart-line-3: #06b6d4;
@@ -177,7 +177,7 @@
     --chart-line-1: #60a5fa;
     --status-ok: #4ade80;
     --status-warn: #fbbf24;
-    --status-danger: #f87171;
+    --status-danger: #ef4444;
     --chart-line-2: #fb923c;
     --chart-line-3: #2dd4bf;
   }
@@ -452,9 +452,9 @@
 }
 
 .aurora-dot[data-state="offline"] {
-  --dot-color: var(--status-danger, #dc2626);
+  --dot-color: var(--status-danger, #ef4444);
   animation: none;
-  opacity: 0.6;
+  opacity: 1;
 }
 
 .aurora-dot[data-state="warn"] {

@@ -31,16 +31,22 @@ export const StatChip = memo(
             isLabelVertical ? "" : "flex-col",
             className
           )}>
-          <div
-            className={cn(
-              "text-xs font-semibold leading-none text-(--theme-text-muted-color)",
-              isMobile ? "" : "tracking-widest"
-            )}
-            style={
-              !isMobile && isLabelVertical ? { writingMode: "vertical-rl" } : {}
-            }>
-            {label}
-          </div>
+          {!isMobile && isLabelVertical ? (
+            // 竖排标签用 flex-col 逐字堆叠，避免 Chromium 在 vertical-rl 下字号/行高塌陷或裁字
+            <div className="flex h-6 flex-col justify-between text-xs font-semibold leading-none text-(--theme-text-muted-color)">
+              {Array.from(label).map((char, index) => (
+                <span key={index}>{char}</span>
+              ))}
+            </div>
+          ) : (
+            <div
+              className={cn(
+                "text-xs font-semibold leading-none text-(--theme-text-muted-color)",
+                !isMobile && "tracking-widest"
+              )}>
+              {label}
+            </div>
+          )}
           <div
             className={`text-xs font-semibold leading-tight tabular-nums ${
               textLeft ? "text-left" : ""

@@ -307,7 +307,7 @@ const Instance = memo(({ node, compact = false }: InstanceProps) => {
 
       <div
         className={cn(
-          "grid items-start gap-4",
+          "grid gap-4",
           compact ? "gap-3 @xl:grid-cols-2" : "@3xl:grid-cols-2"
         )}>
         <SectionCard

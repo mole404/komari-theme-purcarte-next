@@ -137,11 +137,11 @@ export const StatsBar = (props: StatsBarProps) => {
 
   if (isShowStatsInHeader && !isMobile) {
     return (
-      // 800-900px 视口下标题栏中间可用宽度约 400-500px：把 StatsBar 设为容器查询，
-      // 按可用宽度依次收起时间/地区/在线数，保留分组、流量、网速与排序，避免横向溢出。
-      <div className="@container flex w-full min-w-0 items-center justify-center gap-2">
+      // 标题栏统计固定每格宽度，避免数值变化时整排宽度抖动；外层 Header 的 @container
+      // 按主内容宽度依次收起时间/地区/在线数（阈值按 fixed chips 的宽度算好），避免溢出。
+      <div className="flex min-w-0 items-center justify-center gap-2">
         {showGroupTabs && (
-          <div className="flex min-w-0 shrink items-center @max-[700px]:max-w-[6rem]">
+          <div className="flex w-24 shrink-0 items-center justify-center">
             <GroupSelector
               groups={groups}
               selectedGroup={selectedGroup}
@@ -153,7 +153,7 @@ export const StatsBar = (props: StatsBarProps) => {
           <CurrentTimeChip
             isInHeader={true}
             isMobile={isMobile}
-            className="@max-[640px]:hidden"
+            className="w-[88px] @max-[959px]:hidden"
           />
           {resolvedStats.map(({ key, ...rest }) => (
             <StatChip
@@ -162,11 +162,15 @@ export const StatsBar = (props: StatsBarProps) => {
               isInHeader={true}
               isMobile={isMobile}
               className={
-                key === "regionOverview"
-                  ? "@max-[500px]:hidden"
-                  : key === "currentOnline"
-                    ? "@max-[420px]:hidden"
-                    : undefined
+                key === "currentOnline"
+                  ? "w-[78px] @max-[799px]:hidden"
+                  : key === "regionOverview"
+                    ? "w-[76px] @max-[879px]:hidden"
+                    : key === "trafficOverview"
+                      ? "w-[112px]"
+                      : key === "networkSpeed"
+                        ? "w-[118px]"
+                        : undefined
               }
             />
           ))}

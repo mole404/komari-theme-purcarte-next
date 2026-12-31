@@ -334,8 +334,8 @@ export const Header = forwardRef<HTMLElement, HeaderProps>((props, ref) => {
         right: isSettingsOpen && !isMobile ? "var(--setting-width)" : "0",
       }}>
       <Card className="rounded-none w-full flex items-center justify-center">
-        <div className="w-(--main-width) max-w-screen-2xl py-2 flex items-center justify-between">
-          <div className="flex items-center theme-text-shadow text-accent-foreground">
+        <div className="@container w-(--main-width) max-w-screen-2xl py-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
+          <div className="col-start-1 flex min-w-0 items-center theme-text-shadow text-accent-foreground">
             <a href="/" className="flex items-center gap-2 text-2xl font-bold">
               {enableLogo && !logoFailed && (
                 logoSrc ? (
@@ -367,12 +367,12 @@ export const Header = forwardRef<HTMLElement, HeaderProps>((props, ref) => {
             isShowStatsInHeader &&
             !isMobile &&
             !isPrivate && (
-              <div className="flex-1 min-w-0 flex justify-center">
+              <div className="col-start-2 flex min-w-0 items-center justify-center">
                 <StatsBar {...(props as Required<StatsBarProps>)} />
               </div>
             )}
 
-          <div className="flex items-center space-x-2">
+          <div className="col-start-3 flex min-w-0 items-center justify-end space-x-2 max-[820px]:space-x-1">
             {isMobile ? (
               <>
                 {!isInstancePage && (

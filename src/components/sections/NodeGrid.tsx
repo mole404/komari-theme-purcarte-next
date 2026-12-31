@@ -143,7 +143,7 @@ export const NodeGrid = ({
             !isOnline && "text-(--theme-text-muted-color)"
           )}>
           {isShowHWBarInCard && (
-            <div className="flex items-center justify-between gap-2 rounded-lg bg-(--accent-a2)/60 px-2.5 py-1.5 text-[11px] text-(--theme-text-muted-color)">
+            <div className="flex items-center justify-between gap-2 rounded-lg bg-(--accent-a2)/60 px-2.5 py-1.5 text-xs font-medium text-(--theme-text-muted-color)">
               <span className="flex min-w-0 items-center gap-1">
                 <CpuIcon className="size-3.5 shrink-0 text-(--accent-11)" />
                 <span className="truncate">
@@ -274,15 +274,15 @@ export const NodeGrid = ({
                     value={trafficPercentage}
                     size={44}
                     strokeWidth={5}
-                    centerClassName="text-[10px] font-semibold"
+                    centerClassName="text-[11px] font-semibold"
                   />
                 ) : (
-                  <div className="grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-(--accent-6)/60 text-[10px] text-(--theme-text-muted-color)">
+                  <div className="grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-(--accent-6)/60 text-[11px] font-medium text-(--theme-text-muted-color)">
                     {t("node.off")}
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2 text-[11px] text-(--theme-text-muted-color)">
+                  <div className="flex items-center justify-between gap-2 text-xs text-(--theme-text-muted-color)">
                     <span className="font-medium">{t("node.traffic")}</span>
                     {hasTrafficLimit && isOnline && stats && (
                       <span className="truncate">
@@ -293,7 +293,7 @@ export const NodeGrid = ({
                       </span>
                     )}
                   </div>
-                  <div className="mt-1 flex flex-col gap-0.5 text-[11px] leading-tight">
+                  <div className="mt-1 flex flex-col gap-0.5 text-xs font-medium leading-tight">
                     <span className="truncate">
                       {t("node.uploadPrefix")}{" "}
                       {stats
@@ -312,7 +312,7 @@ export const NodeGrid = ({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
             <span className="font-medium text-(--theme-text-muted-color)">
               {t("node.network")}
             </span>
@@ -328,22 +328,22 @@ export const NodeGrid = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-2 text-[11px]">
+          <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-medium text-(--theme-text-muted-color)">
               {t("node.load")}
             </span>
             <span className="truncate font-medium">{load}</span>
           </div>
 
-          <div className="mt-auto grid grid-cols-2 gap-2 rounded-lg bg-(--accent-a2)/55 px-2.5 py-2 text-[11px]">
+          <div className="mt-auto grid grid-cols-2 gap-2 rounded-lg bg-(--accent-a2)/55 px-2.5 py-2 text-xs">
             <div className="min-w-0">
-              <div className="text-(--theme-text-muted-color)">
+              <div className="font-medium text-(--theme-text-muted-color)">
                 {stackedLabel(t("node.expiredAt"))}
               </div>
               <div className="mt-0.5 truncate font-medium">{expired_at}</div>
             </div>
             <div className="min-w-0 border-l border-(--accent-4)/40 pl-2">
-              <div className="text-(--theme-text-muted-color)">
+              <div className="font-medium text-(--theme-text-muted-color)">
                 {stackedLabel(t("node.uptime"))}
               </div>
               <div className="mt-0.5 truncate font-medium">

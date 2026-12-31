@@ -130,7 +130,7 @@ export const NodeGrid = ({
               className="aurora-dot"
               data-state={isOnline ? undefined : "offline"}
             />
-            <CardTitle className="truncate text-lg font-bold">
+            <CardTitle className="truncate text-base font-bold">
               {node.name}
             </CardTitle>
           </Link>

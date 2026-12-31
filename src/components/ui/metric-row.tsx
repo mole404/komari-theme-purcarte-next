@@ -40,20 +40,20 @@ export const MetricRow = ({
   return (
     <div className="space-y-1.5">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[13px] font-semibold text-(--theme-text-muted-color)">
+        <span className="text-[13px] font-semibold text-(--card-ink-soft)">
           {label}
         </span>
         <span
           className={cn(
-            "text-[13px] font-semibold tabular-nums",
-            muted && "text-(--theme-text-muted-color)"
+            "text-[13px] font-semibold tabular-nums text-(--card-ink)",
+            muted && "text-(--card-ink-soft)"
           )}>
           {valueText}
         </span>
       </div>
       <ProgressBar value={pct} h={barHeight} />
       {sub && (
-        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[13px] font-semibold tabular-nums text-(--theme-text-muted-color)">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[13px] font-semibold tabular-nums text-(--card-ink-soft)">
           {sub}
         </div>
       )}

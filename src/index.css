@@ -94,6 +94,10 @@
   --aurora-shadow-lift: 0 2px 4px rgba(18, 16, 30, 0.08),
     0 26px 54px -22px rgba(18, 16, 30, 0.36);
   --aurora-ring: color-mix(in oklab, var(--accent-9, #8b5cf6) 45%, transparent);
+
+  /* 卡片内的墨色（亮色下避免纯黑显得过重） */
+  --card-ink: #24272e;
+  --card-ink-soft: #4b505b;
 }
 
 .dark {
@@ -138,6 +142,9 @@
     0 18px 42px -20px rgba(0, 0, 0, 0.65);
   --aurora-shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.4),
     0 30px 60px -24px rgba(0, 0, 0, 0.8);
+
+  --card-ink: #eceef2;
+  --card-ink-soft: #b6bac3;
 }
 
 @layer base {

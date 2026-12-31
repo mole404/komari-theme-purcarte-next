@@ -101,7 +101,7 @@ export const NodeGrid = ({
         className={cn(
           "aurora-hover flex h-full w-full cursor-pointer flex-col",
           !isOnline &&
-            "border border-dashed border-(--accent-7)/70 text-(--theme-text-muted-color)"
+            "border border-dashed border-(--accent-7)/70 text-(--card-ink-soft)"
         )}>
         <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 p-4 pb-2">
           <Link
@@ -111,7 +111,7 @@ export const NodeGrid = ({
               "flex min-w-0 flex-1 items-center gap-2",
               isOnline
                 ? "transition-colors hover:text-(--accent-11)"
-                : "text-(--theme-text-muted-color)"
+                : "text-(--card-ink-soft)"
             )}>
             <span
               className={cn(
@@ -141,7 +141,7 @@ export const NodeGrid = ({
               e.stopPropagation();
               onShowDetails();
             }}
-            className="grid size-7 shrink-0 place-items-center rounded-xl text-(--theme-text-muted-color) transition-colors hover:bg-(--accent-a3) hover:text-primary">
+            className="grid size-7 shrink-0 place-items-center rounded-xl text-(--card-ink-soft) transition-colors hover:bg-(--accent-a3) hover:text-primary">
             <Info className="size-4" />
           </button>
         </CardHeader>
@@ -154,11 +154,11 @@ export const NodeGrid = ({
 
         <CardContent
           className={cn(
-            "flex flex-1 flex-col gap-3 p-4 pt-2 text-sm tabular-nums",
-            !isOnline && "text-(--theme-text-muted-color)"
+            "flex flex-1 flex-col gap-3 p-4 pt-2 text-sm tabular-nums text-(--card-ink)",
+            !isOnline && "text-(--card-ink-soft)"
           )}>
           {isShowHWBarInCard && (
-            <div className="flex items-center justify-between gap-2 rounded-xl bg-(--accent-a2)/60 px-2.5 py-1.5 text-[13px] font-medium text-(--theme-text-muted-color)">
+            <div className="flex items-center justify-between gap-2 rounded-xl bg-(--accent-a2)/60 px-2.5 py-1.5 text-[13px] font-medium text-(--card-ink-soft)">
               <span className="flex min-w-0 items-center gap-1">
                 <CpuIcon className="size-3.5 shrink-0 text-(--accent-11)" />
                 <span className="truncate">
@@ -292,12 +292,12 @@ export const NodeGrid = ({
                     centerClassName="text-xs font-semibold"
                   />
                 ) : (
-                  <div className="grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-(--accent-6)/60 text-xs font-semibold text-(--theme-text-muted-color)">
+                  <div className="grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-(--accent-6)/60 text-xs font-semibold text-(--card-ink-soft)">
                     {t("node.off")}
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2 text-[13px] text-(--theme-text-muted-color)">
+                  <div className="flex items-center justify-between gap-2 text-[13px] text-(--card-ink-soft)">
                     <span className="font-semibold">{t("node.traffic")}</span>
                     {hasTrafficLimit && isOnline && stats && (
                       <span className="truncate font-medium">
@@ -328,7 +328,7 @@ export const NodeGrid = ({
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[13px]">
-            <span className="font-semibold text-(--theme-text-muted-color)">
+            <span className="font-semibold text-(--card-ink-soft)">
               {t("node.network")}
             </span>
             <div className="flex items-center gap-2 font-semibold">
@@ -344,7 +344,7 @@ export const NodeGrid = ({
           </div>
 
           <div className="flex items-center justify-between gap-2 text-[13px]">
-            <span className="font-semibold text-(--theme-text-muted-color)">
+            <span className="font-semibold text-(--card-ink-soft)">
               {t("node.load")}
             </span>
             <span className="truncate font-semibold">{load}</span>
@@ -352,13 +352,13 @@ export const NodeGrid = ({
 
           <div className="mt-auto grid grid-cols-2 gap-2 rounded-xl bg-(--accent-a2)/55 px-2.5 py-2 text-[13px]">
             <div className="min-w-0">
-              <div className="font-semibold text-(--theme-text-muted-color)">
+              <div className="font-semibold text-(--card-ink-soft)">
                 {stackedLabel(t("node.expiredAt"))}
               </div>
               <div className="mt-0.5 truncate font-semibold">{expired_at}</div>
             </div>
             <div className="min-w-0 border-l border-(--accent-4)/40 pl-2">
-              <div className="font-semibold text-(--theme-text-muted-color)">
+              <div className="font-semibold text-(--card-ink-soft)">
                 {stackedLabel(t("node.uptime"))}
               </div>
               <div className="mt-0.5 truncate font-semibold">

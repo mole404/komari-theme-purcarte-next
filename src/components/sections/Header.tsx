@@ -330,7 +330,13 @@ export const Header = forwardRef<HTMLElement, HeaderProps>((props, ref) => {
               {enableLogo && logoSrc && (
                 <img src={logoSrc} alt="logo" className="h-8" />
               )}
-              {enableTitle && <span>{titleText}</span>}
+              {enableTitle && (
+                <span
+                  className="relative top-px font-medium"
+                  style={{ WebkitTextStroke: "0.35px currentColor" }}>
+                  {titleText}
+                </span>
+              )}
             </a>
           </div>
 

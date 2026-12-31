@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="300" src="./preview.png" alt="Purcarte Next Theme Preview">
+<img width="760" src="./docs/preview.png" alt="Purcarte Next Theme Preview">
 
 ## ✨ Purcarte Next ✨
 

@@ -203,7 +203,7 @@ export const StatsBar = (props: StatsBarProps) => {
   return (
     <Card
       className={cn(
-        "relative my-4 flex items-stretch overflow-hidden text-primary",
+        "page-fade-in relative my-4 flex items-stretch overflow-hidden text-primary",
         isMobile ? "p-2 text-xs" : "min-w-[300px] p-1.5 "
       )}>
       <div

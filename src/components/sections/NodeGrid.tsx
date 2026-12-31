@@ -86,10 +86,11 @@ export const NodeGrid = ({
   const riseStyle = { "--stagger": index } as CSSProperties;
 
   return (
-    <div className="aurora-rise h-full min-w-0" style={riseStyle}>
+    <div className="h-full min-w-0">
       <Card
         role="link"
         tabIndex={0}
+        style={riseStyle}
         onClick={() => navigate(`/instance/${node.uuid}`)}
         onKeyDown={(e) => {
           if (e.target !== e.currentTarget) return;
@@ -99,7 +100,7 @@ export const NodeGrid = ({
           }
         }}
         className={cn(
-          "aurora-hover flex h-full w-full cursor-pointer flex-col",
+          "aurora-rise aurora-hover flex h-full w-full cursor-pointer flex-col",
           !isOnline &&
             "border border-dashed border-(--accent-7)/70 text-(--card-ink-soft)"
         )}>

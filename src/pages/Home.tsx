@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { StatsBar } from "@/components/sections/StatsBar";
 import { NodeGridContainer } from "@/components/sections/NodeGrid";
@@ -83,9 +83,22 @@ const HomePage: React.FC<HomePageProps> = ({
     return () => clearTimeout(timer);
   }, [isLoading]);
 
+  // 加载层 → 内容交叉淡入淡出：内容先淡入，加载层同时 0.4s 淡出后卸载
+  const [loaderLeaving, setLoaderLeaving] = useState(false);
+  const prevIsLoading = useRef(isLoading);
+  useEffect(() => {
+    if (prevIsLoading.current && !isLoading && showLoading) {
+      setLoaderLeaving(true);
+      const timer = setTimeout(() => setLoaderLeaving(false), 400);
+      prevIsLoading.current = isLoading;
+      return () => clearTimeout(timer);
+    }
+    prevIsLoading.current = isLoading;
+  }, [isLoading, showLoading]);
+
   if (isLoading) {
     return showLoading ? (
-      <div className="flex min-h-[70vh] w-full items-center justify-center">
+      <div className="loading-fade-in flex min-h-[70vh] w-full items-center justify-center">
         <Loading text={t("homePage.loadingData")} />
       </div>
     ) : null;
@@ -118,7 +131,13 @@ const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="fade-in my-4">
+    <>
+      {loaderLeaving && (
+        <div className="loading-fade-out pointer-events-none fixed inset-0 z-50 flex items-center justify-center">
+          <Loading text={t("homePage.loadingData")} />
+        </div>
+      )}
+      <div className="my-4">
       {enableStatsBar && (!isShowStatsInHeader || isMobile) && (
         <StatsBar
           displayOptions={statusCardsVisibility}
@@ -135,7 +154,7 @@ const HomePage: React.FC<HomePageProps> = ({
       )}
 
       {enableGroupedBar && !mergeGroupsWithStats && groups?.length > 1 && (
-        <div className="flex purcarte-blur theme-card-style whitespace-nowrap overflow-x-auto items-center w-fit max-w-full text-primary space-x-2 px-4 py-1.5 my-4 mx-auto">
+        <div className="page-fade-in flex purcarte-blur theme-card-style whitespace-nowrap overflow-x-auto items-center w-fit max-w-full text-primary space-x-2 px-4 py-1.5 my-4 mx-auto">
           {groups?.map((group: string) => (
             <Button
               key={group}
@@ -201,6 +220,7 @@ const HomePage: React.FC<HomePageProps> = ({
         )}
       </div>
     </div>
+    </>
   );
 };
 

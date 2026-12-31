@@ -55,7 +55,7 @@ export const NodeCompact = ({ node, onShowDetails }: NodeCompactProps) => {
 
   return (
     <Card
-      className={`flex flex-col mx-auto w-full max-w-sm ${
+      className={`page-fade-in flex flex-col mx-auto w-full max-w-sm ${
         isOnline
           ? ""
           : "striped-bg-red-translucent-diagonal ring-2 ring-red-500/50"

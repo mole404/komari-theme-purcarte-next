@@ -107,11 +107,11 @@ const NodeTableRow = ({
 
   return (
     <Card
-      className={
+      className={`page-fade-in ${
         !isOnline
           ? "striped-bg-red-translucent-diagonal ring-2 ring-red-500/50"
           : ""
-      }>
+      }`}>
       <div
         onClick={() => setIsOpen(!isOpen)}
         className={`grid ${gridCols} text-center gap-4 p-2 text-nowrap items-center text-primary transition-colors duration-200 cursor-pointer`}>

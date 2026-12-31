@@ -53,7 +53,7 @@ export const StatChip = memo(
     return (
       <div
         className={cn(
-          "flex min-w-0 w-full items-center gap-2.5",
+          "flex min-w-0 w-full items-center justify-center gap-2.5",
           isMobile ? "px-1.5 py-2" : "px-2 py-2.5"
         )}>
         <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-(--accent-a3)/70 text-(--accent-11)">
@@ -65,7 +65,7 @@ export const StatChip = memo(
           </div>
           <div
             className={cn(
-              "mt-1.5 flex flex-col gap-1 font-semibold leading-none tabular-nums text-(--card-ink)",
+              "mt-1.5 flex flex-col gap-0.5 font-semibold leading-none tabular-nums text-(--card-ink)",
               isMobile ? "text-[13px]" : "text-[15px]"
             )}>
             {lines.map((line, index) => (

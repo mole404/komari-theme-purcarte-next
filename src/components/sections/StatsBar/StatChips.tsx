@@ -49,7 +49,7 @@ export const StatChip = memo(
 
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 py-3">
-        <label className="text-xs font-semibold leading-none text-(--theme-text-muted-color)">
+        <label className="text-[13px] font-semibold leading-none text-(--theme-text-muted-color)">
           {label}
         </label>
         <div

@@ -24,8 +24,6 @@ export type SortKey =
   | null;
 
 export interface StatsBarProps {
-  displayOptions: DisplayOptions;
-  setDisplayOptions: (options: Partial<DisplayOptions>) => void;
   stats: StatsSnapshot;
   loading: boolean;
   enableGroupedBar?: boolean;

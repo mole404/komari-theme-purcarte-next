@@ -1,11 +1,13 @@
-import { memo, useEffect, useState } from "react";
+import { memo, useEffect, useState, type ComponentType } from "react";
 import { cn } from "@/utils";
 import { useLocale } from "@/config/hooks";
+import { Clock } from "lucide-react";
 
 export const StatChip = memo(
   ({
     label,
     lines,
+    icon: Icon,
     isLabelVertical,
     isInHeader,
     isMobile,
@@ -13,6 +15,7 @@ export const StatChip = memo(
   }: {
     label: string;
     lines: string[];
+    icon?: ComponentType<{ className?: string }>;
     isLabelVertical?: boolean;
     isInHeader?: boolean;
     isMobile: boolean;
@@ -48,14 +51,17 @@ export const StatChip = memo(
     }
 
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 py-3">
-        <label className="text-[13px] font-semibold leading-none text-(--theme-text-muted-color)">
-          {label}
-        </label>
+      <div className="min-w-0 rounded-xl border border-(--accent-a4)/40 bg-(--accent-a2)/40 px-3 py-2.5 text-left">
+        <div className="flex items-center gap-1.5 text-xs font-semibold leading-none text-(--theme-text-muted-color)">
+          {Icon ? (
+            <Icon className="size-3.5 shrink-0 text-(--accent-11)" />
+          ) : null}
+          <span className="truncate">{label}</span>
+        </div>
         <div
           className={cn(
-            "flex flex-col items-center gap-0.5 font-semibold leading-tight tabular-nums",
-            lines.length > 1 ? "text-sm" : "text-base"
+            "mt-1.5 flex flex-col gap-0.5 font-semibold leading-tight tabular-nums text-(--card-ink)",
+            lines.length > 1 ? "text-sm" : "text-[15px]"
           )}>
           {lines.map((line, index) => (
             <div key={index}>{line}</div>
@@ -79,6 +85,7 @@ export const CurrentTimeChip = memo(
     return (
       <StatChip
         key="currentTime"
+        icon={Clock}
         label={t("statsBar.currentTime")}
         lines={[time.toLocaleTimeString()]}
         isInHeader={isInHeader}

@@ -43,8 +43,7 @@ const HomePage: React.FC<HomePageProps> = ({
   groups,
   handleSort,
 }) => {
-  const { viewMode, statusCardsVisibility, setStatusCardsVisibility } =
-    useTheme();
+  const { viewMode } = useTheme();
   const { loading, error, refreshNodes } = useNodeData();
   const { liveData } = useLiveData();
   const {
@@ -140,8 +139,6 @@ const HomePage: React.FC<HomePageProps> = ({
       <div className="my-4">
       {enableStatsBar && (!isShowStatsInHeader || isMobile) && (
         <StatsBar
-          displayOptions={statusCardsVisibility}
-          setDisplayOptions={setStatusCardsVisibility}
           stats={stats}
           loading={loading}
           isShowStatsInHeader={isShowStatsInHeader}
@@ -153,7 +150,10 @@ const HomePage: React.FC<HomePageProps> = ({
         />
       )}
 
-      {enableGroupedBar && !mergeGroupsWithStats && groups?.length > 1 && (
+      {enableGroupedBar &&
+        !mergeGroupsWithStats &&
+        !(enableStatsBar && (!isShowStatsInHeader || isMobile)) &&
+        groups?.length > 1 && (
         <div className="page-fade-in flex purcarte-blur theme-card-style whitespace-nowrap overflow-x-auto items-center w-fit max-w-full text-primary space-x-2 px-4 py-1.5 my-4 mx-auto">
           {groups?.map((group: string) => (
             <Button

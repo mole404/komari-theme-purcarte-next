@@ -5,24 +5,31 @@ import { useIsMobile } from "@/hooks/useMobile";
 import { CurrentTimeChip, StatChip } from "./StatChips";
 import { GroupSelector } from "./GroupSelector";
 import { SortToggleMenu } from "./SortToggleMenu";
-import { StatsToggleMenu } from "./StatsToggleMenu";
 import { useLocale } from "@/config/hooks";
+import { ALL_GROUPS } from "@/hooks/useNodeCommons";
 import type { StatsBarProps, SortKey } from "./types";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import {
+  ArrowUpDown,
+  Gauge,
+  Globe,
+  Server,
+  type LucideIcon,
+} from "lucide-react";
 export type { StatsBarProps };
 
 interface StatEntry {
   key: string;
   label: string;
   lines: string[];
+  icon?: LucideIcon;
   isLabelVertical?: boolean;
   textLeft?: boolean;
 }
 
 export const StatsBar = (props: StatsBarProps) => {
   const {
-    displayOptions,
-    setDisplayOptions,
     stats,
     loading,
     groups,
@@ -74,28 +81,26 @@ export const StatsBar = (props: StatsBarProps) => {
     const getLabel = (compactLabel: string, fullLabel: string) =>
       isShowStatsInHeader ? (isMobile ? fullLabel : compactLabel) : fullLabel;
 
-    const entries: StatEntry[] = [];
-    if (displayOptions.currentOnline) {
-      entries.push({
+    return [
+      {
         key: "currentOnline",
         label: getLabel(
           t("statsBar.currentOnline"),
           t("statsBar.currentOnline")
         ),
+        icon: Server,
         lines: [loading ? "..." : `${stats.onlineCount} / ${stats.totalCount}`],
-      });
-    }
-    if (displayOptions.regionOverview) {
-      entries.push({
+      },
+      {
         key: "regionOverview",
         label: getLabel(t("statsBar.region"), t("statsBar.region")),
+        icon: Globe,
         lines: [loading ? "..." : String(stats.uniqueRegions)],
-      });
-    }
-    if (displayOptions.trafficOverview) {
-      entries.push({
+      },
+      {
         key: "trafficOverview",
         label: getLabel(t("statsBar.trafficShort"), t("statsBar.traffic")),
+        icon: ArrowUpDown,
         lines: loading
           ? ["..."]
           : [
@@ -106,15 +111,14 @@ export const StatsBar = (props: StatsBarProps) => {
             ],
         isLabelVertical: !isMobile && isShowStatsInHeader,
         textLeft: true,
-      });
-    }
-    if (displayOptions.networkSpeed) {
-      entries.push({
+      },
+      {
         key: "networkSpeed",
         label: getLabel(
           t("statsBar.networkSpeedShort"),
           t("statsBar.networkSpeed")
         ),
+        icon: Gauge,
         lines: loading
           ? ["..."]
           : [
@@ -127,12 +131,12 @@ export const StatsBar = (props: StatsBarProps) => {
             ],
         isLabelVertical: !isMobile && isShowStatsInHeader,
         textLeft: true,
-      });
-    }
-    return entries;
-  }, [displayOptions, loading, stats, isMobile, isShowStatsInHeader, t]);
+      },
+    ];
+  }, [loading, stats, isMobile, isShowStatsInHeader, t]);
 
-  const hasVisibleStats = Object.values(displayOptions).some(Boolean);
+  const showGroupTabs =
+    enableGroupedBar && groups && groups.length > 1 && !!onSelectGroup;
 
   if (isShowStatsInHeader && !isMobile) {
     return (
@@ -145,9 +149,7 @@ export const StatsBar = (props: StatsBarProps) => {
           />
         )}
         <div className="flex items-center gap-1.5">
-          {displayOptions.currentTime && (
-            <CurrentTimeChip isInHeader={true} isMobile={isMobile} />
-          )}
+          <CurrentTimeChip isInHeader={true} isMobile={isMobile} />
           {resolvedStats.map(({ key, ...rest }) => (
             <StatChip
               key={key}
@@ -156,10 +158,6 @@ export const StatsBar = (props: StatsBarProps) => {
               isMobile={isMobile}
             />
           ))}
-          <StatsToggleMenu
-            displayOptions={displayOptions}
-            setDisplayOptions={setDisplayOptions}
-          />
           {enableSortControl && (
             <SortToggleMenu
               onSort={handleSort}
@@ -172,81 +170,67 @@ export const StatsBar = (props: StatsBarProps) => {
     );
   }
 
+  const visibleCount = resolvedStats.length + 1;
+
   const getGridTemplateColumns = () => {
     if (!isMobile) {
-      return "repeat(auto-fit, minmax(100px, 1fr))";
+      return "repeat(auto-fit, minmax(150px, 1fr))";
     }
-    const visibleCount =
-      resolvedStats.length +
-      (displayOptions.currentTime ? 1 : 0) +
-      (enableGroupedBar && mergeGroupsWithStats ? 1 : 0);
-
     return visibleCount >= 5 ? "repeat(3, 1fr)" : "repeat(2, 1fr)";
   };
 
-  const actions = (
-    <>
-      <StatsToggleMenu
-        displayOptions={displayOptions}
-        setDisplayOptions={setDisplayOptions}
-      />
-      {enableSortControl && (
-        <SortToggleMenu
-          onSort={handleSort}
-          sortKey={sortKey}
-          sortDirection={sortDirection}
-        />
-      )}
-    </>
-  );
+  const sortAction = enableSortControl ? (
+    <SortToggleMenu
+      onSort={handleSort}
+      sortKey={sortKey}
+      sortDirection={sortDirection}
+    />
+  ) : null;
 
   return (
     <Card
       className={cn(
         "page-fade-in relative my-4 flex items-stretch overflow-hidden text-primary",
-        isMobile ? "p-2 text-xs" : "min-w-[300px] p-1.5 "
+        isMobile ? "p-2 text-xs" : "min-w-[300px] p-2"
       )}>
-      <div
-        className={cn(
-          "grid flex-1 text-center items-stretch",
-          !isMobile && "[&>*]:min-h-[3.75rem]"
-        )}
-        style={{
-          gridTemplateColumns: getGridTemplateColumns(),
-          gridAutoRows: "min-content",
-        }}>
-        {enableGroupedBar && mergeGroupsWithStats && (
-          <div className="flex flex-col items-center justify-center px-3 py-2.5">
-            <GroupSelector
-              groups={groups}
-              selectedGroup={selectedGroup}
-              onSelectGroup={onSelectGroup}
-            />
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        {showGroupTabs && (
+          <div className="flex flex-wrap items-center justify-center gap-1 px-0.5">
+            {groups!.map((group: string) => (
+              <Button
+                key={group}
+                variant={selectedGroup === group ? "secondary" : "ghost"}
+                size="sm"
+                className={
+                  selectedGroup === group
+                    ? "dark:text-(--primary)!"
+                    : "dark:text-(--secondary-foreground)!"
+                }
+                onClick={() => onSelectGroup?.(group)}>
+                {group === ALL_GROUPS ? t("group.all") : group}
+              </Button>
+            ))}
           </div>
         )}
-
-        {hasVisibleStats ? (
-          <>
-            {displayOptions.currentTime && (
-              <CurrentTimeChip isMobile={isMobile} />
-            )}
-            {resolvedStats.map(({ key, ...rest }) => (
-              <StatChip key={key} {...rest} isMobile={isMobile} />
-            ))}
-          </>
-        ) : (
-          <span className="flex items-center justify-center px-3 py-3 text-xs text-secondary-foreground">
-            {t("statsBar.statsHidden")}
-          </span>
-        )}
-      </div>
-      {!isMobile ? (
-        <div className="my-1 ml-1 flex flex-col items-center justify-center gap-0.5 self-center pl-1.5">
-          {actions}
+        <div
+          className="grid flex-1 items-stretch gap-2"
+          style={{
+            gridTemplateColumns: getGridTemplateColumns(),
+            gridAutoRows: "min-content",
+          }}>
+          <CurrentTimeChip isMobile={isMobile} />
+          {resolvedStats.map(({ key, ...rest }) => (
+            <StatChip key={key} {...rest} isMobile={isMobile} />
+          ))}
         </div>
-      ) : (
-        <div className="absolute right-2 top-2">{actions}</div>
-      )}
+      </div>
+      {!isMobile && sortAction ? (
+        <div className="my-1 ml-1 flex flex-col items-center justify-center gap-0.5 self-center pl-1.5">
+          {sortAction}
+        </div>
+      ) : isMobile && sortAction ? (
+        <div className="absolute right-2 top-2">{sortAction}</div>
+      ) : null}
     </Card>
   );
 };

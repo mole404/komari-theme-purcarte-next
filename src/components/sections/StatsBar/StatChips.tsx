@@ -69,7 +69,9 @@ export const StatChip = memo(
               isMobile ? "text-[13px]" : "text-[15px]"
             )}>
             {lines.map((line, index) => (
-              <span key={index}>{line}</span>
+              <span key={index} className="whitespace-nowrap">
+                {line}
+              </span>
             ))}
           </div>
         </div>

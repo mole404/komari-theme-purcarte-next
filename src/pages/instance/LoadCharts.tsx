@@ -79,7 +79,7 @@ const LoadCharts = memo(
             </label>
             <label>
               {node?.swap_total === 0
-                ? t("node.off")
+                ? `${t("node.swap")} ${t("node.off")}`
                 : liveData?.swap
                 ? `${formatBytes(liveData.swap)} / ${formatBytes(
                     node?.swap_total || 0

@@ -13,6 +13,26 @@ import Flag from "@/components/sections/Flag";
 import { useAppConfig } from "@/config";
 import { useLocale } from "@/config/hooks";
 import { Card } from "@/components/ui/card";
+import { Tag } from "@/components/ui/tag";
+import { NodeStatusBadge } from "@/components/sections/NodeStatusBadge";
+import { useNodeCommons } from "@/hooks/useNodeCommons";
+import type { RpcNodeStatus } from "@/types/rpc";
+
+const InstanceTags = ({
+  node,
+  stats,
+}: {
+  node: NodeData;
+  stats?: RpcNodeStatus;
+}) => {
+  const { tagList } = useNodeCommons({ ...node, stats });
+  if (!tagList.length) return null;
+  return (
+    <div className="mt-1.5">
+      <Tag tags={tagList} />
+    </div>
+  );
+};
 
 const InstancePage = () => {
   const { uuid } = useParams<{ uuid: string }>();
@@ -180,8 +200,8 @@ const InstancePage = () => {
 
   return (
     <div className="text-card-foreground space-y-4 my-4 fade-in @container">
-      <Card className="flex items-center justify-between p-4 mb-4 text-primary">
-        <div className="flex items-center gap-3 min-w-0">
+      <Card className="mb-4 p-4">
+        <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             aria-label={t("setting.back")}
@@ -189,18 +209,24 @@ const InstancePage = () => {
             className="flex-shrink-0 inline-flex items-center justify-center size-9 rounded-full bg-(--accent-a4) text-secondary-foreground transition-colors hover:bg-(--accent-a6) hover:text-primary">
             <ArrowLeft className="size-5" />
           </button>
-          <div className="flex items-center gap-2 min-w-0">
-            <Flag flag={node.region}></Flag>
-            <span className="text-xl md:text-2xl font-bold">{node.name}</span>
+          <Flag flag={node.region} />
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <span className="truncate text-xl md:text-2xl font-bold">
+                {node.name}
+              </span>
+              <NodeStatusBadge online={isOnline} />
+            </div>
+            <InstanceTags node={node} stats={stats} />
           </div>
         </div>
       </Card>
 
       {enableInstanceDetail && node && <Instance node={node} />}
 
-      <div className="flex flex-col items-center w-full space-y-4">
-        <Card className="p-2">
-          <div className="flex justify-center space-x-2">
+      <Card className="p-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1 rounded-xl bg-(--accent-a2)/50 p-1">
             <Button
               variant={chartType === "load" ? "default" : "ghost"}
               size="sm"
@@ -216,35 +242,29 @@ const InstancePage = () => {
               </Button>
             )}
           </div>
-        </Card>
-        <Card className="justify-center p-2">
-          {chartType === "load" ? (
-            <div className="flex flex-wrap justify-center gap-1">
-              {loadTimeRanges.map((range) => (
-                <Button
-                  key={range.label}
-                  variant={loadHours === range.hours ? "default" : "ghost"}
-                  size="sm"
-                  onClick={() => setLoadHours(range.hours)}>
-                  {range.label}
-                </Button>
-              ))}
-            </div>
-          ) : (
-            <div className="flex flex-wrap justify-center gap-1">
-              {pingTimeRanges.map((range) => (
-                <Button
-                  key={range.label}
-                  variant={pingHours === range.hours ? "default" : "ghost"}
-                  size="sm"
-                  onClick={() => setPingHours(range.hours)}>
-                  {range.label}
-                </Button>
-              ))}
-            </div>
-          )}
-        </Card>
-      </div>
+          <div className="flex flex-wrap items-center gap-1">
+            {chartType === "load"
+              ? loadTimeRanges.map((range) => (
+                  <Button
+                    key={range.label}
+                    variant={loadHours === range.hours ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => setLoadHours(range.hours)}>
+                    {range.label}
+                  </Button>
+                ))
+              : pingTimeRanges.map((range) => (
+                  <Button
+                    key={range.label}
+                    variant={pingHours === range.hours ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => setPingHours(range.hours)}>
+                    {range.label}
+                  </Button>
+                ))}
+          </div>
+        </div>
+      </Card>
 
       <div
         className={

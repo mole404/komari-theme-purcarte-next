@@ -6,6 +6,11 @@ import { useLocale } from "@/config/hooks";
 import Instance from "@/pages/instance/Instance";
 import PingChart from "@/pages/instance/PingChart";
 import { X } from "lucide-react";
+import Flag from "./Flag";
+import { Tag } from "@/components/ui/tag";
+import { NodeStatusBadge } from "./NodeStatusBadge";
+import { useLiveData } from "@/contexts/LiveDataContext";
+import { useNodeCommons } from "@/hooks/useNodeCommons";
 
 interface NodeDetailModalProps {
   node: NodeData;
@@ -29,6 +34,10 @@ export const NodeDetailModal = ({ node, onClose }: NodeDetailModalProps) => {
   const { pingChartTimeInPreview, enableInstanceDetail, enablePingChart } =
     useAppConfig();
   const { t } = useLocale();
+  const { liveData } = useLiveData();
+  const stats = liveData?.[node.uuid];
+  const isOnline = stats?.online ?? false;
+  const { tagList } = useNodeCommons({ ...node, stats });
 
   return (
     <div
@@ -41,10 +50,23 @@ export const NodeDetailModal = ({ node, onClose }: NodeDetailModalProps) => {
           isOpen && !isClosing ? "scale-100" : "scale-95"
         }`}
         onClick={(e) => e.stopPropagation()}>
-        <div className="flex justify-between items-center mb-4 pb-3 border-b border-(--accent-4)/50">
-          <h2 className="text-xl font-bold">
-            {t("node.details", { name: node.name })}
-          </h2>
+        <div className="mb-4 flex items-start justify-between gap-3 border-b border-(--accent-4)/50 pb-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <Flag flag={node.region} />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <h2 className="truncate text-lg font-bold md:text-xl">
+                  {node.name}
+                </h2>
+                <NodeStatusBadge online={isOnline} />
+              </div>
+              {tagList.length > 0 && (
+                <div className="mt-1.5">
+                  <Tag tags={tagList} />
+                </div>
+              )}
+            </div>
+          </div>
           <button
             onClick={handleClose}
             className="-mr-2 -mt-1 rounded-xl p-1.5 text-secondary-foreground hover:text-primary hover:bg-(--accent-a3) transition-colors">

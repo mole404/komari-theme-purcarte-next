@@ -92,6 +92,9 @@ export const defaultTexts = {
   instancePage: {
     _: "详情页",
     title: "详细信息",
+    resourceOverview: "资源概览",
+    hardwareSpecs: "硬件规格",
+    runtimeStatus: "运行状态",
     cpu: "CPU",
     architecture: "架构",
     virtualization: "虚拟化",

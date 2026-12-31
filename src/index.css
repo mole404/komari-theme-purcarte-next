@@ -206,6 +206,16 @@
     @apply hover:bg-(--accent-a6)! hover:bg-(--accent-a5)!;
   }
 
+  /* 分组筛选按钮：浅底、悬停加深（覆盖 .theme-button 默认的深底浅悬停） */
+  .group-filter-button {
+    background-color: var(--accent-a4) !important;
+    transition: background-color 0.2s ease;
+  }
+
+  .group-filter-button:hover {
+    background-color: var(--accent-a6) !important;
+  }
+
   .theme-text-shadow {
     @apply text-shadow-sm text-shadow-(color:--accent-a4);
   }

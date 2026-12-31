@@ -46,12 +46,12 @@
 :root {
   --radius: 0.625rem;
   --background: #fafafa;
-  --foreground: #0a0a0a;
+  --foreground: #24272e;
   --card: var(--card-light, #ffffff80);
-  --card-foreground: #0a0a0a;
+  --card-foreground: #24272e;
   --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
-  --primary: #171717;
+  --popover-foreground: #24272e;
+  --primary: #24272e;
   --primary-foreground: #fafafa;
   --secondary: #f5f5f5;
   --secondary-foreground: #313131;
@@ -70,8 +70,8 @@
   --chart-4: #ffb900;
   --chart-5: #fe9a00;
   --sidebar: #fafafa;
-  --sidebar-foreground: #0a0a0a;
-  --sidebar-primary: #171717;
+  --sidebar-foreground: #24272e;
+  --sidebar-primary: #24272e;
   --sidebar-primary-foreground: #fafafa;
   --sidebar-accent: #f5f5f5;
   --sidebar-accent-foreground: #171717;

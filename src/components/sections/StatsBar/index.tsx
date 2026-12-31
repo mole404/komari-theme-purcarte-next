@@ -193,7 +193,7 @@ export const StatsBar = (props: StatsBarProps) => {
               : "lg:grid-cols-7"
         )}>
         {showGroupTabs && (
-          <div className="col-span-2 flex items-center justify-start lg:col-span-1 lg:justify-center">
+          <div className="col-span-2 flex w-full items-center justify-center lg:col-span-1 max-lg:[&>button]:w-full max-lg:[&>button]:justify-center">
             <GroupSelector
               groups={groups}
               selectedGroup={selectedGroup}

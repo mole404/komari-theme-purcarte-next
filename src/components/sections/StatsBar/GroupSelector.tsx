@@ -28,7 +28,7 @@ export const GroupSelector = memo(
           <Button
             variant="secondary"
             size="sm"
-            className="h-8 shrink-0 gap-1.5 rounded-xl px-3 text-sm font-semibold outline-none focus-visible:border-transparent! focus-visible:ring-0! dark:text-(--primary)!">
+            className="h-8 shrink-0 gap-1.5 rounded-xl px-3 text-sm font-semibold outline-none bg-(--accent-a3)! hover:bg-(--accent-a4)! focus-visible:border-transparent! focus-visible:ring-0! dark:text-(--primary)!">
             <Layers className="size-4" />
             <span className="max-w-[8rem] truncate">
               {selectedGroup === ALL_GROUPS ? t("group.all") : selectedGroup}

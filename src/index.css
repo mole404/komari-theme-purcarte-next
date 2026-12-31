@@ -147,6 +147,13 @@
   --card-ink-soft: #b6bac3;
 }
 
+/* 默认文字整体提一档字重（常规→半粗），只改字重不影响排版 */
+html .radix-themes {
+  --font-weight-regular: 600;
+  --font-weight-medium: 600;
+  font-weight: 600;
+}
+
 @layer base {
   * {
     @apply border-(--accent-4)/50 outline-ring/50;

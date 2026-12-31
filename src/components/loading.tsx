@@ -27,7 +27,7 @@ const Loading = ({ text, children, size = 48, className }: LoadingProps) => {
         </svg>
       </div>
       {text && (
-        <p className="mt-3 text-sm font-medium text-foreground drop-shadow-[0_2px_4px_rgba(0,0,0,0.55)]">
+        <p className="mt-3 text-sm font-semibold text-foreground drop-shadow-[0_2px_4px_rgba(0,0,0,0.55)]">
           {text}
         </p>
       )}

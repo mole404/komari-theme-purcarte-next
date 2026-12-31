@@ -158,7 +158,7 @@ export const NodeGrid = ({
             !isOnline && "text-(--card-ink-soft)"
           )}>
           {isShowHWBarInCard && (
-            <div className="flex items-center justify-between gap-2 rounded-xl bg-(--accent-a2)/60 px-2.5 py-1.5 text-[13px] font-medium text-(--card-ink-soft)">
+            <div className="flex items-center justify-between gap-2 rounded-xl bg-(--accent-a2)/60 px-2.5 py-1.5 text-[13px] font-semibold text-(--card-ink-soft)">
               <span className="flex min-w-0 items-center gap-1">
                 <CpuIcon className="size-3.5 shrink-0 text-(--accent-11)" />
                 <span className="truncate">
@@ -300,7 +300,7 @@ export const NodeGrid = ({
                   <div className="flex items-center justify-between gap-2 text-[13px] text-(--card-ink-soft)">
                     <span className="font-semibold">{t("node.traffic")}</span>
                     {hasTrafficLimit && isOnline && stats && (
-                      <span className="truncate font-medium">
+                      <span className="truncate font-semibold">
                         {formatTrafficLimit(
                           node.traffic_limit,
                           node.traffic_limit_type

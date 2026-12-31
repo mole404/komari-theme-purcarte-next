@@ -29,7 +29,7 @@ export const CustomTooltip = ({
   if (active && payload && payload.length) {
     return (
       <div className="purcarte-blur purcarte-blur-fixed p-3 theme-card-style max-w-xs">
-        <p className="text-xs font-medium text-secondary-foreground mb-2">
+        <p className="text-xs font-semibold text-secondary-foreground mb-2">
           {labelFormatter
             ? labelFormatter(label)
             : defaultLabelFormatter(label)}
@@ -62,7 +62,7 @@ export const CustomTooltip = ({
                     className="w-3 h-3 rounded-sm"
                     style={{ backgroundColor: item.color }}
                   />
-                  <span className="text-sm font-medium text-foreground">
+                  <span className="text-sm font-semibold text-foreground">
                     {series?.tooltipLabel || item.name || item.dataKey}:
                   </span>
                 </div>

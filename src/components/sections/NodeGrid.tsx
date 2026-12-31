@@ -110,7 +110,7 @@ export const NodeGrid = ({
             className={cn(
               "flex min-w-0 flex-1 items-center gap-2",
               isOnline
-                ? "transition-colors hover:text-(--accent-11)"
+                ? "text-(--card-ink) transition-colors hover:text-(--accent-11)"
                 : "text-(--card-ink-soft)"
             )}>
             <span

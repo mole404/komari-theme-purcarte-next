@@ -172,7 +172,9 @@ const HomePage: React.FC<HomePageProps> = ({
         </div>
       )}
 
-      <div className={cn("space-y-4", viewMode === "table" && "-mx-2 -mb-2")}>
+      <div
+        key={`${viewMode}-${selectedGroup}`}
+        className={cn("space-y-4", viewMode === "table" && "-mx-2 -mb-2")}>
         {filteredNodes.length > 0 ? (
           renderContent()
         ) : (

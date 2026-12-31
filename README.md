@@ -11,63 +11,31 @@
 ---
 
 > [!NOTE]
-> 本主题在 Gemini & DeepSeek 的辅助下完成，融合了官方主题的部分设计与个人审美偏好，旨在提供一种简洁、美观的磨砂玻璃质感界面
+> Purcarte Next 基于 Montia37 的 [PurCarte](https://github.com/Montia37/komari-theme-purcarte) 修改并重命名，沿用 MIT 许可证，原始版权声明见 [LICENSE](LICENSE)。原始主题在 Gemini & DeepSeek 的辅助下完成。
+
+## ✨ 特性
+
+- 全站磨砂玻璃效果，支持自定义背景图片或视频背景，桌面端与移动端可分别设置
+- 网格、紧凑、表格三种节点视图，统一采用 Aurora 风格卡片与实时概览栏
+- 节点详情页与详情弹窗，提供资源概览、硬件规格、运行状态及负载 / 延迟图表
+- 分组筛选、搜索、排序与响应式布局，支持桌面端和移动端使用
+- 支持后台与前端主题配置、浏览器本地偏好以及自定义 UI 文案
 
 ## 🚀 快速开始
 
 ### 安装与启用
 
-1.  前往 [Releases](https://github.com/mole404/komari-theme-purcarte-next/releases) 页面下载最新的 `komari-theme-purcarte-next.zip` 文件。
-2.  进入 Komari 后台，上传 `zip` 压缩包并启用本主题。
+1. 前往 [Releases](https://github.com/mole404/komari-theme-purcarte-next/releases) 页面下载最新的 `komari-theme-purcarte-next.zip` 文件。
+2. 进入 Komari 后台，上传 `zip` 压缩包并启用本主题。
 
-### 配置背景图片
+### 主题配置
 
-> 为获得最佳视觉效果，建议搭配背景图片使用
-
-#### Komari v1.0.5 及以上版本
-
-如果 Komari 版本为 v1.0.5 或更高版本，可直接在 `Komari 后台 > Purcarte Next 设置` 中配置背景图片等主题选项，无需手动添加自定义代码，如已添加自定义代码需要删去背景相关 style 避免干扰
-
-#### 旧版本配置方法
-
-<details>
-
-对于旧版本，请在 `Komari 后台 > 设置 > 站点 > 自定义 Body` 处添加以下代码并保存：
-
-```html
-<style>
-  /* 自定义背景图片 */
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    background: url(https://i.yon.li/w/682f73d97eade.png) center/cover no-repeat;
-  }
-</style>
-```
-
-</details>
+安装并启用后，可直接在 `Komari 后台 > Purcarte Next 设置` 中配置背景图片、遮罩、模糊、标题栏与底栏等主题选项。
 
 ## ⚙️ 主题配置
 
-#### Purcarte Next
-
-<img width="80%" src="./public/examples/PurCarte-Theme-Config-New.png" alt="Purcarte Next Theme Config">
-
-#### 通用主题配置方法
-
-<img width="80%" src="./public/examples/PurCarte-Theme-Config.png" alt="Purcarte Next Theme Config">
-
-
-<br>
-
 > [!NOTE]
->
-> 本主题支持通过 Komari 后台或前端进行详细配置，所有可用选项如下
+> 以下为全部可配置项。默认值适用于全新安装。
 
 #### 前端管理开关
 
@@ -86,7 +54,7 @@
 - **桌面端背景图片链接** (`backgroundImage`)
   - **类型:** `string`
   - **默认值:** `/assets/Moonlit-Scenery.webp`
-  - **说明:** 目前支持单张背景图片或图片api，使用“|”分隔亮色模式和暗色模式，填写单个则同时用于亮暗模式，请自行测试（eg: `https://test.com/1.png`）
+  - **说明:** 目前支持单张背景图片或图片api，使用“|”分隔亮色模式和暗色模式，填写单个则同时用于亮暗模式，请自行测试（eg: https://test.com/1.png）
 
 - **桌面端背景遮罩** (`backgroundMaskDesktop`)
   - **类型:** `number`
@@ -95,13 +63,15 @@
 
 - **桌面端背景填充方式** (`backgroundSizeDesktop`)
   - **类型:** `select`
+  - **可选项:** `cover`, `contain`, `fill`
   - **默认值:** `cover`
-  - **说明:** 背景图片与视频背景铺满屏幕的方式，可选 cover（填满裁切）、contain（完整显示）、fill（拉伸变形）
+  - **说明:** 背景图片与视频背景铺满屏幕的方式，cover 会裁切、contain 会留白、fill 会拉伸变形
 
 - **桌面端背景对齐位置** (`backgroundPositionDesktop`)
   - **类型:** `select`
+  - **可选项:** `center`, `top`, `bottom`, `left`, `right`, `top left`, `top right`, `bottom left`, `bottom right`
   - **默认值:** `center`
-  - **说明:** 背景图片与视频背景在容器内的对齐位置，可选 center（居中）、top（顶部）、bottom（底部）、left（左侧）、right（右侧）、top left（左上）、top right（右上）、bottom left（左下）、bottom right（右下）
+  - **说明:** 背景图片与视频背景在容器内的对齐位置
 
 - **移动端背景图片链接** (`backgroundImageMobile`)
   - **类型:** `string`
@@ -111,32 +81,19 @@
 - **移动端背景遮罩** (`backgroundMaskMobile`)
   - **类型:** `number`
   - **默认值:** `20`
-  - **说明:** 0-100 的整数，数值越大背景越暗（0 为不遮罩），同时作用于背景图片和视频背景，与桌面端各自独立生效
+  - **说明:** 0-100 的整数，数值越大背景越暗（0 为不遮罩），同时作用于背景图片和视频背景
 
 - **移动端背景填充方式** (`backgroundSizeMobile`)
   - **类型:** `select`
+  - **可选项:** `inherit`, `cover`, `contain`, `fill`
   - **默认值:** `inherit`
-  - **说明:** 移动端独立的填充方式，可选 inherit（跟随桌面端）、cover（填满裁切）、contain（完整显示）、fill（拉伸变形）
+  - **说明:** 移动端独立的填充方式，选择“跟随桌面端”时与桌面端设置一致
 
 - **移动端背景对齐位置** (`backgroundPositionMobile`)
   - **类型:** `select`
+  - **可选项:** `inherit`, `center`, `top`, `bottom`, `left`, `right`, `top left`, `top right`, `bottom left`, `bottom right`
   - **默认值:** `inherit`
-  - **说明:** 移动端独立的对齐位置，可选 inherit（跟随桌面端）、center（居中）、top（顶部）、bottom（底部）、left（左侧）、right（右侧）、top left（左上）、top right（右上）、bottom left（左下）、bottom right（右下）
-
-- **启用视频背景** (`enableVideoBackground`)
-  - **类型:** `switch`
-  - **默认值:** `false`
-  - **说明:** 启用后将使用视频作为背景
-
-- **桌面端视频背景链接** (`videoBackgroundUrl`)
-  - **类型:** `string`
-  - **默认值:** `/assets/LanternRivers_1080p15fps2Mbps3s.mp4`
-  - **说明:** 视频背景链接（eg: `https://test.com/1.mp4`），使用“|”分隔亮色模式和暗色模式，填写单个则同时用于亮暗模式，建议使用无声视频，且视频文件较大时可能会影响加载速度
-
-- **移动端视频背景链接** (`videoBackgroundUrlMobile`)
-  - **类型:** `string`
-  - **默认值:** `(空)`
-  - **说明:** 移动端视频背景链接，与桌面端一样区分亮暗模式，留空则使用桌面端视频
+  - **说明:** 移动端独立的对齐位置，选择“跟随桌面端”时与桌面端设置一致
 
 - **启用磨砂玻璃效果** (`enableBlur`)
   - **类型:** `switch`
@@ -161,13 +118,28 @@
 - **标签默认颜色列表** (`tagDefaultColorList`)
   - **类型:** `string`
   - **默认值:** `ruby,gray,gold,bronze,brown,yellow,amber,orange,tomato,red`
-  - **说明:** 标签默认颜色列表，展示的标签将按顺序调用该颜色池，逗号分隔（可用的颜色列表请参考：[Radix Color](https://www.radix-ui.com/themes/docs/theme/color)，改完没有生效则说明填写有误）
+  - **说明:** 标签默认颜色列表，展示的标签将按顺序调用该颜色池，逗号分隔（可用的颜色列表请参考：https://www.radix-ui.com/themes/docs/theme/color，改完没有生效则说明填写有误）
 
 - **默认主题颜色** (`selectThemeColor`)
   - **类型:** `select`
   - **可选项:** `gray`, `gold`, `bronze`, `brown`, `yellow`, `amber`, `orange`, `tomato`, `red`, `ruby`, `crimson`, `pink`, `plum`, `purple`, `violet`, `iris`, `indigo`, `blue`, `cyan`, `teal`, `jade`, `green`, `grass`, `lime`, `mint`, `sky`
   - **默认值:** `gray`
-  - **说明:** 设置默认主题颜色，颜色对照请参考：[Radix Color](https://www.radix-ui.com/themes/docs/theme/color)
+  - **说明:** 设置默认主题颜色，颜色对照请参考：https://www.radix-ui.com/themes/docs/theme/color
+
+- **启用视频背景** (`enableVideoBackground`)
+  - **类型:** `switch`
+  - **默认值:** `false`
+  - **说明:** 启用后将使用视频作为背景
+
+- **桌面端视频背景链接** (`videoBackgroundUrl`)
+  - **类型:** `string`
+  - **默认值:** `/assets/LanternRivers_1080p15fps2Mbps3s.mp4`
+  - **说明:** 视频背景链接（eg: https://test.com/1.mp4），使用“|”分隔亮色模式和暗色模式，填写单个则同时用于亮暗模式，建议使用无声视频，且视频文件较大时可能会影响加载速度
+
+- **移动端视频背景链接** (`videoBackgroundUrlMobile`)
+  - **类型:** `string`
+  - **默认值:** `(空)`
+  - **说明:** 移动端视频背景链接，与桌面端一样区分亮暗模式，留空则使用桌面端视频
 
 #### 浏览器本地存储配置
 
@@ -188,11 +160,6 @@
   - **默认值:** `system`
   - **说明:** 设置默认外观为浅色、深色或系统主题
 
-- **状态卡片显示控制** (`statusCardsVisibility`)
-  - **类型:** `string`
-  - **默认值:** `currentTime:true,currentOnline:true,regionOverview:true,trafficOverview:true,networkSpeed:true`
-  - **说明:** 控制状态卡片的显示与隐藏，格式为 卡片名称:显示状态（true/false），多个卡片使用逗号分隔，支持的卡片名称包括 currentTime（当前时间）, currentOnline（当前在线）, regionOverview（点亮地区）, trafficOverview（流量概览）, networkSpeed（网络速率）
-
 #### 标题栏设置
 
 - **标题栏样式** (`selectedHeaderStyle`)
@@ -209,7 +176,7 @@
 - **Logo 图片链接** (`logoUrl`)
   - **类型:** `string`
   - **默认值:** `/favicon.ico`
-  - **说明:** Logo 图片链接（eg: `https://test.com/logo.png`）
+  - **说明:** 默认使用 Lite 站点图标（/favicon.ico），也可填写自定义图片链接
 
 - **启用标题栏标题** (`enableTitle`)
   - **类型:** `switch`
@@ -250,11 +217,6 @@
   - **类型:** `switch`
   - **默认值:** `false`
   - **说明:** 启用后将在标题栏中显示统计信息，仅在大屏桌面端有效，当标题栏空间不足时将恢复原统计栏位置
-
-- **合并分组栏与统计栏** (`mergeGroupsWithStats`)
-  - **类型:** `switch`
-  - **默认值:** `false`
-  - **说明:** 启用后分组栏将合并到统计栏中，并以下拉菜单形式展示
 
 - **启用统计栏** (`enableStatsBar`)
   - **类型:** `switch`
@@ -349,27 +311,27 @@
 
 ## 🛠️ 本地开发
 
-1.  **克隆仓库**
+1. **克隆仓库**
 
     ```bash
     git clone https://github.com/mole404/komari-theme-purcarte-next.git
     cd komari-theme-purcarte-next
     ```
 
-2.  **安装依赖**
+2. **安装依赖**
 
     ```bash
     yarn install
     ```
 
-3.  **启动开发服务器**
+3. **启动开发服务器**
 
     ```bash
     yarn dev
     ```
 
-4.  在浏览器中打开 `http://localhost:5173` (或 Vite 提示的其他端口) 即可进行预览和调试。
+4. 在浏览器中打开 `http://localhost:5173`（或 Vite 提示的其他端口）即可预览和调试。
 
 ## 📄 许可证
 
-本项目采用 [MIT License](LICENSE) 授权。
+本项目采用 [MIT License](LICENSE) 授权。原始 PurCarte 项目的版权归 Montia37 所有。

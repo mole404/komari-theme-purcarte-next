@@ -20,7 +20,7 @@ interface InfoItemProps {
 
 const InfoItem = ({ label, value, className }: InfoItemProps) => (
   <div className={cn("min-w-0", className)}>
-    <p className="text-secondary-foreground">{label}</p>
+    <p className="font-semibold text-secondary-foreground">{label}</p>
     {typeof value === "string" ? <p className="break-words">{value}</p> : value}
   </div>
 );

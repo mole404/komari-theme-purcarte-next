@@ -31,11 +31,11 @@ const Footer = forwardRef<
           {" | "}
           {t("footer.themeBy")}{" "}
           <a
-            href="https://github.com/Montia37/komari-theme-purcarte"
+            href="https://github.com/mole404/komari-theme-purcarte-next"
             target="_blank"
             rel="noopener noreferrer"
             className="text-(--accent-11) hover:text-(--accent-12) hover:underline underline-offset-4 transition-colors">
-            PurCarte
+            Purcarte Next
           </a>
         </p>
       </Card>

@@ -38,7 +38,7 @@ jobs:
 
           # Update komari-theme.json with new version and description
           jq --arg version "$VERSION_DATE" \
-              --arg desc "Preview theme for PurCarte (commit: $COMMIT_HASH)" \
+              --arg desc "Preview theme for Purcarte Next (commit: $COMMIT_HASH)" \
               '.name = .name + " (Preview)" | .short = .short + "Preview" | .version = $version | .description = $desc' \
               komari-theme.json > komari-theme-updated.json
 
@@ -66,7 +66,7 @@ jobs:
           cp -r dist/ theme-package/
 
           # Create zip file with version and commit hash
-          ZIP_NAME="komari-theme-purcarte-v${VERSION_DATE}-${COMMIT_HASH}.zip"
+          ZIP_NAME="komari-theme-purcarte-next-v${VERSION_DATE}-${COMMIT_HASH}.zip"
 
           cd theme-package
           zip -r ../${ZIP_NAME} .
@@ -79,7 +79,7 @@ jobs:
       - name: Upload theme as artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: komari-theme-purcarte-v${{ env.VERSION_DATE }}-${{ env.COMMIT_HASH }}
+          name: komari-theme-purcarte-next-v${{ env.VERSION_DATE }}-${{ env.COMMIT_HASH }}
           path: |
             preview.png
             komari-theme.json

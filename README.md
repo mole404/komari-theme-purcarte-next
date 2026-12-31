@@ -1,8 +1,8 @@
 <div align="center">
 
-<img width="300" src="./preview.png" alt="PurCarte Theme Preview">
+<img width="300" src="./preview.png" alt="Purcarte Next Theme Preview">
 
-## ✨ PurCarte ✨
+## ✨ Purcarte Next ✨
 
 一款为 [Komari](https://github.com/komari-monitor/komari) 设计的磨砂玻璃风格主题。
 
@@ -17,7 +17,7 @@
 
 ### 安装与启用
 
-1.  前往 [Releases](https://github.com/mole404/komari-theme-purcarte/releases) 页面下载最新的 `komari-theme-purcarte.zip` 文件。
+1.  前往 [Releases](https://github.com/mole404/komari-theme-purcarte-next/releases) 页面下载最新的 `komari-theme-purcarte-next.zip` 文件。
 2.  进入 Komari 后台，上传 `zip` 压缩包并启用本主题。
 
 ### 配置背景图片
@@ -26,7 +26,7 @@
 
 #### Komari v1.0.5 及以上版本
 
-如果 Komari 版本为 v1.0.5 或更高版本，可直接在 `Komari 后台 > PurCarte设置` 中配置背景图片等主题选项，无需手动添加自定义代码，如已添加自定义代码需要删去背景相关 style 避免干扰
+如果 Komari 版本为 v1.0.5 或更高版本，可直接在 `Komari 后台 > Purcarte Next 设置` 中配置背景图片等主题选项，无需手动添加自定义代码，如已添加自定义代码需要删去背景相关 style 避免干扰
 
 #### 旧版本配置方法
 
@@ -54,13 +54,13 @@
 
 ## ⚙️ 主题配置
 
-#### PurCarte v1.2.1 及以上版本
+#### Purcarte Next
 
-<img width="80%" src="./public/examples/PurCarte-Theme-Config-New.png" alt="PurCarte Theme Config">
+<img width="80%" src="./public/examples/PurCarte-Theme-Config-New.png" alt="Purcarte Next Theme Config">
 
 #### 通用主题配置方法
 
-<img width="80%" src="./public/examples/PurCarte-Theme-Config.png" alt="PurCarte Theme Config">
+<img width="80%" src="./public/examples/PurCarte-Theme-Config.png" alt="Purcarte Next Theme Config">
 
 
 <br>
@@ -352,8 +352,8 @@
 1.  **克隆仓库**
 
     ```bash
-    git clone https://github.com/Montia37/komari-theme-purcarte.git
-    cd komari-theme-purcarte
+    git clone https://github.com/mole404/komari-theme-purcarte-next.git
+    cd komari-theme-purcarte-next
     ```
 
 2.  **安装依赖**

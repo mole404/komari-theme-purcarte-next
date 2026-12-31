@@ -238,7 +238,7 @@ const SearchBar = ({
             <Input
               type="search"
               placeholder={t("search.placeholder")}
-              className="w-full"
+              className="w-full focus-visible:border-(--accent-a4)! focus-visible:ring-0!"
               value={searchTerm}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                 setSearchTerm(e.target.value)
@@ -259,7 +259,7 @@ const SearchBar = ({
         <Input
           type="search"
           placeholder={t("search.placeholder")}
-          className={`transition-all duration-300 ease-in-out ${
+          className={`transition-all duration-300 ease-in-out focus-visible:border-(--accent-a4)! focus-visible:ring-0! ${
             !isSearchOpen && "invisible"
           }`}
           value={searchTerm}

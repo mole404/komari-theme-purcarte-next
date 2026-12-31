@@ -22,7 +22,6 @@ interface StatEntry {
   label: string;
   lines: string[];
   icon?: LucideIcon;
-  widthClass?: string;
   isLabelVertical?: boolean;
   textLeft?: boolean;
 }
@@ -88,21 +87,18 @@ export const StatsBar = (props: StatsBarProps) => {
           t("statsBar.currentOnline")
         ),
         icon: Server,
-        widthClass: "w-[120px]",
         lines: [loading ? "..." : `${stats.onlineCount} / ${stats.totalCount}`],
       },
       {
         key: "regionOverview",
         label: getLabel(t("statsBar.region"), t("statsBar.region")),
         icon: Globe,
-        widthClass: "w-[100px]",
         lines: [loading ? "..." : String(stats.uniqueRegions)],
       },
       {
         key: "trafficOverview",
         label: getLabel(t("statsBar.trafficShort"), t("statsBar.traffic")),
         icon: ArrowUpDown,
-        widthClass: "w-[240px]",
         lines: loading
           ? ["..."]
           : [
@@ -121,7 +117,6 @@ export const StatsBar = (props: StatsBarProps) => {
           t("statsBar.networkSpeed")
         ),
         icon: Gauge,
-        widthClass: "w-[250px]",
         lines: loading
           ? ["..."]
           : [
@@ -185,7 +180,7 @@ export const StatsBar = (props: StatsBarProps) => {
     <Card
       className={cn(
         "page-fade-in relative my-4 flex min-w-[300px] flex-wrap items-center gap-2 overflow-hidden text-primary",
-        isMobile ? "p-2 text-xs" : "p-2"
+        isMobile ? "p-2 text-xs" : "p-2.5"
       )}>
       {showGroupTabs && (
         <GroupSelector
@@ -194,8 +189,8 @@ export const StatsBar = (props: StatsBarProps) => {
           onSelectGroup={onSelectGroup}
         />
       )}
-      <div className="flex min-w-0 flex-1 flex-wrap items-center justify-evenly gap-x-4 gap-y-2 px-1 py-1">
-        <CurrentTimeChip isMobile={isMobile} widthClass="w-[150px]" />
+      <div className="grid min-w-0 flex-1 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.95fr)_minmax(0,0.8fr)_minmax(0,1.5fr)_minmax(0,1.6fr)]">
+        <CurrentTimeChip isMobile={isMobile} />
         {resolvedStats.map(({ key, ...rest }) => (
           <StatChip key={key} {...rest} isMobile={isMobile} />
         ))}

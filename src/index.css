@@ -80,8 +80,8 @@
 
   --main-width: 92vw;
   --setting-width: 24rem;
-  --purcarte-blur: 10px;
-  --purcarte-blur-fixed: 10px;
+  --purcarte-blur: 2px;
+  --purcarte-blur-fixed: 2px;
   --body-background-url: url("");
   --body-mask: rgba(0, 0, 0, 0);
 

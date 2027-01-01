@@ -66,7 +66,7 @@ export const DEFAULT_CONFIG: ConfigOptions = {
   backgroundPositionDesktop: "center",
   backgroundSizeMobile: "inherit",
   backgroundPositionMobile: "inherit",
-  blurValue: 10,
+  blurValue: 2,
   enableBlur: true,
   blurBackgroundColor: "rgba(255, 255, 255, 0.5)|rgba(0, 0, 0, 0.5)",
   enableTransparentTags: true,

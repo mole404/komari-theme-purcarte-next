@@ -27,6 +27,11 @@ const osConfigs: OSConfig[] = [
     keywords: ["alpine", "alpine linux"],
   },
   {
+    name: "AOSC OS",
+    image: "/assets/logo/os-aosc.svg",
+    keywords: ["aosc", "aosc os", "aosc-os"],
+  },
+  {
     name: "Arch Linux",
     image: "/assets/logo/os-arch.svg",
     keywords: ["arch", "archlinux", "arch linux"],
@@ -132,6 +137,11 @@ const osConfigs: OSConfig[] = [
     keywords: ["proxmox", "proxmox ve"],
   },
   {
+    name: "QTS",
+    image: "/assets/logo/os-qnap.svg",
+    keywords: ["qts", "quts hero", "qes", "qutscloud"],
+  },
+  {
     name: "Red Hat",
     image: "/assets/logo/os-redhat.svg",
     keywords: ["redhat", "rhel", "red hat"],
@@ -145,6 +155,11 @@ const osConfigs: OSConfig[] = [
     name: "Synology DSM",
     image: "/assets/logo/os-synology.ico",
     keywords: ["synology", "dsm", "synology dsm"],
+  },
+  {
+    name: "fnOS",
+    image: "/assets/logo/os-fnos.ico",
+    keywords: ["fnos", "fnnas"],
   },
   {
     name: "Ubuntu",
